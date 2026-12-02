@@ -3,6 +3,7 @@ import type { LayoutTab } from 'fumadocs-ui/layouts/shared';
 import type { ReactNode } from 'react';
 import { BookOpen } from 'reicon-react/icons/BookOpen';
 import { Database } from 'reicon-react/icons/Database';
+import { DocumentCode2 } from 'reicon-react/icons/DocumentCode2';
 import { LaptopCode } from 'reicon-react/icons/LaptopCode';
 import { Office } from 'reicon-react/icons/Office';
 import { Plug2 } from 'reicon-react/icons/Plug2';
@@ -75,6 +76,11 @@ const tabDefinitions: TabDefinition[] = [
     ref: 'cli/meta.json',
     title: 'CLI',
     icon: <TerminalSquare weight="Filled" className={tabIconClassName} aria-hidden="true" />,
+  },
+  {
+    ref: 'terraform/meta.json',
+    title: 'Terraform',
+    icon: <DocumentCode2 weight="Filled" className={tabIconClassName} aria-hidden="true" />,
   },
   {
     ref: 'api/meta.json',
