@@ -28,6 +28,7 @@
     "mcp",
     "knowledge-base",
     "cli",
+    "terraform",
     "api",
     "troubleshoot"
   ]

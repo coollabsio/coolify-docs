@@ -1,0 +1,16 @@
+{
+  "title": "Terraform",
+  "root": true,
+  "pages": [
+    "---Overview---",
+    "index",
+    "---Guides---",
+    "...guides",
+    "---Resources---",
+    "...reference/resources",
+    "---Data Sources---",
+    "...reference/data-sources",
+    "---Actions---",
+    "...reference/actions"
+  ]
+}
