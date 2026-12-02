@@ -22,19 +22,15 @@ output "member_names" {
 
 ## Schema
 
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `members` | Attributes List | The users of the team. (see [below for nested schema](#nestedatt--members)) |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `members` | Attributes List | Read-only | The users of the team. (see [below for nested schema](#nestedatt--members)) |
 
 <a id="nestedatt--members"></a>
 ### Nested Schema for `members`
 
-**Read-Only**
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `email` | String | Email address of the user (lower case, as Coolify stores it). |
-| `id` | Number | ID of the user. |
-| `name` | String | Name of the user. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `email` | String | Read-only | Email address of the user (lower case, as Coolify stores it). |
+| `id` | Number | Read-only | ID of the user. |
+| `name` | String | Read-only | Name of the user. |

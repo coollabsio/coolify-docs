@@ -35,44 +35,32 @@ resource "coolify_vultr_server" "web" {
 
 ## Schema
 
-### Required
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `cloud_token_uuid` | String | UUID of the `coolify_cloud_token` (cloud `vultr`) that Coolify buys the machine with. Coolify keeps the link to this token and its API cannot change it, so a new value changes only the Terraform state and never replaces the server (a new `coolify_cloud_token` after a token rotation does not buy a new machine). Coolify refuses to delete a cloud token while servers use it: move the servers to the new token in the Coolify UI first. |
-| `os_id` | Number | ID of the operating system (`coolify_vultr_operating_systems`). Changing it makes Terraform destroy and recreate the server, so Coolify buys a new machine. After an import the state has no value: the configured one is taken without a change. |
-| `plan` | String | ID of the Vultr plan, e.g. `vc2-1c-1gb` (`coolify_vultr_plans`); the region must offer it. Changing it makes Terraform destroy and recreate the server, so Coolify buys a new machine. After an import the state has no value: the configured one is taken without a change. |
-| `private_key_uuid` | String | UUID of the `coolify_private_key` for SSH. Coolify gives its public key to Vultr for `root` of the machine (a key that Coolify uploads stays in the Vultr account after destroy). A new value changes only the key that Coolify uses (in place): the machine must trust the new key already. Coolify does not return it, so a change made outside Terraform does not show in the plan. |
-| `region` | String | ID of the Vultr region, e.g. `fra` (`coolify_vultr_regions`). Changing it makes Terraform destroy and recreate the server, so Coolify buys a new machine. After an import the state has no value: the configured one is taken without a change. |
-
-### Optional
-
 > **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
 
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `cloud_init_script` | String, Sensitive | Script that the machine runs at its first start: a shell script that starts with `#!`, or cloud-config YAML (e.g. the `script` of a `coolify_cloud_init_script`). Needs the `deploy` permission. Terraform stores it in the state; use `cloud_init_script_wo` to keep it out. Changing it makes Terraform destroy and recreate the server, so Coolify buys a new machine. After an import the state has no value: the configured one is taken without a change. |
-| `cloud_init_script_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | The script like `cloud_init_script`, but write-only: Terraform never stores it in the plan or the state. Needs `cloud_init_script_wo_version`. |
-| `cloud_init_script_wo_version` | Number | Any number that you change together with `cloud_init_script_wo`. Changing it makes Terraform destroy and recreate the server, so Coolify buys a new machine. After an import the state has no value: the configured one is taken without a change. |
-| `delete_from_provider` | Boolean | Delete the machine at Vultr when Terraform destroys the server. Default: `true`. This needs the `deploy` permission of the API token (403 without it); `false` removes the server from Coolify only and keeps the machine (and its bill). Coolify deletes the machine in the background after it answers, with the cloud token: when the same apply destroys the `coolify_cloud_token` too, Terraform waits 30 seconds before it deletes the token, so that Coolify still finds it. |
-| `description` | String | Description of the server, up to 255 characters: letters, numbers, spaces and `- _ . , ! ? ( ) ' " + = * / @ &`. Omit it for no description (`""` is not allowed). The create does not take it: the provider sets it right after. |
-| `disable_public_ipv4` | Boolean | Give the instance no public IPv4 address. Default: `false`. Needs `enable_ipv6`: Coolify then connects over IPv6. Changing it makes Terraform destroy and recreate the server, so Coolify buys a new machine. After an import the state has no value: the configured one is taken without a change. |
-| `enable_ipv6` | Boolean | Give the instance a public IPv6 address. Default: `true`. Changing it makes Terraform destroy and recreate the server, so Coolify buys a new machine. After an import the state has no value: the configured one is taken without a change. |
-| `instant_validate` | Boolean | Validate the server: Coolify waits in the background until the machine runs and accepts SSH (up to 20 minutes), then installs Docker and starts the proxy. `true` needs the `deploy` permission. Not set: Coolify validates when the API token has the `deploy` permission. After create, `true` validates again after every update. `is_reachable` and `is_usable` show the result on a later refresh. |
-| `name` | String | Name of the server in Coolify and host name of the machine: 3 to 253 characters, lower-case letters, digits, hyphens and dots (RFC 1123). Default: a random name. A new name renames the server in Coolify only (in place); the machine keeps its host name. |
-| `proxy_type` | String | Proxy that Coolify runs on the server: `TRAEFIK` (what Coolify sets for a cloud server), `CADDY`, `NGINX` or `NONE`. Another value than `TRAEFIK` starts the new proxy, so the API token then needs the `deploy` permission. |
-| `server_role` | String | What the server is for: `both` (Coolify's default: build and run), `build` (builds only; a server with resources cannot become one) or `deployment` (runs only; needs a build server in the team). The create does not take it: the provider sets it right after. |
-| `vultr_ssh_key_ids` | Set of String | IDs of more Vultr SSH keys for `root` (`coolify_vultr_ssh_keys`). Coolify adds the key of `private_key_uuid` itself, and uploads it to Vultr when Vultr does not have it. Needs the `deploy` permission of the API token: it runs as root on the new machine. Changing it makes Terraform destroy and recreate the server, so Coolify buys a new machine. After an import the state has no value: the configured one is taken without a change. |
-
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `ip` | String | Public address of the machine (IPv4, or IPv6 without IPv4). Null while the cloud has not given the machine an address: Coolify fills it in later, and a refresh shows it. |
-| `is_reachable` | Boolean | Whether Coolify reached the server over SSH at its last check. |
-| `is_usable` | Boolean | Whether the server passed Coolify's validation and can run resources. |
-| `uuid` | String | UUID of the server, set by Coolify. |
-| `vultr_instance_id` | String | ID of the machine at Vultr. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `cloud_token_uuid` | String | Yes | UUID of the `coolify_cloud_token` (cloud `vultr`) that Coolify buys the machine with. Coolify keeps the link to this token and its API cannot change it, so a new value changes only the Terraform state and never replaces the server (a new `coolify_cloud_token` after a token rotation does not buy a new machine). Coolify refuses to delete a cloud token while servers use it: move the servers to the new token in the Coolify UI first. |
+| `os_id` | Number | Yes | ID of the operating system (`coolify_vultr_operating_systems`). Changing it makes Terraform destroy and recreate the server, so Coolify buys a new machine. After an import the state has no value: the configured one is taken without a change. |
+| `plan` | String | Yes | ID of the Vultr plan, e.g. `vc2-1c-1gb` (`coolify_vultr_plans`); the region must offer it. Changing it makes Terraform destroy and recreate the server, so Coolify buys a new machine. After an import the state has no value: the configured one is taken without a change. |
+| `private_key_uuid` | String | Yes | UUID of the `coolify_private_key` for SSH. Coolify gives its public key to Vultr for `root` of the machine (a key that Coolify uploads stays in the Vultr account after destroy). A new value changes only the key that Coolify uses (in place): the machine must trust the new key already. Coolify does not return it, so a change made outside Terraform does not show in the plan. |
+| `region` | String | Yes | ID of the Vultr region, e.g. `fra` (`coolify_vultr_regions`). Changing it makes Terraform destroy and recreate the server, so Coolify buys a new machine. After an import the state has no value: the configured one is taken without a change. |
+| `cloud_init_script` | String, Sensitive | No | Script that the machine runs at its first start: a shell script that starts with `#!`, or cloud-config YAML (e.g. the `script` of a `coolify_cloud_init_script`). Needs the `deploy` permission. Terraform stores it in the state; use `cloud_init_script_wo` to keep it out. Changing it makes Terraform destroy and recreate the server, so Coolify buys a new machine. After an import the state has no value: the configured one is taken without a change. |
+| `cloud_init_script_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | No | The script like `cloud_init_script`, but write-only: Terraform never stores it in the plan or the state. Needs `cloud_init_script_wo_version`. |
+| `cloud_init_script_wo_version` | Number | No | Any number that you change together with `cloud_init_script_wo`. Changing it makes Terraform destroy and recreate the server, so Coolify buys a new machine. After an import the state has no value: the configured one is taken without a change. |
+| `delete_from_provider` | Boolean | No | Delete the machine at Vultr when Terraform destroys the server. Default: `true`. This needs the `deploy` permission of the API token (403 without it); `false` removes the server from Coolify only and keeps the machine (and its bill). Coolify deletes the machine in the background after it answers, with the cloud token: when the same apply destroys the `coolify_cloud_token` too, Terraform waits 30 seconds before it deletes the token, so that Coolify still finds it. |
+| `description` | String | No | Description of the server, up to 255 characters: letters, numbers, spaces and `- _ . , ! ? ( ) ' " + = * / @ &`. Omit it for no description (`""` is not allowed). The create does not take it: the provider sets it right after. |
+| `disable_public_ipv4` | Boolean | No | Give the instance no public IPv4 address. Default: `false`. Needs `enable_ipv6`: Coolify then connects over IPv6. Changing it makes Terraform destroy and recreate the server, so Coolify buys a new machine. After an import the state has no value: the configured one is taken without a change. |
+| `enable_ipv6` | Boolean | No | Give the instance a public IPv6 address. Default: `true`. Changing it makes Terraform destroy and recreate the server, so Coolify buys a new machine. After an import the state has no value: the configured one is taken without a change. |
+| `instant_validate` | Boolean | No | Validate the server: Coolify waits in the background until the machine runs and accepts SSH (up to 20 minutes), then installs Docker and starts the proxy. `true` needs the `deploy` permission. Not set: Coolify validates when the API token has the `deploy` permission. After create, `true` validates again after every update. `is_reachable` and `is_usable` show the result on a later refresh. |
+| `name` | String | No | Name of the server in Coolify and host name of the machine: 3 to 253 characters, lower-case letters, digits, hyphens and dots (RFC 1123). Default: a random name. A new name renames the server in Coolify only (in place); the machine keeps its host name. |
+| `proxy_type` | String | No | Proxy that Coolify runs on the server: `TRAEFIK` (what Coolify sets for a cloud server), `CADDY`, `NGINX` or `NONE`. Another value than `TRAEFIK` starts the new proxy, so the API token then needs the `deploy` permission. |
+| `server_role` | String | No | What the server is for: `both` (Coolify's default: build and run), `build` (builds only; a server with resources cannot become one) or `deployment` (runs only; needs a build server in the team). The create does not take it: the provider sets it right after. |
+| `vultr_ssh_key_ids` | Set of String | No | IDs of more Vultr SSH keys for `root` (`coolify_vultr_ssh_keys`). Coolify adds the key of `private_key_uuid` itself, and uploads it to Vultr when Vultr does not have it. Needs the `deploy` permission of the API token: it runs as root on the new machine. Changing it makes Terraform destroy and recreate the server, so Coolify buys a new machine. After an import the state has no value: the configured one is taken without a change. |
+| `ip` | String | Read-only | Public address of the machine (IPv4, or IPv6 without IPv4). Null while the cloud has not given the machine an address: Coolify fills it in later, and a refresh shows it. |
+| `is_reachable` | Boolean | Read-only | Whether Coolify reached the server over SSH at its last check. |
+| `is_usable` | Boolean | Read-only | Whether the server passed Coolify's validation and can run resources. |
+| `uuid` | String | Read-only | UUID of the server, set by Coolify. |
+| `vultr_instance_id` | String | Read-only | ID of the machine at Vultr. |
 
 ## Import
 

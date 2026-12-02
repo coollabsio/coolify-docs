@@ -24,28 +24,19 @@ output "eu_locations" {
 
 ## Schema
 
-### Required
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `cloud_token_uuid` | String | UUID of a `coolify_cloud_token` of Hetzner (cloud `hetzner`): Coolify asks Hetzner's API with it. |
-
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `locations` | Attributes List | The list, in Hetzner's order. (see [below for nested schema](#nestedatt--locations)) |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `cloud_token_uuid` | String | Yes | UUID of a `coolify_cloud_token` of Hetzner (cloud `hetzner`): Coolify asks Hetzner's API with it. |
+| `locations` | Attributes List | Read-only | The list, in Hetzner's order. (see [below for nested schema](#nestedatt--locations)) |
 
 <a id="nestedatt--locations"></a>
 ### Nested Schema for `locations`
 
-**Read-Only**
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `city` | String | City. |
-| `country` | String | Country code, e.g. `DE`. |
-| `description` | String | Description, e.g. `Nuremberg DC Park 1`. |
-| `id` | Number | ID of the location. |
-| `name` | String | Name of the location, e.g. `nbg1`: the `location` of a server. |
-| `network_zone` | String | Network zone, e.g. `eu-central`: a private network works only within one zone. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `city` | String | Read-only | City. |
+| `country` | String | Read-only | Country code, e.g. `DE`. |
+| `description` | String | Read-only | Description, e.g. `Nuremberg DC Park 1`. |
+| `id` | Number | Read-only | ID of the location. |
+| `name` | String | Read-only | Name of the location, e.g. `nbg1`: the `location` of a server. |
+| `network_zone` | String | Read-only | Network zone, e.g. `eu-central`: a private network works only within one zone. |

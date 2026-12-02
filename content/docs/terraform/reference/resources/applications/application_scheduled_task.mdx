@@ -24,29 +24,17 @@ resource "coolify_application_scheduled_task" "example" {
 
 ## Schema
 
-### Required
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `application_uuid` | String | UUID of the application. Changing it creates a new task. |
-| `command` | String | Command to run in the container. Coolify returns it only to tokens with `read:sensitive`, so a change made outside Terraform shows in the plan only with such a token. |
-| `frequency` | String | When the task runs: a cron expression with 5 fields (e.g. `0 3 * * *`) or one of `every_minute`, `hourly`, `daily`, `weekly`, `monthly`, `yearly`, `@hourly`, `@daily`, `@weekly`, `@monthly`, `@yearly`. |
-| `name` | String | Name of the task, up to 255 characters, without `<`. |
-
-### Optional
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `container` | String | Container that runs the command: the service name in the Compose file of a Docker Compose application with more than one container. Other applications run it in their container. |
-| `enabled` | Boolean | Coolify runs the task. An enabled task needs a token with the `deploy` permission. Coolify disables a task after 10 failed runs in a row over at least 24 hours; the next apply enables it again. Default: `true`. |
-| `timeout` | Number | Seconds after which Coolify stops the command, 1 to 36000. Default: `300`. |
-| `use_shell` | Boolean | Run the command with `sh -c`. Set it to `false` for containers without a shell: Coolify then splits the command into arguments and runs it without variables, pipes or redirects. `false` needs Coolify v4.7; before, Coolify always uses a shell. Default: `true`. |
-
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `uuid` | String | UUID of the task, set by Coolify. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `application_uuid` | String | Yes | UUID of the application. Changing it creates a new task. |
+| `command` | String | Yes | Command to run in the container. Coolify returns it only to tokens with `read:sensitive`, so a change made outside Terraform shows in the plan only with such a token. |
+| `frequency` | String | Yes | When the task runs: a cron expression with 5 fields (e.g. `0 3 * * *`) or one of `every_minute`, `hourly`, `daily`, `weekly`, `monthly`, `yearly`, `@hourly`, `@daily`, `@weekly`, `@monthly`, `@yearly`. |
+| `name` | String | Yes | Name of the task, up to 255 characters, without `<`. |
+| `container` | String | No | Container that runs the command: the service name in the Compose file of a Docker Compose application with more than one container. Other applications run it in their container. |
+| `enabled` | Boolean | No | Coolify runs the task. An enabled task needs a token with the `deploy` permission. Coolify disables a task after 10 failed runs in a row over at least 24 hours; the next apply enables it again. Default: `true`. |
+| `timeout` | Number | No | Seconds after which Coolify stops the command, 1 to 36000. Default: `300`. |
+| `use_shell` | Boolean | No | Run the command with `sh -c`. Set it to `false` for containers without a shell: Coolify then splits the command into arguments and runs it without variables, pipes or redirects. `false` needs Coolify v4.7; before, Coolify always uses a shell. Default: `true`. |
+| `uuid` | String | Read-only | UUID of the task, set by Coolify. |
 
 ## Import
 

@@ -24,24 +24,15 @@ output "domains_by_ip" {
 
 ## Schema
 
-### Required
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `server_uuid` | String | UUID of the server. |
-
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `addresses` | Attributes List | One entry per IP address. For the server that Coolify runs on, the IP addresses are the public IPv4 and IPv6 address in the instance settings (`host.docker.internal` when neither is set); for other servers the server's `ip`. (see [below for nested schema](#nestedatt--addresses)) |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `server_uuid` | String | Yes | UUID of the server. |
+| `addresses` | Attributes List | Read-only | One entry per IP address. For the server that Coolify runs on, the IP addresses are the public IPv4 and IPv6 address in the instance settings (`host.docker.internal` when neither is set); for other servers the server's `ip`. (see [below for nested schema](#nestedatt--addresses)) |
 
 <a id="nestedatt--addresses"></a>
 ### Nested Schema for `addresses`
 
-**Read-Only**
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `domains` | List of String | Host names of the domains, without scheme, port and path, e.g. `app.example.com`. A host can be listed more than once, e.g. for two URLs with different paths. |
-| `ip` | String | IP address (or host name) of the server. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `domains` | List of String | Read-only | Host names of the domains, without scheme, port and path, e.g. `app.example.com`. A host can be listed more than once, e.g. for two URLs with different paths. |
+| `ip` | String | Read-only | IP address (or host name) of the server. |

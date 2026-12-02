@@ -27,12 +27,10 @@ resource "coolify_application_destination" "eu" {
 
 ## Schema
 
-### Required
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `application_uuid` | String | UUID of the application. Changing it attaches the destination to the other application. |
-| `destination_uuid` | String | UUID of the destination (`coolify_server_destination`) on the other server. Changing it attaches the other destination. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `application_uuid` | String | Yes | UUID of the application. Changing it attaches the destination to the other application. |
+| `destination_uuid` | String | Yes | UUID of the destination (`coolify_server_destination`) on the other server. Changing it attaches the other destination. |
 
 ## Import
 

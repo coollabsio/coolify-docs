@@ -37,40 +37,33 @@ resource "coolify_notification_discord" "example" {
 
 ## Schema
 
-### Optional
-
 > **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
 
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `backup_failure_discord_notifications` | Boolean | Whether Coolify sends a notification by Discord when a database backup fails. |
-| `backup_success_discord_notifications` | Boolean | Whether Coolify sends a notification by Discord when a database backup succeeds. |
-| `deployment_failure_discord_notifications` | Boolean | Whether Coolify sends a notification by Discord when a deployment fails. |
-| `deployment_success_discord_notifications` | Boolean | Whether Coolify sends a notification by Discord when a deployment succeeds. |
-| `discord_enabled` | Boolean | Whether Coolify sends notifications by Discord. Coolify turns it off by itself after 3 failed deliveries in a row (a wrong URL, token or key), which then shows as a change in the plan. |
-| `discord_ping_enabled` | Boolean | Whether critical messages mention `@here`. |
-| `discord_webhook_url` | String, Sensitive | Webhook URL of the Discord channel. Coolify resolves its host and refuses local and private addresses unless an instance admin allows them (Settings, Advanced). Terraform stores it in the state; use `discord_webhook_url_wo` to keep it out. The provider never reads it back (Coolify returns it only to tokens with `read:sensitive`), so a change made outside Terraform does not show in the plan. Removing it from the configuration keeps the value in Coolify. |
-| `discord_webhook_url_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | Like `discord_webhook_url`, but write-only: Terraform never stores it. Needs `discord_webhook_url_wo_version`; change the version to send a new value. |
-| `discord_webhook_url_wo_version` | Number | Any number that you change together with `discord_webhook_url_wo`: a new version sends the value. |
-| `docker_cleanup_failure_discord_notifications` | Boolean | Whether Coolify sends a notification by Discord when a Docker cleanup of a server fails. |
-| `docker_cleanup_success_discord_notifications` | Boolean | Whether Coolify sends a notification by Discord when a Docker cleanup of a server succeeds. |
-| `image_vulnerabilities_discord_notifications` | Boolean | Whether Coolify sends a notification by Discord when an image scan finds vulnerabilities. Needs Coolify v4.7.0 or newer. |
-| `restart_limit_reached_discord_notifications` | Boolean | Whether Coolify sends a notification by Discord when a container is restarted too often and reaches its restart limit. |
-| `scheduled_task_failure_discord_notifications` | Boolean | Whether Coolify sends a notification by Discord when a scheduled task fails. |
-| `scheduled_task_success_discord_notifications` | Boolean | Whether Coolify sends a notification by Discord when a scheduled task succeeds. |
-| `server_disk_usage_discord_notifications` | Boolean | Whether Coolify sends a notification by Discord when the disk usage of a server is above its limit. |
-| `server_patch_discord_notifications` | Boolean | Whether Coolify sends a notification by Discord when a server has package updates. |
-| `server_reachable_discord_notifications` | Boolean | Whether Coolify sends a notification by Discord when a server is reachable again. |
-| `server_unreachable_discord_notifications` | Boolean | Whether Coolify sends a notification by Discord when a server is not reachable. |
-| `status_change_discord_notifications` | Boolean | Whether Coolify sends a notification by Discord when the status of a resource changes (for example, it stops). |
-| `traefik_outdated_discord_notifications` | Boolean | Whether Coolify sends a notification by Discord when the Traefik proxy of a server is outdated. |
-
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `id` | String | Always `discord`. |
-| `team_id` | Number | ID of the team that the settings belong to: the team of the API token. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `backup_failure_discord_notifications` | Boolean | No | Whether Coolify sends a notification by Discord when a database backup fails. |
+| `backup_success_discord_notifications` | Boolean | No | Whether Coolify sends a notification by Discord when a database backup succeeds. |
+| `deployment_failure_discord_notifications` | Boolean | No | Whether Coolify sends a notification by Discord when a deployment fails. |
+| `deployment_success_discord_notifications` | Boolean | No | Whether Coolify sends a notification by Discord when a deployment succeeds. |
+| `discord_enabled` | Boolean | No | Whether Coolify sends notifications by Discord. Coolify turns it off by itself after 3 failed deliveries in a row (a wrong URL, token or key), which then shows as a change in the plan. |
+| `discord_ping_enabled` | Boolean | No | Whether critical messages mention `@here`. |
+| `discord_webhook_url` | String, Sensitive | No | Webhook URL of the Discord channel. Coolify resolves its host and refuses local and private addresses unless an instance admin allows them (Settings, Advanced). Terraform stores it in the state; use `discord_webhook_url_wo` to keep it out. The provider never reads it back (Coolify returns it only to tokens with `read:sensitive`), so a change made outside Terraform does not show in the plan. Removing it from the configuration keeps the value in Coolify. |
+| `discord_webhook_url_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | No | Like `discord_webhook_url`, but write-only: Terraform never stores it. Needs `discord_webhook_url_wo_version`; change the version to send a new value. |
+| `discord_webhook_url_wo_version` | Number | No | Any number that you change together with `discord_webhook_url_wo`: a new version sends the value. |
+| `docker_cleanup_failure_discord_notifications` | Boolean | No | Whether Coolify sends a notification by Discord when a Docker cleanup of a server fails. |
+| `docker_cleanup_success_discord_notifications` | Boolean | No | Whether Coolify sends a notification by Discord when a Docker cleanup of a server succeeds. |
+| `image_vulnerabilities_discord_notifications` | Boolean | No | Whether Coolify sends a notification by Discord when an image scan finds vulnerabilities. Needs Coolify v4.7.0 or newer. |
+| `restart_limit_reached_discord_notifications` | Boolean | No | Whether Coolify sends a notification by Discord when a container is restarted too often and reaches its restart limit. |
+| `scheduled_task_failure_discord_notifications` | Boolean | No | Whether Coolify sends a notification by Discord when a scheduled task fails. |
+| `scheduled_task_success_discord_notifications` | Boolean | No | Whether Coolify sends a notification by Discord when a scheduled task succeeds. |
+| `server_disk_usage_discord_notifications` | Boolean | No | Whether Coolify sends a notification by Discord when the disk usage of a server is above its limit. |
+| `server_patch_discord_notifications` | Boolean | No | Whether Coolify sends a notification by Discord when a server has package updates. |
+| `server_reachable_discord_notifications` | Boolean | No | Whether Coolify sends a notification by Discord when a server is reachable again. |
+| `server_unreachable_discord_notifications` | Boolean | No | Whether Coolify sends a notification by Discord when a server is not reachable. |
+| `status_change_discord_notifications` | Boolean | No | Whether Coolify sends a notification by Discord when the status of a resource changes (for example, it stops). |
+| `traefik_outdated_discord_notifications` | Boolean | No | Whether Coolify sends a notification by Discord when the Traefik proxy of a server is outdated. |
+| `id` | String | Read-only | Always `discord`. |
+| `team_id` | Number | Read-only | ID of the team that the settings belong to: the team of the API token. |
 
 ## Import
 

@@ -24,26 +24,17 @@ output "regions" {
 
 ## Schema
 
-### Required
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `cloud_token_uuid` | String | UUID of a `coolify_cloud_token` of DigitalOcean (cloud `digitalocean`): Coolify asks DigitalOcean's API with it. |
-
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `regions` | Attributes List | The list, in DigitalOcean's order. (see [below for nested schema](#nestedatt--regions)) |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `cloud_token_uuid` | String | Yes | UUID of a `coolify_cloud_token` of DigitalOcean (cloud `digitalocean`): Coolify asks DigitalOcean's API with it. |
+| `regions` | Attributes List | Read-only | The list, in DigitalOcean's order. (see [below for nested schema](#nestedatt--regions)) |
 
 <a id="nestedatt--regions"></a>
 ### Nested Schema for `regions`
 
-**Read-Only**
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `features` | List of String | Features of the region, e.g. `ipv6`. |
-| `name` | String | Name, e.g. `Frankfurt 1`. |
-| `sizes` | List of String | Slugs of the sizes that the region offers. |
-| `slug` | String | Slug, e.g. `fra1`: the `region` of a droplet. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `features` | List of String | Read-only | Features of the region, e.g. `ipv6`. |
+| `name` | String | Read-only | Name, e.g. `Frankfurt 1`. |
+| `sizes` | List of String | Read-only | Slugs of the sizes that the region offers. |
+| `slug` | String | Read-only | Slug, e.g. `fra1`: the `region` of a droplet. |

@@ -32,23 +32,16 @@ resource "coolify_server_registry" "ghcr" {
 
 ## Schema
 
-### Required
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `registry` | String | Host of the registry in lower case, with an optional port and without scheme or path, e.g. `ghcr.io` or `registry.example.com:5000`. Use `docker.io` for Docker Hub. Changing it creates a new login. |
-| `server_uuid` | String | UUID of the server. Changing it logs in on the other server. |
-| `username` | String | User name at the registry, without spaces, up to 255 characters. Changing it logs in again. |
-
-### Optional
-
 > **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
 
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `password` | String, Sensitive | Password or access token, up to 20000 characters. Terraform stores it in the state; use `password_wo` to keep it out. Set exactly one of the two. Changing it logs in again. Coolify never returns it, so a change outside Terraform does not show; after an import the next apply logs in again. |
-| `password_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | The password like `password`, but write-only: Terraform never stores it in the plan or the state, so it can come from an ephemeral value. Needs `password_wo_version`: change the version to log in with a new password. |
-| `password_wo_version` | Number | Any number that you change together with `password_wo`: a new version logs in again. After an import the next apply logs in again. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `registry` | String | Yes | Host of the registry in lower case, with an optional port and without scheme or path, e.g. `ghcr.io` or `registry.example.com:5000`. Use `docker.io` for Docker Hub. Changing it creates a new login. |
+| `server_uuid` | String | Yes | UUID of the server. Changing it logs in on the other server. |
+| `username` | String | Yes | User name at the registry, without spaces, up to 255 characters. Changing it logs in again. |
+| `password` | String, Sensitive | No | Password or access token, up to 20000 characters. Terraform stores it in the state; use `password_wo` to keep it out. Set exactly one of the two. Changing it logs in again. Coolify never returns it, so a change outside Terraform does not show; after an import the next apply logs in again. |
+| `password_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | No | The password like `password`, but write-only: Terraform never stores it in the plan or the state, so it can come from an ephemeral value. Needs `password_wo_version`: change the version to log in with a new password. |
+| `password_wo_version` | Number | No | Any number that you change together with `password_wo`: a new version logs in again. After an import the next apply logs in again. |
 
 ## Import
 

@@ -24,31 +24,22 @@ output "small_sizes" {
 
 ## Schema
 
-### Required
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `cloud_token_uuid` | String | UUID of a `coolify_cloud_token` of DigitalOcean (cloud `digitalocean`): Coolify asks DigitalOcean's API with it. |
-
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `sizes` | Attributes List | The list, in DigitalOcean's order. (see [below for nested schema](#nestedatt--sizes)) |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `cloud_token_uuid` | String | Yes | UUID of a `coolify_cloud_token` of DigitalOcean (cloud `digitalocean`): Coolify asks DigitalOcean's API with it. |
+| `sizes` | Attributes List | Read-only | The list, in DigitalOcean's order. (see [below for nested schema](#nestedatt--sizes)) |
 
 <a id="nestedatt--sizes"></a>
 ### Nested Schema for `sizes`
 
-**Read-Only**
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `description` | String | Description, e.g. `Basic`. |
-| `disk` | Number | Disk size in GB. |
-| `memory` | Number | Memory in MB. |
-| `price_hourly` | Number | Price per hour in USD. |
-| `price_monthly` | Number | Price per month in USD. |
-| `regions` | List of String | Slugs of the regions that offer the size. |
-| `slug` | String | Slug, e.g. `s-1vcpu-1gb`: the `size` of a droplet. |
-| `transfer` | Number | Included transfer in TB. |
-| `vcpus` | Number | Number of virtual CPUs. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `description` | String | Read-only | Description, e.g. `Basic`. |
+| `disk` | Number | Read-only | Disk size in GB. |
+| `memory` | Number | Read-only | Memory in MB. |
+| `price_hourly` | Number | Read-only | Price per hour in USD. |
+| `price_monthly` | Number | Read-only | Price per month in USD. |
+| `regions` | List of String | Read-only | Slugs of the regions that offer the size. |
+| `slug` | String | Read-only | Slug, e.g. `s-1vcpu-1gb`: the `size` of a droplet. |
+| `transfer` | Number | Read-only | Included transfer in TB. |
+| `vcpus` | Number | Read-only | Number of virtual CPUs. |

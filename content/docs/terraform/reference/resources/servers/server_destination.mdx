@@ -22,25 +22,13 @@ resource "coolify_server_destination" "staging" {
 
 ## Schema
 
-### Required
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `network` | String | Name of a new Docker network: letters, numbers and `. _ -`, starting with a letter or number, up to 255 characters. Docker's own networks (`bridge`, `host`, `none`) and networks that already exist on the server are refused. Changing it creates a new destination. |
-| `server_uuid` | String | UUID of the server. Changing it creates a new destination on the other server. |
-
-### Optional
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `name` | String | Name of the destination, up to 255 characters. Default: `<server name>-<network>`. |
-
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `type` | String | `standalone` (a Docker server) or `swarm` (a Docker Swarm server), from the server. |
-| `uuid` | String | UUID of the destination, set by Coolify. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `network` | String | Yes | Name of a new Docker network: letters, numbers and `. _ -`, starting with a letter or number, up to 255 characters. Docker's own networks (`bridge`, `host`, `none`) and networks that already exist on the server are refused. Changing it creates a new destination. |
+| `server_uuid` | String | Yes | UUID of the server. Changing it creates a new destination on the other server. |
+| `name` | String | No | Name of the destination, up to 255 characters. Default: `<server name>-<network>`. |
+| `type` | String | Read-only | `standalone` (a Docker server) or `swarm` (a Docker Swarm server), from the server. |
+| `uuid` | String | Read-only | UUID of the destination, set by Coolify. |
 
 ## Import
 

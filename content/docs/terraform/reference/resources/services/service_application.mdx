@@ -28,35 +28,23 @@ resource "coolify_service_application" "web" {
 
 ## Schema
 
-### Required
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `name` | String | Name of the application container in the Compose file of the service (the key under `services:`). Changing it manages the other container. |
-| `service_uuid` | String | UUID of the service. Changing it manages the container of the other service. |
-
-### Optional
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `description` | String | Description of the container. |
-| `exclude_from_status` | Boolean | Whether the status of the service ignores this container (e.g. a container that runs once and exits). |
-| `human_name` | String | Display name of the container in Coolify, up to 255 characters. |
-| `image` | String | Docker image of the container, e.g. `nginx:1.27-alpine`. Coolify writes it into the Compose file of the service (the next start pulls it). When `coolify_service` sets `docker_compose`, set the image there instead: a new Compose file sets the image from the file again. |
-| `is_force_https_enabled` | Boolean | Whether the proxy redirects HTTP to HTTPS. |
-| `is_gzip_enabled` | Boolean | Whether the proxy compresses the answers of the container (gzip). |
-| `is_log_drain_enabled` | Boolean | Whether Coolify sends the logs of the container to the log drain of the server. Coolify refuses `true` (422) unless the server has a log drain. |
-| `is_permanent_redirect_enabled` | Boolean | Whether the HTTP to HTTPS and the www redirects are permanent (301/308) instead of temporary (302/307). |
-| `is_stripprefix_enabled` | Boolean | Whether the proxy removes the path of a URL with a path before it passes the request on. |
-| `max_restart_count` | Number | How often Docker may restart the crashed container before Coolify stops it; `0` turns the limit off. |
-| `redirect` | String | How the proxy handles www and non-www domains: `both` (no redirect), `www` (non-www to www) or `non-www` (www to non-www). Coolify refuses `www` and `non-www` (422) unless the URLs of the container have both a www and a non-www domain. |
-| `traefik_certificate_resolver` | String | Traefik certificate resolver of the container: letters, numbers, `_` and `-`, up to 255 characters; `none` uses no resolver. Without it Coolify uses the setting of the server. |
-
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `uuid` | String | UUID of the container in Coolify. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `name` | String | Yes | Name of the application container in the Compose file of the service (the key under `services:`). Changing it manages the other container. |
+| `service_uuid` | String | Yes | UUID of the service. Changing it manages the container of the other service. |
+| `description` | String | No | Description of the container. |
+| `exclude_from_status` | Boolean | No | Whether the status of the service ignores this container (e.g. a container that runs once and exits). |
+| `human_name` | String | No | Display name of the container in Coolify, up to 255 characters. |
+| `image` | String | No | Docker image of the container, e.g. `nginx:1.27-alpine`. Coolify writes it into the Compose file of the service (the next start pulls it). When `coolify_service` sets `docker_compose`, set the image there instead: a new Compose file sets the image from the file again. |
+| `is_force_https_enabled` | Boolean | No | Whether the proxy redirects HTTP to HTTPS. |
+| `is_gzip_enabled` | Boolean | No | Whether the proxy compresses the answers of the container (gzip). |
+| `is_log_drain_enabled` | Boolean | No | Whether Coolify sends the logs of the container to the log drain of the server. Coolify refuses `true` (422) unless the server has a log drain. |
+| `is_permanent_redirect_enabled` | Boolean | No | Whether the HTTP to HTTPS and the www redirects are permanent (301/308) instead of temporary (302/307). |
+| `is_stripprefix_enabled` | Boolean | No | Whether the proxy removes the path of a URL with a path before it passes the request on. |
+| `max_restart_count` | Number | No | How often Docker may restart the crashed container before Coolify stops it; `0` turns the limit off. |
+| `redirect` | String | No | How the proxy handles www and non-www domains: `both` (no redirect), `www` (non-www to www) or `non-www` (www to non-www). Coolify refuses `www` and `non-www` (422) unless the URLs of the container have both a www and a non-www domain. |
+| `traefik_certificate_resolver` | String | No | Traefik certificate resolver of the container: letters, numbers, `_` and `-`, up to 255 characters; `none` uses no resolver. Without it Coolify uses the setting of the server. |
+| `uuid` | String | Read-only | UUID of the container in Coolify. |
 
 ## Import
 

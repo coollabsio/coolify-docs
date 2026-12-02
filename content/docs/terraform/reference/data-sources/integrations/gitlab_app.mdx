@@ -24,24 +24,17 @@ output "gitlab_api_url" {
 
 ## Schema
 
-### Optional
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `id` | Number | Numeric ID of the GitLab app. Set `id`, `uuid` or `name`. |
-| `name` | String | Name of the GitLab app. Set `id`, `uuid` or `name`. Names are not unique: when more apps have the name, use `uuid`. |
-| `uuid` | String | UUID of the GitLab app. Set `id`, `uuid` or `name`. |
-
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `api_url` | String | URL of the GitLab API. |
-| `client_id` | String | Application ID of the GitLab OAuth application. |
-| `custom_port` | Number | SSH port for git over SSH. |
-| `custom_user` | String | SSH user for git over SSH. |
-| `group_name` | String | GitLab group of the app. |
-| `html_url` | String | URL of the GitLab instance. |
-| `is_public` | Boolean | The app is Coolify's public source (public repositories only). |
-| `is_system_wide` | Boolean | The app is available to every team of the instance. |
-| `redirect_uri` | String | Redirect URI of the OAuth application. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `id` | Number | No | Numeric ID of the GitLab app. Set `id`, `uuid` or `name`. |
+| `name` | String | No | Name of the GitLab app. Set `id`, `uuid` or `name`. Names are not unique: when more apps have the name, use `uuid`. |
+| `uuid` | String | No | UUID of the GitLab app. Set `id`, `uuid` or `name`. |
+| `api_url` | String | Read-only | URL of the GitLab API. |
+| `client_id` | String | Read-only | Application ID of the GitLab OAuth application. |
+| `custom_port` | Number | Read-only | SSH port for git over SSH. |
+| `custom_user` | String | Read-only | SSH user for git over SSH. |
+| `group_name` | String | Read-only | GitLab group of the app. |
+| `html_url` | String | Read-only | URL of the GitLab instance. |
+| `is_public` | Boolean | Read-only | The app is Coolify's public source (public repositories only). |
+| `is_system_wide` | Boolean | Read-only | The app is available to every team of the instance. |
+| `redirect_uri` | String | Read-only | Redirect URI of the OAuth application. |

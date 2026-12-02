@@ -29,15 +29,8 @@ action "coolify_run_docker_cleanup" "worker" {
 
 ## Schema
 
-### Required
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `server_uuid` | String | UUID of the server. |
-
-### Optional
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `delete_unused_networks` | Boolean | Also delete Docker networks that no container uses. Default: the server's setting. |
-| `delete_unused_volumes` | Boolean | Also delete Docker volumes that no container uses. **This deletes data.** Default: the server's setting (`delete_unused_volumes` of `coolify_server_docker_cleanup`). |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `server_uuid` | String | Yes | UUID of the server. |
+| `delete_unused_networks` | Boolean | No | Also delete Docker networks that no container uses. Default: the server's setting. |
+| `delete_unused_volumes` | Boolean | No | Also delete Docker volumes that no container uses. **This deletes data.** Default: the server's setting (`delete_unused_volumes` of `coolify_server_docker_cleanup`). |

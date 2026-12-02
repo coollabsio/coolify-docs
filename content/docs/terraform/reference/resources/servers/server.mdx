@@ -39,32 +39,20 @@ resource "coolify_server" "web" {
 
 ## Schema
 
-### Required
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `ip` | String | IP address or host name that Coolify connects to over SSH. An IPv6 address must be in its short lower-case form without brackets (e.g. `2a01:4f8::1`), as Coolify stores it. No other server may use the same address and port. |
-| `name` | String | Name of the server. Coolify requires 3 to 255 characters: letters, numbers, spaces and `- _ . / @ & ( ) # , : +`. |
-| `private_key_uuid` | String | UUID of the `coolify_private_key` that Coolify uses for SSH. Coolify does not return it, so a change made outside Terraform does not show in the plan. |
-
-### Optional
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `description` | String | Description of the server, up to 255 characters: letters, numbers, spaces and `- _ . , ! ? ( ) ' " + = * / @ &`. Omit it for no description (`""` is not allowed). |
-| `instant_validate` | Boolean | Validate the server after create, and after every update while it is `true`: Coolify connects over SSH and checks Docker. The validation runs in the background; `is_reachable` and `is_usable` show the result on a later refresh. |
-| `port` | Number | SSH port. Default: `22`. |
-| `proxy_type` | String | Proxy that Coolify runs on the server: `TRAEFIK` (Coolify's default), `CADDY`, `NGINX` or `NONE`. Changing it later starts the new proxy, so the API token then needs the `deploy` permission. |
-| `server_role` | String | What the server is for: `both` (Coolify's default: build and run), `build` (builds only; a server with resources cannot become one) or `deployment` (runs only; needs a build server in the team that Coolify has validated: reachable and usable). |
-| `user` | String | SSH user: letters, numbers and `. _ -`. Default: `root`. Another user needs passwordless sudo on the server. |
-
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `is_reachable` | Boolean | Whether Coolify reached the server over SSH at its last check. |
-| `is_usable` | Boolean | Whether the server passed Coolify's validation and can run resources. |
-| `uuid` | String | UUID of the server, set by Coolify. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `ip` | String | Yes | IP address or host name that Coolify connects to over SSH. An IPv6 address must be in its short lower-case form without brackets (e.g. `2a01:4f8::1`), as Coolify stores it. No other server may use the same address and port. |
+| `name` | String | Yes | Name of the server. Coolify requires 3 to 255 characters: letters, numbers, spaces and `- _ . / @ & ( ) # , : +`. |
+| `private_key_uuid` | String | Yes | UUID of the `coolify_private_key` that Coolify uses for SSH. Coolify does not return it, so a change made outside Terraform does not show in the plan. |
+| `description` | String | No | Description of the server, up to 255 characters: letters, numbers, spaces and `- _ . , ! ? ( ) ' " + = * / @ &`. Omit it for no description (`""` is not allowed). |
+| `instant_validate` | Boolean | No | Validate the server after create, and after every update while it is `true`: Coolify connects over SSH and checks Docker. The validation runs in the background; `is_reachable` and `is_usable` show the result on a later refresh. |
+| `port` | Number | No | SSH port. Default: `22`. |
+| `proxy_type` | String | No | Proxy that Coolify runs on the server: `TRAEFIK` (Coolify's default), `CADDY`, `NGINX` or `NONE`. Changing it later starts the new proxy, so the API token then needs the `deploy` permission. |
+| `server_role` | String | No | What the server is for: `both` (Coolify's default: build and run), `build` (builds only; a server with resources cannot become one) or `deployment` (runs only; needs a build server in the team that Coolify has validated: reachable and usable). |
+| `user` | String | No | SSH user: letters, numbers and `. _ -`. Default: `root`. Another user needs passwordless sudo on the server. |
+| `is_reachable` | Boolean | Read-only | Whether Coolify reached the server over SSH at its last check. |
+| `is_usable` | Boolean | Read-only | Whether the server passed Coolify's validation and can run resources. |
+| `uuid` | String | Read-only | UUID of the server, set by Coolify. |
 
 ## Import
 

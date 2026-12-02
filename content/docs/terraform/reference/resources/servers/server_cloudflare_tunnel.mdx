@@ -28,12 +28,10 @@ resource "coolify_server_cloudflare_tunnel" "example" {
 
 ## Schema
 
-### Required
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `is_cloudflare_tunnel` | Boolean | Whether Coolify connects to the server through a Cloudflare Tunnel; set the server's `ip` to the SSH host name of the tunnel. A change makes Coolify forget the pinned SSH host key of the server. Turning it off sets the server's `ip` back to the address before the last change, when Coolify has one. |
-| `server_uuid` | String | UUID of the server. Changing it manages the settings of the other server. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `is_cloudflare_tunnel` | Boolean | Yes | Whether Coolify connects to the server through a Cloudflare Tunnel; set the server's `ip` to the SSH host name of the tunnel. A change makes Coolify forget the pinned SSH host key of the server. Turning it off sets the server's `ip` back to the address before the last change, when Coolify has one. |
+| `server_uuid` | String | Yes | UUID of the server. Changing it manages the settings of the other server. |
 
 ## Import
 

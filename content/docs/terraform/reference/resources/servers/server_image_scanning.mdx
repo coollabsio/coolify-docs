@@ -24,21 +24,14 @@ resource "coolify_server_image_scanning" "example" {
 
 ## Schema
 
-### Required
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `server_uuid` | String | UUID of the server. Changing it manages the settings of the other server. |
-
-### Optional
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `image_scan_cpus` | Number | CPU limit of each scanner step: 0.5, 1, 2 or 4. Coolify refuses more than the server has. Needs Coolify v4.7.3 or newer. |
-| `image_scan_grype_timeout` | Number | Time limit of one Grype run (vulnerability match) in seconds: 300, 600, 1200, 1800 or 3600. Needs Coolify v4.7.3 or newer. |
-| `image_scan_memory_mb` | Number | Memory limit of each scanner step in MB: 1024, 2048, 4096 or 8192. Coolify refuses more than the server has. Needs Coolify v4.7.2 or newer. |
-| `image_scan_syft_timeout` | Number | Time limit of one Syft run (package list of an image) in seconds: 300, 600, 1200, 1800 or 3600. Needs Coolify v4.7.3 or newer. |
-| `is_image_scan_enabled` | Boolean | Scan the images of the server's resources. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `server_uuid` | String | Yes | UUID of the server. Changing it manages the settings of the other server. |
+| `image_scan_cpus` | Number | No | CPU limit of each scanner step: 0.5, 1, 2 or 4. Coolify refuses more than the server has. Needs Coolify v4.7.3 or newer. |
+| `image_scan_grype_timeout` | Number | No | Time limit of one Grype run (vulnerability match) in seconds: 300, 600, 1200, 1800 or 3600. Needs Coolify v4.7.3 or newer. |
+| `image_scan_memory_mb` | Number | No | Memory limit of each scanner step in MB: 1024, 2048, 4096 or 8192. Coolify refuses more than the server has. Needs Coolify v4.7.2 or newer. |
+| `image_scan_syft_timeout` | Number | No | Time limit of one Syft run (package list of an image) in seconds: 300, 600, 1200, 1800 or 3600. Needs Coolify v4.7.3 or newer. |
+| `is_image_scan_enabled` | Boolean | No | Scan the images of the server's resources. |
 
 ## Import
 

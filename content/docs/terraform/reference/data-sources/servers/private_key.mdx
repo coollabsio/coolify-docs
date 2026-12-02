@@ -24,17 +24,10 @@ output "deploy_public_key" {
 
 ## Schema
 
-### Optional
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `name` | String | Name of the private key. Set `uuid` or `name`. Names are not unique: when more keys have the name, use `uuid`. |
-| `uuid` | String | UUID of the private key. Set `uuid` or `name`. |
-
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `description` | String | Description of the private key. |
-| `fingerprint` | String | SHA-256 fingerprint of the public key, as Coolify shows it. |
-| `public_key` | String | The OpenSSH public key. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `name` | String | No | Name of the private key. Set `uuid` or `name`. Names are not unique: when more keys have the name, use `uuid`. |
+| `uuid` | String | No | UUID of the private key. Set `uuid` or `name`. |
+| `description` | String | Read-only | Description of the private key. |
+| `fingerprint` | String | Read-only | SHA-256 fingerprint of the public key, as Coolify shows it. |
+| `public_key` | String | Read-only | The OpenSSH public key. |

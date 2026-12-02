@@ -24,26 +24,17 @@ output "ubuntu" {
 
 ## Schema
 
-### Required
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `cloud_token_uuid` | String | UUID of a `coolify_cloud_token` of Vultr (cloud `vultr`): Coolify asks Vultr's API with it. |
-
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `operating_systems` | Attributes List | The list, in Vultr's order. (see [below for nested schema](#nestedatt--operating_systems)) |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `cloud_token_uuid` | String | Yes | UUID of a `coolify_cloud_token` of Vultr (cloud `vultr`): Coolify asks Vultr's API with it. |
+| `operating_systems` | Attributes List | Read-only | The list, in Vultr's order. (see [below for nested schema](#nestedatt--operating_systems)) |
 
 <a id="nestedatt--operating_systems"></a>
 ### Nested Schema for `operating_systems`
 
-**Read-Only**
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `arch` | String | Architecture, e.g. `x64`. |
-| `family` | String | Family, e.g. `ubuntu`. |
-| `id` | Number | ID: the `os_id` of an instance. |
-| `name` | String | Name, e.g. `Ubuntu 24.04 LTS x64`. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `arch` | String | Read-only | Architecture, e.g. `x64`. |
+| `family` | String | Read-only | Family, e.g. `ubuntu`. |
+| `id` | Number | Read-only | ID: the `os_id` of an instance. |
+| `name` | String | Read-only | Name, e.g. `Ubuntu 24.04 LTS x64`. |

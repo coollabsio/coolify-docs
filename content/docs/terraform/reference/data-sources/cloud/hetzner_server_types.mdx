@@ -25,51 +25,35 @@ output "types" {
 
 ## Schema
 
-### Required
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `cloud_token_uuid` | String | UUID of a `coolify_cloud_token` of Hetzner (cloud `hetzner`): Coolify asks Hetzner's API with it. |
-
-### Optional
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `location` | String | Only the types that can be ordered in this location, e.g. `nbg1`. |
-
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `server_types` | Attributes List | The list, in Hetzner's order. (see [below for nested schema](#nestedatt--server_types)) |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `cloud_token_uuid` | String | Yes | UUID of a `coolify_cloud_token` of Hetzner (cloud `hetzner`): Coolify asks Hetzner's API with it. |
+| `location` | String | No | Only the types that can be ordered in this location, e.g. `nbg1`. |
+| `server_types` | Attributes List | Read-only | The list, in Hetzner's order. (see [below for nested schema](#nestedatt--server_types)) |
 
 <a id="nestedatt--server_types"></a>
 ### Nested Schema for `server_types`
 
-**Read-Only**
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `architecture` | String | CPU architecture: `x86` or `arm`. The image must have the same. |
-| `cores` | Number | Number of CPU cores. |
-| `cpu_type` | String | `shared` or `dedicated`. |
-| `description` | String | Description. |
-| `disk` | Number | Disk size in GB. |
-| `id` | Number | ID of the server type. |
-| `locations` | List of String | Names of the locations where the type can be ordered. |
-| `memory` | Number | Memory in GB. |
-| `name` | String | Name, e.g. `cx23`: the `server_type` of a server. |
-| `prices` | Attributes List | Prices per location (in EUR). (see [below for nested schema](#nestedatt--server_types--prices)) |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `architecture` | String | Read-only | CPU architecture: `x86` or `arm`. The image must have the same. |
+| `cores` | Number | Read-only | Number of CPU cores. |
+| `cpu_type` | String | Read-only | `shared` or `dedicated`. |
+| `description` | String | Read-only | Description. |
+| `disk` | Number | Read-only | Disk size in GB. |
+| `id` | Number | Read-only | ID of the server type. |
+| `locations` | List of String | Read-only | Names of the locations where the type can be ordered. |
+| `memory` | Number | Read-only | Memory in GB. |
+| `name` | String | Read-only | Name, e.g. `cx23`: the `server_type` of a server. |
+| `prices` | Attributes List | Read-only | Prices per location (in EUR). (see [below for nested schema](#nestedatt--server_types--prices)) |
 
 <a id="nestedatt--server_types--prices"></a>
 ### Nested Schema for `server_types.prices`
 
-**Read-Only**
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `location` | String | Name of the location. |
-| `price_hourly_gross` | String | Price per hour with VAT. |
-| `price_hourly_net` | String | Price per hour without VAT. |
-| `price_monthly_gross` | String | Price per month with VAT. |
-| `price_monthly_net` | String | Price per month without VAT. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `location` | String | Read-only | Name of the location. |
+| `price_hourly_gross` | String | Read-only | Price per hour with VAT. |
+| `price_hourly_net` | String | Read-only | Price per hour without VAT. |
+| `price_monthly_gross` | String | Read-only | Price per month with VAT. |
+| `price_monthly_net` | String | Read-only | Price per month without VAT. |

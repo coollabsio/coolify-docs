@@ -24,30 +24,21 @@ output "plans" {
 
 ## Schema
 
-### Required
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `cloud_token_uuid` | String | UUID of a `coolify_cloud_token` of Vultr (cloud `vultr`): Coolify asks Vultr's API with it. |
-
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `plans` | Attributes List | The list, in Vultr's order. (see [below for nested schema](#nestedatt--plans)) |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `cloud_token_uuid` | String | Yes | UUID of a `coolify_cloud_token` of Vultr (cloud `vultr`): Coolify asks Vultr's API with it. |
+| `plans` | Attributes List | Read-only | The list, in Vultr's order. (see [below for nested schema](#nestedatt--plans)) |
 
 <a id="nestedatt--plans"></a>
 ### Nested Schema for `plans`
 
-**Read-Only**
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `bandwidth` | Number | Included transfer in GB. |
-| `disk` | Number | Disk size in GB. |
-| `id` | String | ID, e.g. `vc2-1c-1gb`: the `plan` of an instance. |
-| `locations` | List of String | IDs of the regions that offer the plan. |
-| `monthly_cost` | Number | Price per month in USD. |
-| `ram` | Number | Memory in MB. |
-| `type` | String | Type of the plan, e.g. `vc2`. |
-| `vcpu_count` | Number | Number of virtual CPUs. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `bandwidth` | Number | Read-only | Included transfer in GB. |
+| `disk` | Number | Read-only | Disk size in GB. |
+| `id` | String | Read-only | ID, e.g. `vc2-1c-1gb`: the `plan` of an instance. |
+| `locations` | List of String | Read-only | IDs of the regions that offer the plan. |
+| `monthly_cost` | Number | Read-only | Price per month in USD. |
+| `ram` | Number | Read-only | Memory in MB. |
+| `type` | String | Read-only | Type of the plan, e.g. `vc2`. |
+| `vcpu_count` | Number | Read-only | Number of virtual CPUs. |

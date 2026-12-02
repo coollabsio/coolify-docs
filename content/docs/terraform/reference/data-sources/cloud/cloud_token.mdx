@@ -24,15 +24,8 @@ output "hetzner_token_uuid" {
 
 ## Schema
 
-### Optional
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `name` | String | Name of the cloud token. Set `uuid` or `name`. Names are not unique: when more cloud tokens have the name, use `uuid`. |
-| `uuid` | String | UUID of the cloud token. Set `uuid` or `name`. |
-
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `cloud_provider` | String | The cloud of the token, e.g. `hetzner`. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `name` | String | No | Name of the cloud token. Set `uuid` or `name`. Names are not unique: when more cloud tokens have the name, use `uuid`. |
+| `uuid` | String | No | UUID of the cloud token. Set `uuid` or `name`. |
+| `cloud_provider` | String | Read-only | The cloud of the token, e.g. `hetzner`. |

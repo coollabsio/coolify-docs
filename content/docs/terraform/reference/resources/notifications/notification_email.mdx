@@ -44,56 +44,49 @@ resource "coolify_notification_email" "example" {
 
 ## Schema
 
-### Optional
-
 > **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
 
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `backup_failure_email_notifications` | Boolean | Whether Coolify sends a notification by email when a database backup fails. |
-| `backup_success_email_notifications` | Boolean | Whether Coolify sends a notification by email when a database backup succeeds. |
-| `deployment_commit_details_email_notifications` | Boolean | Whether the deployment emails include the details of the commit. |
-| `deployment_failure_email_notifications` | Boolean | Whether Coolify sends a notification by email when a deployment fails. |
-| `deployment_success_email_notifications` | Boolean | Whether Coolify sends a notification by email when a deployment succeeds. |
-| `docker_cleanup_failure_email_notifications` | Boolean | Whether Coolify sends a notification by email when a Docker cleanup of a server fails. |
-| `docker_cleanup_success_email_notifications` | Boolean | Whether Coolify sends a notification by email when a Docker cleanup of a server succeeds. |
-| `image_vulnerabilities_email_notifications` | Boolean | Whether Coolify sends a notification by email when an image scan finds vulnerabilities. Needs Coolify v4.7.0 or newer. |
-| `resend_api_key` | String, Sensitive | API key of Resend, up to 255 characters. Terraform stores it in the state; use `resend_api_key_wo` to keep it out. The provider never reads it back (Coolify returns it only to tokens with `read:sensitive`), so a change made outside Terraform does not show in the plan. Removing it from the configuration keeps the value in Coolify. |
-| `resend_api_key_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | Like `resend_api_key`, but write-only: Terraform never stores it. Needs `resend_api_key_wo_version`; change the version to send a new value. |
-| `resend_api_key_wo_version` | Number | Any number that you change together with `resend_api_key_wo`: a new version sends the value. |
-| `resend_enabled` | Boolean | Whether Coolify sends the team's emails with Resend. |
-| `resend_from_address` | String | Sender address of the emails sent by Resend. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. Needs Coolify v4.7.0 or newer. |
-| `resend_from_name` | String | Sender name of the emails sent by Resend, up to 255 characters. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. Needs Coolify v4.7.0 or newer. |
-| `restart_limit_reached_email_notifications` | Boolean | Whether Coolify sends a notification by email when a container is restarted too often and reaches its restart limit. |
-| `scheduled_task_failure_email_notifications` | Boolean | Whether Coolify sends a notification by email when a scheduled task fails. |
-| `scheduled_task_success_email_notifications` | Boolean | Whether Coolify sends a notification by email when a scheduled task succeeds. |
-| `server_disk_usage_email_notifications` | Boolean | Whether Coolify sends a notification by email when the disk usage of a server is above its limit. |
-| `server_patch_email_notifications` | Boolean | Whether Coolify sends a notification by email when a server has package updates. |
-| `server_reachable_email_notifications` | Boolean | Whether Coolify sends a notification by email when a server is reachable again. |
-| `server_unreachable_email_notifications` | Boolean | Whether Coolify sends a notification by email when a server is not reachable. |
-| `smtp_ehlo_domain` | String | Host name that Coolify sends with SMTP `EHLO`, up to 253 characters. Coolify uses the system's when it is not set. |
-| `smtp_enabled` | Boolean | Whether Coolify sends the team's emails with the SMTP server of this resource. Coolify turns it (and `resend_enabled`) off by itself after 3 failed deliveries in a row. |
-| `smtp_encryption` | String | Encryption of the SMTP connection: `starttls`, `tls` or `none`. |
-| `smtp_from_address` | String | Sender address of the emails sent by SMTP. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. |
-| `smtp_from_name` | String | Sender name of the emails sent by SMTP, up to 255 characters. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. |
-| `smtp_host` | String | Host name or IP address of the SMTP server, up to 255 characters. Since v4.7 Coolify resolves it and refuses local addresses (and private ones on Coolify Cloud) unless an instance admin allows them. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. |
-| `smtp_password` | String, Sensitive | Password for the SMTP server, up to 255 characters. Terraform stores it in the state; use `smtp_password_wo` to keep it out. The provider never reads it back (Coolify returns it only to tokens with `read:sensitive`), so a change made outside Terraform does not show in the plan. Removing it from the configuration keeps the value in Coolify. |
-| `smtp_password_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | Like `smtp_password`, but write-only: Terraform never stores it. Needs `smtp_password_wo_version`; change the version to send a new value. |
-| `smtp_password_wo_version` | Number | Any number that you change together with `smtp_password_wo`: a new version sends the value. |
-| `smtp_port` | Number | Port of the SMTP server, 1 to 65535. |
-| `smtp_recipients` | String | Recipients of the notification emails (comma separated), up to 1000 characters. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. |
-| `smtp_timeout` | Number | Timeout of the SMTP connection in seconds, 0 or more. |
-| `smtp_username` | String | User name for the SMTP server, up to 255 characters. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. |
-| `status_change_email_notifications` | Boolean | Whether Coolify sends a notification by email when the status of a resource changes (for example, it stops). |
-| `traefik_outdated_email_notifications` | Boolean | Whether Coolify sends a notification by email when the Traefik proxy of a server is outdated. |
-| `use_instance_email_settings` | Boolean | Whether Coolify sends the team's emails with the email settings of the instance (`coolify_setting_email`) instead. |
-
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `id` | String | Always `email`. |
-| `team_id` | Number | ID of the team that the settings belong to: the team of the API token. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `backup_failure_email_notifications` | Boolean | No | Whether Coolify sends a notification by email when a database backup fails. |
+| `backup_success_email_notifications` | Boolean | No | Whether Coolify sends a notification by email when a database backup succeeds. |
+| `deployment_commit_details_email_notifications` | Boolean | No | Whether the deployment emails include the details of the commit. |
+| `deployment_failure_email_notifications` | Boolean | No | Whether Coolify sends a notification by email when a deployment fails. |
+| `deployment_success_email_notifications` | Boolean | No | Whether Coolify sends a notification by email when a deployment succeeds. |
+| `docker_cleanup_failure_email_notifications` | Boolean | No | Whether Coolify sends a notification by email when a Docker cleanup of a server fails. |
+| `docker_cleanup_success_email_notifications` | Boolean | No | Whether Coolify sends a notification by email when a Docker cleanup of a server succeeds. |
+| `image_vulnerabilities_email_notifications` | Boolean | No | Whether Coolify sends a notification by email when an image scan finds vulnerabilities. Needs Coolify v4.7.0 or newer. |
+| `resend_api_key` | String, Sensitive | No | API key of Resend, up to 255 characters. Terraform stores it in the state; use `resend_api_key_wo` to keep it out. The provider never reads it back (Coolify returns it only to tokens with `read:sensitive`), so a change made outside Terraform does not show in the plan. Removing it from the configuration keeps the value in Coolify. |
+| `resend_api_key_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | No | Like `resend_api_key`, but write-only: Terraform never stores it. Needs `resend_api_key_wo_version`; change the version to send a new value. |
+| `resend_api_key_wo_version` | Number | No | Any number that you change together with `resend_api_key_wo`: a new version sends the value. |
+| `resend_enabled` | Boolean | No | Whether Coolify sends the team's emails with Resend. |
+| `resend_from_address` | String | No | Sender address of the emails sent by Resend. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. Needs Coolify v4.7.0 or newer. |
+| `resend_from_name` | String | No | Sender name of the emails sent by Resend, up to 255 characters. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. Needs Coolify v4.7.0 or newer. |
+| `restart_limit_reached_email_notifications` | Boolean | No | Whether Coolify sends a notification by email when a container is restarted too often and reaches its restart limit. |
+| `scheduled_task_failure_email_notifications` | Boolean | No | Whether Coolify sends a notification by email when a scheduled task fails. |
+| `scheduled_task_success_email_notifications` | Boolean | No | Whether Coolify sends a notification by email when a scheduled task succeeds. |
+| `server_disk_usage_email_notifications` | Boolean | No | Whether Coolify sends a notification by email when the disk usage of a server is above its limit. |
+| `server_patch_email_notifications` | Boolean | No | Whether Coolify sends a notification by email when a server has package updates. |
+| `server_reachable_email_notifications` | Boolean | No | Whether Coolify sends a notification by email when a server is reachable again. |
+| `server_unreachable_email_notifications` | Boolean | No | Whether Coolify sends a notification by email when a server is not reachable. |
+| `smtp_ehlo_domain` | String | No | Host name that Coolify sends with SMTP `EHLO`, up to 253 characters. Coolify uses the system's when it is not set. |
+| `smtp_enabled` | Boolean | No | Whether Coolify sends the team's emails with the SMTP server of this resource. Coolify turns it (and `resend_enabled`) off by itself after 3 failed deliveries in a row. |
+| `smtp_encryption` | String | No | Encryption of the SMTP connection: `starttls`, `tls` or `none`. |
+| `smtp_from_address` | String | No | Sender address of the emails sent by SMTP. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. |
+| `smtp_from_name` | String | No | Sender name of the emails sent by SMTP, up to 255 characters. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. |
+| `smtp_host` | String | No | Host name or IP address of the SMTP server, up to 255 characters. Since v4.7 Coolify resolves it and refuses local addresses (and private ones on Coolify Cloud) unless an instance admin allows them. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. |
+| `smtp_password` | String, Sensitive | No | Password for the SMTP server, up to 255 characters. Terraform stores it in the state; use `smtp_password_wo` to keep it out. The provider never reads it back (Coolify returns it only to tokens with `read:sensitive`), so a change made outside Terraform does not show in the plan. Removing it from the configuration keeps the value in Coolify. |
+| `smtp_password_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | No | Like `smtp_password`, but write-only: Terraform never stores it. Needs `smtp_password_wo_version`; change the version to send a new value. |
+| `smtp_password_wo_version` | Number | No | Any number that you change together with `smtp_password_wo`: a new version sends the value. |
+| `smtp_port` | Number | No | Port of the SMTP server, 1 to 65535. |
+| `smtp_recipients` | String | No | Recipients of the notification emails (comma separated), up to 1000 characters. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. |
+| `smtp_timeout` | Number | No | Timeout of the SMTP connection in seconds, 0 or more. |
+| `smtp_username` | String | No | User name for the SMTP server, up to 255 characters. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. |
+| `status_change_email_notifications` | Boolean | No | Whether Coolify sends a notification by email when the status of a resource changes (for example, it stops). |
+| `traefik_outdated_email_notifications` | Boolean | No | Whether Coolify sends a notification by email when the Traefik proxy of a server is outdated. |
+| `use_instance_email_settings` | Boolean | No | Whether Coolify sends the team's emails with the email settings of the instance (`coolify_setting_email`) instead. |
+| `id` | String | Read-only | Always `email`. |
+| `team_id` | Number | Read-only | ID of the team that the settings belong to: the team of the API token. |
 
 ## Import
 

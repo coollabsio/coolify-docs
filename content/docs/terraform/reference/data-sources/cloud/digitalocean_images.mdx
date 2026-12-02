@@ -24,28 +24,19 @@ output "ubuntu" {
 
 ## Schema
 
-### Required
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `cloud_token_uuid` | String | UUID of a `coolify_cloud_token` of DigitalOcean (cloud `digitalocean`): Coolify asks DigitalOcean's API with it. |
-
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `images` | Attributes List | The list, in DigitalOcean's order. (see [below for nested schema](#nestedatt--images)) |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `cloud_token_uuid` | String | Yes | UUID of a `coolify_cloud_token` of DigitalOcean (cloud `digitalocean`): Coolify asks DigitalOcean's API with it. |
+| `images` | Attributes List | Read-only | The list, in DigitalOcean's order. (see [below for nested schema](#nestedatt--images)) |
 
 <a id="nestedatt--images"></a>
 ### Nested Schema for `images`
 
-**Read-Only**
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `description` | String | Description. |
-| `distribution` | String | Distribution, e.g. `Ubuntu`. |
-| `id` | Number | ID of the image. |
-| `name` | String | Name, e.g. `24.04 (LTS) x64`. |
-| `regions` | List of String | Slugs of the regions that have the image. |
-| `slug` | String | Slug, e.g. `ubuntu-24-04-x64`: the `image` of a droplet. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `description` | String | Read-only | Description. |
+| `distribution` | String | Read-only | Distribution, e.g. `Ubuntu`. |
+| `id` | Number | Read-only | ID of the image. |
+| `name` | String | Read-only | Name, e.g. `24.04 (LTS) x64`. |
+| `regions` | List of String | Read-only | Slugs of the regions that have the image. |
+| `slug` | String | Read-only | Slug, e.g. `ubuntu-24-04-x64`: the `image` of a droplet. |

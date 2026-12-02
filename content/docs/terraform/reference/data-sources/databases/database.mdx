@@ -24,36 +24,27 @@ output "main_db_type" {
 
 ## Schema
 
-### Optional
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `name` | String | Name of the database. Set `uuid` or `name`. Names are not unique, also not across types: when more databases have the name, use `uuid`. |
-| `uuid` | String | UUID of the database. Set `uuid` or `name`. |
-
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `description` | String | Description of the database. |
-| `image` | String | Docker image with tag. |
-| `is_public` | Boolean | Whether Coolify makes the database reachable from outside the server on `public_port`. Null for SQLite. |
-| `limits` | Attributes | Resource limits of the container, as Docker takes them. `0` means no limit. (see [below for nested schema](#nestedatt--limits)) |
-| `public_port` | Number | Port on the server for public access. Null when not set and for SQLite. |
-| `status` | String | Status of the container as Coolify saw it last, `<state>:<health>`, e.g. `running:healthy` or `exited:unhealthy`. |
-| `type` | String | Type of the database, as in the name of its resource (`coolify_<type>`): `postgresql`, `mysql`, `mariadb`, `mongodb`, `redis`, `keydb`, `dragonfly`, `clickhouse` or `sqlite`. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `name` | String | No | Name of the database. Set `uuid` or `name`. Names are not unique, also not across types: when more databases have the name, use `uuid`. |
+| `uuid` | String | No | UUID of the database. Set `uuid` or `name`. |
+| `description` | String | Read-only | Description of the database. |
+| `image` | String | Read-only | Docker image with tag. |
+| `is_public` | Boolean | Read-only | Whether Coolify makes the database reachable from outside the server on `public_port`. Null for SQLite. |
+| `limits` | Attributes | Read-only | Resource limits of the container, as Docker takes them. `0` means no limit. (see [below for nested schema](#nestedatt--limits)) |
+| `public_port` | Number | Read-only | Port on the server for public access. Null when not set and for SQLite. |
+| `status` | String | Read-only | Status of the container as Coolify saw it last, `<state>:<health>`, e.g. `running:healthy` or `exited:unhealthy`. |
+| `type` | String | Read-only | Type of the database, as in the name of its resource (`coolify_<type>`): `postgresql`, `mysql`, `mariadb`, `mongodb`, `redis`, `keydb`, `dragonfly`, `clickhouse` or `sqlite`. |
 
 <a id="nestedatt--limits"></a>
 ### Nested Schema for `limits`
 
-**Read-Only**
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `cpu_shares` | Number | Relative CPU weight, e.g. `1024`. |
-| `cpus` | String | Number of CPUs, e.g. `1.5`. |
-| `cpuset` | String | CPUs that the container may use, e.g. `0-1`. |
-| `memory` | String | Memory limit, e.g. `512m`. |
-| `memory_reservation` | String | Soft memory limit. |
-| `memory_swap` | String | Memory plus swap limit. |
-| `memory_swappiness` | Number | Swappiness, 0 to 100. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `cpu_shares` | Number | Read-only | Relative CPU weight, e.g. `1024`. |
+| `cpus` | String | Read-only | Number of CPUs, e.g. `1.5`. |
+| `cpuset` | String | Read-only | CPUs that the container may use, e.g. `0-1`. |
+| `memory` | String | Read-only | Memory limit, e.g. `512m`. |
+| `memory_reservation` | String | Read-only | Soft memory limit. |
+| `memory_swap` | String | Read-only | Memory plus swap limit. |
+| `memory_swappiness` | Number | Read-only | Swappiness, 0 to 100. |

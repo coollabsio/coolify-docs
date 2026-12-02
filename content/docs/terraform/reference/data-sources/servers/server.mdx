@@ -20,22 +20,15 @@ data "coolify_server" "localhost" {
 
 ## Schema
 
-### Optional
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `name` | String | Name of the server. Set `uuid` or `name`. Names are not unique: when more servers have the name, use `uuid`. |
-| `uuid` | String | UUID of the server. Set `uuid` or `name`. |
-
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `description` | String | Description of the server. |
-| `ip` | String | IP address or host name that Coolify connects to over SSH. |
-| `is_reachable` | Boolean | Whether Coolify reached the server over SSH at its last check. |
-| `is_usable` | Boolean | Whether the server passed Coolify's validation and can run resources. |
-| `port` | Number | SSH port. |
-| `proxy_type` | String | Proxy that Coolify runs on the server: `TRAEFIK`, `CADDY`, `NGINX` or `NONE`. |
-| `server_role` | String | What the server is for: `both`, `build` or `deployment`. |
-| `user` | String | SSH user. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `name` | String | No | Name of the server. Set `uuid` or `name`. Names are not unique: when more servers have the name, use `uuid`. |
+| `uuid` | String | No | UUID of the server. Set `uuid` or `name`. |
+| `description` | String | Read-only | Description of the server. |
+| `ip` | String | Read-only | IP address or host name that Coolify connects to over SSH. |
+| `is_reachable` | Boolean | Read-only | Whether Coolify reached the server over SSH at its last check. |
+| `is_usable` | Boolean | Read-only | Whether the server passed Coolify's validation and can run resources. |
+| `port` | Number | Read-only | SSH port. |
+| `proxy_type` | String | Read-only | Proxy that Coolify runs on the server: `TRAEFIK`, `CADDY`, `NGINX` or `NONE`. |
+| `server_role` | String | Read-only | What the server is for: `both`, `build` or `deployment`. |
+| `user` | String | Read-only | SSH user. |

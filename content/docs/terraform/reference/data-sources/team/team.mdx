@@ -22,13 +22,11 @@ output "team_name" {
 
 ## Schema
 
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `description` | String | Description of the team, null when it has none. |
-| `id` | Number | ID of the team (`0` is the root team of the instance). |
-| `is_build_server_fallback_enabled` | Boolean | Whether deployments can fall back to the deployment server when no usable dedicated build server is available. |
-| `name` | String | Name of the team. |
-| `personal_team` | Boolean | Whether it is the personal team of a user. |
-| `scan_images_on_new_servers` | Boolean | Whether the forms that add a server in the Coolify UI start with image scanning on (servers that the API adds keep it off). Null before Coolify v4.7, which does not have the setting. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `description` | String | Read-only | Description of the team, null when it has none. |
+| `id` | Number | Read-only | ID of the team (`0` is the root team of the instance). |
+| `is_build_server_fallback_enabled` | Boolean | Read-only | Whether deployments can fall back to the deployment server when no usable dedicated build server is available. |
+| `name` | String | Read-only | Name of the team. |
+| `personal_team` | Boolean | Read-only | Whether it is the personal team of a user. |
+| `scan_images_on_new_servers` | Boolean | Read-only | Whether the forms that add a server in the Coolify UI start with image scanning on (servers that the API adds keep it off). Null before Coolify v4.7, which does not have the setting. |

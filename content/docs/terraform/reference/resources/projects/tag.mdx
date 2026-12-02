@@ -19,17 +19,10 @@ resource "coolify_tag" "production" {
 
 ## Schema
 
-### Required
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `name` | String | Name of the tag, unique in the team: 2 to 255 characters, lower case, without `<`. A rename changes the tag on every resource that has it. |
-
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `uuid` | String | UUID of the tag, set by Coolify. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `name` | String | Yes | Name of the tag, unique in the team: 2 to 255 characters, lower case, without `<`. A rename changes the tag on every resource that has it. |
+| `uuid` | String | Read-only | UUID of the tag, set by Coolify. |
 
 ## Import
 

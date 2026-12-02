@@ -24,28 +24,19 @@ output "ubuntu_image" {
 
 ## Schema
 
-### Required
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `cloud_token_uuid` | String | UUID of a `coolify_cloud_token` of Hetzner (cloud `hetzner`): Coolify asks Hetzner's API with it. |
-
-### Read-Only
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `images` | Attributes List | The list, in Hetzner's order. (see [below for nested schema](#nestedatt--images)) |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `cloud_token_uuid` | String | Yes | UUID of a `coolify_cloud_token` of Hetzner (cloud `hetzner`): Coolify asks Hetzner's API with it. |
+| `images` | Attributes List | Read-only | The list, in Hetzner's order. (see [below for nested schema](#nestedatt--images)) |
 
 <a id="nestedatt--images"></a>
 ### Nested Schema for `images`
 
-**Read-Only**
-
-| Attribute | Type | Description |
-| :--- | :--- | :--- |
-| `architecture` | String | CPU architecture: `x86` or `arm`. |
-| `description` | String | Description. |
-| `id` | Number | ID of the image: the `image` of a server. |
-| `name` | String | Name, e.g. `ubuntu-24.04`. |
-| `os_flavor` | String | Operating system, e.g. `ubuntu`. |
-| `os_version` | String | Version of the operating system. |
+| Attribute | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `architecture` | String | Read-only | CPU architecture: `x86` or `arm`. |
+| `description` | String | Read-only | Description. |
+| `id` | Number | Read-only | ID of the image: the `image` of a server. |
+| `name` | String | Read-only | Name, e.g. `ubuntu-24.04`. |
+| `os_flavor` | String | Read-only | Operating system, e.g. `ubuntu`. |
+| `os_version` | String | Read-only | Version of the operating system. |
