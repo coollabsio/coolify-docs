@@ -103,12 +103,22 @@ function rewriteLinks(text, currentKind) {
 function renderPage({ title, description, body, kind, heading }) {
   const lines = body.replace(/^\s*# [^\n]*\n/, heading ? `# ${heading}\n` : '').split('\n')
   const out = []
-  // The attributes of a schema list become a table, like the options of the CLI reference.
+  // The attribute lists of a schema (### Required, ### Optional, ### Read-Only, or "Required:" in a
+  // nested schema) become one table with a Required column, like the options of the CLI reference.
+  const requiredValue = { Required: 'Yes', Optional: 'No', 'Read-Only': 'Read-only' }
   let table = []
+  let notes = []
+  let section = null
   const flushTable = () => {
+    if (!table.length && !notes.length) return
+    if (out.at(-1) !== '') out.push('')
+    // A note inside a section (the write-only note of tfplugindocs) goes above the table.
+    if (notes.length) out.push(...notes, '')
+    notes = []
     if (!table.length) return
-    out.push('| Attribute | Type | Description |', '| :--- | :--- | :--- |')
-    for (const [name, type, text] of table) out.push(`| \`${name}\` | ${type} | ${text.trim()} |`)
+    out.push('| Attribute | Type | Required | Description |', '| :--- | :--- | :--- | :--- |')
+    for (const [name, type, required, text] of table) out.push(`| \`${name}\` | ${type} | ${required} | ${text.trim()} |`)
+    out.push('')
     table = []
   }
   let fence = null
@@ -119,23 +129,34 @@ function renderPage({ title, description, body, kind, heading }) {
       if (opening && opening[2].startsWith(fence)) fence = null
       continue
     }
+    // tfplugindocs marks the generated parts with HTML comments, which MDX would show as text.
+    if (/^\s*<!--.*-->\s*$/.test(line)) continue
+    const sectionHeading = line.match(/^(?:### (Required|Optional|Read-Only)|(Required|Optional|Read-Only):)$/)
+    if (sectionHeading) {
+      section = sectionHeading[1] ?? sectionHeading[2]
+      continue
+    }
     const attribute = line.match(schemaItem)
-    if (!attribute) flushTable()
+    if (attribute && section) {
+      const [name, type, text] = attribute.slice(1).map((cell) => escapeText(rewriteLinks(cell, kind)).replaceAll('|', '\\|'))
+      table.push([name, type, requiredValue[section], text])
+      continue
+    }
+    // Blank lines between the sections stay inside the table.
+    if (line.trim() === '' && section) continue
+    if (line.startsWith('>') && section) {
+      notes.push(escapeText(rewriteLinks(line, kind)))
+      continue
+    }
+    section = null
+    flushTable()
     if (opening) {
       fence = opening[2]
       // Shiki highlights HCL; tfplugindocs names Terraform code "terraform".
       out.push(`${opening[1]}${opening[2]}${opening[3] === 'terraform' ? 'hcl' : opening[3]}`)
       continue
     }
-    // tfplugindocs marks the generated parts with HTML comments, which MDX would show as text.
-    if (/^\s*<!--.*-->\s*$/.test(line)) continue
-    if (attribute) {
-      table.push(attribute.slice(1).map((cell) => escapeText(rewriteLinks(cell, kind)).replaceAll('|', '\\|')))
-      continue
-    }
-    // The labels of the nested schemas ("Required:", "Read-Only:").
-    const label = line.match(/^(Required|Optional|Read-Only):$/)
-    out.push(label ? `**${label[1]}**` : escapeText(rewriteLinks(line, kind)))
+    out.push(escapeText(rewriteLinks(line, kind)))
   }
   flushTable()
   return [
