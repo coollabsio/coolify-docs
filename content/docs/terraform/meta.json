@@ -12,6 +12,8 @@
     "---Guides---",
     "guides/troubleshooting",
     "guides/migrate-from-community-providers",
+    "---Other tools---",
+    "opentofu",
     "---Reference---",
     "reference/provider",
     "---Resources---",

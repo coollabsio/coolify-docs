@@ -1,0 +1,62 @@
+---
+title: OpenTofu
+description: Use the Coolify provider with OpenTofu, and deploy without Terraform actions.
+---
+
+# Use the provider with OpenTofu
+
+The provider works with OpenTofu 1.13 or newer. The configuration is the same as for Terraform: run `tofu` where this documentation says `terraform`.
+
+<Callout type="info" title="Not published yet">
+The provider is in testing and not published in the OpenTofu Registry yet. This page shows the setup that works after the first release.
+</Callout>
+
+## What works
+
+| Feature | OpenTofu |
+|---|---|
+| Resources, data sources and imports | Yes |
+| Write-only arguments (`*_wo`) | Yes |
+| Actions (`coolify_deploy`, `coolify_start`, `coolify_stop`, validations, run now) | No: OpenTofu has no `action` blocks yet |
+
+The tests of the provider run with OpenTofu on every change: all tests against a test double of Coolify, and the service tests against a real Coolify.
+
+## Add the provider
+
+OpenTofu reads `coollabsio/coolify` from the OpenTofu Registry:
+
+```hcl
+terraform {
+  required_version = ">= 1.13"
+
+  required_providers {
+    coolify = {
+      source  = "coollabsio/coolify"
+      version = "~> 0.1"
+    }
+  }
+}
+```
+
+Then download it and authenticate as in [Authentication](/terraform/authentication):
+
+```sh
+tofu init
+```
+
+## Deploy without actions
+
+Resources never deploy on their own, and OpenTofu cannot run the `coolify_deploy` action. Deploy after `tofu apply` with the [Coolify CLI](/cli/what-is-the-coolify-cli) instead. Give the UUID of the application to the CLI with an output:
+
+```hcl
+output "web_uuid" {
+  value = coolify_application.web.uuid
+}
+```
+
+```sh
+tofu apply
+coolify deploy uuid "$(tofu output -raw web_uuid)"
+```
+
+The CLI has its own token: see [CLI authentication](/cli/authentication).
