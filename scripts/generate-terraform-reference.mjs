@@ -24,6 +24,28 @@ const kinds = [
 ]
 // The guides in the order of the sidebar; other guides follow in name order.
 const guideOrder = ['getting-started', 'troubleshooting', 'migrate-from-community-providers']
+// The sidebar groups of the resources and data sources, in sidebar order, like the command groups of
+// the CLI reference. A page goes into the first group whose pattern matches its name (without
+// coolify_). In the sidebar the name loses the prefix `strip`; the page heading keeps the full name.
+const groups = [
+  { folder: 'projects', title: 'Projects', match: /^(project|tag|resources)(_|$)/, strip: 'project_' },
+  { folder: 'applications', title: 'Applications', match: /^application(_|$)/, strip: 'application_' },
+  {
+    folder: 'databases',
+    title: 'Databases',
+    match: /^(database|clickhouse|dragonfly|keydb|mariadb|mongodb|mysql|postgresql|redis|sqlite)(_|$)/,
+    strip: 'database_',
+  },
+  { folder: 'services', title: 'Services', match: /^service(_|$)/, strip: 'service_' },
+  { folder: 'servers', title: 'Servers', match: /^(server|private_key|destinations)(_|$)/, strip: 'server_' },
+  { folder: 'cloud', title: 'Cloud servers', match: /^(cloud|hetzner|digitalocean|vultr|hostinger)_/ },
+  { folder: 'notifications', title: 'Notifications', match: /^notification_/, strip: 'notification_' },
+  { folder: 'integrations', title: 'Integrations', match: /^(github_app|gitlab_app|gitea_app|integration_token|s3_storage|dns_zone)/ },
+  { folder: 'team', title: 'Team and instance', match: /^(team|setting)(_|$)/ },
+  { folder: 'other', title: 'Other', match: /^/ },
+]
+// The URL path of each reference page, by kind and name, for the links between the pages.
+const pagePaths = {}
 
 /** The front matter (page_title, description) and the body of a tfplugindocs page. */
 function parsePage(source) {
@@ -71,15 +93,15 @@ function rewriteLinks(text, currentKind) {
     const kind = parts.length > 1 ? parts.at(-2) : currentKind
     if (name === 'index') return `](/terraform/reference/provider${hash})`
     if (kind === 'guides') return `](/terraform/guides/${name}${hash})`
-    const known = kinds.find((k) => k.source === kind)
-    return known ? `](/terraform/reference/${known.folder}/${name}${hash})` : all
+    const page = pagePaths[kind]?.[name]
+    return page ? `](${page}${hash})` : all
   })
 }
 
 /** The MDX of one page: front matter, then the body without its first heading (the page title
- *  shows it) and with code blocks kept as they are. */
-function renderPage({ title, description, body, kind }) {
-  const lines = body.replace(/^\s*# [^\n]*\n/, '').split('\n')
+ *  shows it, or `heading` replaces it) and with code blocks kept as they are. */
+function renderPage({ title, description, body, kind, heading }) {
+  const lines = body.replace(/^\s*# [^\n]*\n/, heading ? `# ${heading}\n` : '').split('\n')
   const out = []
   let fence = null
   for (const line of lines) {
@@ -152,27 +174,57 @@ async function generate(docs) {
   }
   await writeFile(path.join(output, 'guides', 'meta.json'), `${JSON.stringify({ title: 'Guides', pages: guides }, null, 2)}\n`)
 
-  const referencePages = []
+  // Each page's place: the actions in one list, the resources and data sources in groups.
+  const pages = {}
   for (const kind of kinds) {
     const names = (await markdownFiles(path.join(docs, kind.source))).map((file) => file.slice(0, -3))
-    if (!names.length) continue
-    const folder = path.join(output, 'reference', kind.folder)
-    await mkdir(folder, { recursive: true })
-    for (const name of names) {
-      const page = parsePage(await readFile(path.join(docs, kind.source, `${name}.md`), 'utf8'))
+    pagePaths[kind.source] = {}
+    pages[kind.source] = names.map((name) => {
+      const group = kind.source === 'actions' ? null : groups.find((g) => g.match.test(name))
+      if (group?.folder === 'other') console.warn(`  coolify_${name} (${kind.label}) has no sidebar group: add one`)
+      const label = group?.strip && name.startsWith(group.strip) ? name.slice(group.strip.length) : name
+      const dir = group ? `${kind.folder}/${group.folder}` : kind.folder
+      pagePaths[kind.source][name] = `/terraform/reference/${dir}/${name}`
+      return { name, label, group, dir }
+    })
+  }
+
+  const referencePages = []
+  for (const kind of kinds) {
+    const entries = pages[kind.source]
+    if (!entries.length) continue
+    for (const entry of entries) {
+      const page = parsePage(await readFile(path.join(docs, kind.source, `${entry.name}.md`), 'utf8'))
+      await mkdir(path.join(output, 'reference', entry.dir), { recursive: true })
       await writeFile(
-        path.join(folder, `${name}.mdx`),
+        path.join(output, 'reference', entry.dir, `${entry.name}.mdx`),
         renderPage({
-          title: `coolify_${name}`,
-          description: firstSentence(page.meta.description) || `The coolify_${name} ${kind.label.toLowerCase()}.`,
+          title: entry.label,
+          description: firstSentence(page.meta.description) || `The coolify_${entry.name} ${kind.label.toLowerCase()}.`,
           body: page.body,
           kind: kind.source,
+          heading: `coolify_${entry.name}`,
         }),
       )
     }
-    await writeFile(path.join(folder, 'meta.json'), `${JSON.stringify({ title: kind.title, pages: names }, null, 2)}\n`)
+    // In a group the names without a stripped prefix (the main object, the database types) come
+    // first, then the parts of it.
+    const order = (list) =>
+      [...list].sort((a, b) => Number(a.label !== a.name) - Number(b.label !== b.name) || a.label.localeCompare(b.label))
+    const meta = (folder, title, list) =>
+      writeFile(path.join(output, 'reference', folder, 'meta.json'), `${JSON.stringify({ title, pages: list }, null, 2)}\n`)
+    const used = groups.filter((group) => entries.some((entry) => entry.group === group))
+    if (used.length) {
+      for (const group of used) {
+        const list = order(entries.filter((entry) => entry.group === group)).map((entry) => entry.name)
+        await meta(`${kind.folder}/${group.folder}`, group.title, list)
+      }
+      await meta(kind.folder, kind.title, used.map((group) => group.folder))
+    } else {
+      await meta(kind.folder, kind.title, order(entries).map((entry) => entry.name))
+    }
     referencePages.push(kind.folder)
-    console.log(`  ${kind.title}: ${names.length}`)
+    console.log(`  ${kind.title}: ${entries.length}`)
   }
   await writeFile(
     path.join(output, 'reference', 'meta.json'),
