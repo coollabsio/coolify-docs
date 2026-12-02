@@ -103,6 +103,14 @@ function rewriteLinks(text, currentKind) {
 function renderPage({ title, description, body, kind, heading }) {
   const lines = body.replace(/^\s*# [^\n]*\n/, heading ? `# ${heading}\n` : '').split('\n')
   const out = []
+  // The attributes of a schema list become a table, like the options of the CLI reference.
+  let table = []
+  const flushTable = () => {
+    if (!table.length) return
+    out.push('| Attribute | Type | Description |', '| :--- | :--- | :--- |')
+    for (const [name, type, text] of table) out.push(`| \`${name}\` | ${type} | ${text.trim()} |`)
+    table = []
+  }
   let fence = null
   for (const line of lines) {
     const opening = line.match(/^(\s*)(```+|~~~+)(.*)$/)
@@ -111,14 +119,25 @@ function renderPage({ title, description, body, kind, heading }) {
       if (opening && opening[2].startsWith(fence)) fence = null
       continue
     }
+    const attribute = line.match(schemaItem)
+    if (!attribute) flushTable()
     if (opening) {
       fence = opening[2]
       // Shiki highlights HCL; tfplugindocs names Terraform code "terraform".
       out.push(`${opening[1]}${opening[2]}${opening[3] === 'terraform' ? 'hcl' : opening[3]}`)
       continue
     }
-    out.push(escapeText(rewriteLinks(line, kind)))
+    // tfplugindocs marks the generated parts with HTML comments, which MDX would show as text.
+    if (/^\s*<!--.*-->\s*$/.test(line)) continue
+    if (attribute) {
+      table.push(attribute.slice(1).map((cell) => escapeText(rewriteLinks(cell, kind)).replaceAll('|', '\\|')))
+      continue
+    }
+    // The labels of the nested schemas ("Required:", "Read-Only:").
+    const label = line.match(/^(Required|Optional|Read-Only):$/)
+    out.push(label ? `**${label[1]}**` : escapeText(rewriteLinks(line, kind)))
   }
+  flushTable()
   return [
     '---',
     `title: ${JSON.stringify(title)}`,
@@ -131,6 +150,10 @@ function renderPage({ title, description, body, kind, heading }) {
     '',
   ].join('\n')
 }
+
+// An attribute of a tfplugindocs schema list: "- `name` (Type) Description". The type can hold a
+// link: "(String, Sensitive, [Write-only](https://...))".
+const schemaItem = /^- `([^`]+)` \(((?:[^()]|\([^()]*\))*)\)\s*(.*)$/
 
 const firstSentence = (text) => (text ?? '').split(/(?<=\.)\s/)[0] ?? ''
 
