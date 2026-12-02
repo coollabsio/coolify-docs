@@ -16,15 +16,13 @@ domain and an environment variable.
 
 ## 1. Create an API token
 
-In Coolify, open **Keys & Tokens > API Tokens** and create a token with these permissions:
+In Coolify, open **Keys & Tokens > API Tokens** and create a token with the `root` permission.
+It can do everything that the provider does.
 
-| Your Coolify version | Permissions |
-|---|---|
-| v4.6 or newer | `read`, `write`, `delete`, `deploy` |
-| v4.5 | `read`, `write`, `deploy` |
-
-This guide deploys an application, so the token needs `deploy`. Coolify v4.5 has no `delete`
-permission: there, `write` and `deploy` also delete.
+A `root` token can also read the passwords that Coolify generates (for example of a database), so
+Terraform keeps them in its state: keep the state in a safe place. For a token with fewer
+permissions, select only what your configuration needs: see the permissions in
+[Troubleshooting](/terraform/guides/troubleshooting#token-permissions).
 
 Give the token to Terraform in an environment variable, so that the token is not in your files:
 
