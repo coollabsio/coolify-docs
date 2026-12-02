@@ -15,7 +15,11 @@ Use a separate token for Terraform. Do not write the token into your Terraform f
 
 ## Create an API token
 
-Follow [API Tokens](/core/security/credentials/api-tokens) to create a token for the team that Terraform manages. Select these permissions:
+Follow [API Tokens](/core/security/credentials/api-tokens) to create a token for the team that Terraform manages.
+
+The simplest choice is the `root` permission: the token can do everything that the provider does. It can also read the passwords that Coolify generates, so Terraform keeps them in its state; keep the state in a safe place.
+
+For a token with fewer permissions, select only what your configuration needs:
 
 | Permission | Needed for |
 |---|---|
