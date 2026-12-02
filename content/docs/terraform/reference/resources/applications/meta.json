@@ -1,0 +1,13 @@
+{
+  "title": "Applications",
+  "pages": [
+    "application",
+    "application_destination",
+    "application_dns",
+    "application_env",
+    "application_scheduled_task",
+    "application_secret_manager",
+    "application_storage",
+    "application_storage_backup"
+  ]
+}

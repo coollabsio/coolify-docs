@@ -1,0 +1,16 @@
+{
+  "title": "Servers",
+  "pages": [
+    "private_key",
+    "server",
+    "server_cloudflare_tunnel",
+    "server_destination",
+    "server_docker_cleanup",
+    "server_env",
+    "server_image_scanning",
+    "server_log_drain",
+    "server_proxy",
+    "server_registry",
+    "server_sentinel"
+  ]
+}

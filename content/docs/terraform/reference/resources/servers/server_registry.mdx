@@ -1,0 +1,67 @@
+---
+title: "registry"
+description: "A Docker registry login of a server."
+---
+
+{/* Generated from the docs/ folder of the Terraform provider by scripts/generate-terraform-reference.mjs. Do not edit. */}
+
+# coolify_server_registry
+
+A Docker registry login of a server. Coolify runs `docker login` on the server over SSH and Docker saves the credentials in the Docker config of the SSH user (`~/.docker/config.json`), which deployments use to pull private images and to push built images. Creating and changing it needs a token with the `write` and `deploy` permissions, reading it a token with `read:sensitive` (Coolify reads the Docker config of the server), destroying it the `delete` permission (`write` on Coolify v4.5); the server must be validated and reachable. Destroying it runs `docker logout` on the server.
+
+## Example Usage
+
+```hcl
+# A GitHub personal access token with read:packages, passed in as an ephemeral variable (e.g.
+# TF_VAR_ghcr_token): with password_wo, Terraform never stores it in the plan or the state.
+variable "ghcr_token" {
+  type      = string
+  sensitive = true
+  ephemeral = true
+}
+
+resource "coolify_server_registry" "ghcr" {
+  server_uuid = coolify_server.example.uuid
+  registry    = "ghcr.io"
+  username    = "octocat"
+
+  password_wo         = var.ghcr_token
+  password_wo_version = 1 # change it to log in with a new token
+}
+```
+
+## Schema
+
+> **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
+
+| Attribute | Type | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `registry` | String | Required | Host of the registry in lower case, with an optional port and without scheme or path, e.g. `ghcr.io` or `registry.example.com:5000`. Use `docker.io` for Docker Hub. Changing it creates a new login. |
+| `server_uuid` | String | Required | UUID of the server. Changing it logs in on the other server. |
+| `username` | String | Required | User name at the registry, without spaces, up to 255 characters. Changing it logs in again. |
+| `password` | String, Sensitive | Optional | Password or access token, up to 20000 characters. Terraform stores it in the state; use `password_wo` to keep it out. Set exactly one of the two. Changing it logs in again. Coolify never returns it, so a change outside Terraform does not show; after an import the next apply logs in again. |
+| `password_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | Optional | The password like `password`, but write-only: Terraform never stores it in the plan or the state, so it can come from an ephemeral value. Needs `password_wo_version`: change the version to log in with a new password. |
+| `password_wo_version` | Number | Optional | Any number that you change together with `password_wo`: a new version logs in again. After an import the next apply logs in again. |
+
+## Import
+
+Import is supported using the following syntax:
+
+In Terraform v1.5.0 and later, the [`import` block](https://developer.hashicorp.com/terraform/language/import) can be used with the `id` attribute, for example:
+
+```hcl
+# Import an existing login by "<server_uuid>/<registry>". The first apply after the import logs
+# in again, because Coolify does not return the password.
+import {
+  to = coolify_server_registry.ghcr
+  id = "og888os/ghcr.io"
+}
+```
+
+The [`terraform import` command](https://developer.hashicorp.com/terraform/cli/commands/import) can be used, for example:
+
+```shell
+# Import an existing login by "<server_uuid>/<registry>". The first apply after the import logs
+# in again, because Coolify does not return the password.
+terraform import coolify_server_registry.ghcr og888os/ghcr.io
+```

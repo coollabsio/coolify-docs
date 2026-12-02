@@ -1,0 +1,41 @@
+---
+title: "hostinger_data_centers"
+description: "The Hostinger VPS data centers."
+---
+
+{/* Generated from the docs/ folder of the Terraform provider by scripts/generate-terraform-reference.mjs. Do not edit. */}
+
+# coolify_hostinger_data_centers
+
+The Hostinger VPS data centers. Coolify reads it from Hostinger's API with a cloud token.
+
+## Example Usage
+
+```hcl
+# The id of the data center in Amsterdam, for data_center_id.
+data "coolify_hostinger_data_centers" "all" {
+  cloud_token_uuid = coolify_cloud_token.hostinger.uuid
+}
+
+output "amsterdam" {
+  value = one([for d in data.coolify_hostinger_data_centers.all.data_centers : d.id if d.city == "Amsterdam"])
+}
+```
+
+## Schema
+
+| Attribute | Type | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `cloud_token_uuid` | String | Required | UUID of a `coolify_cloud_token` of Hostinger (cloud `hostinger`): Coolify asks Hostinger's API with it. |
+| `data_centers` | Attributes List | Read‑only | The list, in Hostinger's order. (see [below for nested schema](#nestedatt--data_centers)) |
+
+<a id="nestedatt--data_centers"></a>
+### Nested Schema for `data_centers`
+
+| Attribute | Type | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `city` | String | Read‑only | City. |
+| `continent` | String | Read‑only | Continent. |
+| `id` | Number | Read‑only | ID: the `data_center_id` of a VPS. |
+| `location` | String | Read‑only | Country code, e.g. `nl`. |
+| `name` | String | Read‑only | Name of the data center. |

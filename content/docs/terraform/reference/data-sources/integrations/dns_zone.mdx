@@ -1,0 +1,33 @@
+---
+title: "dns_zone"
+description: "A DNS zone that a Cloudflare coolify_integration_token of the team can access, found by its name, e.g."
+---
+
+{/* Generated from the docs/ folder of the Terraform provider by scripts/generate-terraform-reference.mjs. Do not edit. */}
+
+# coolify_dns_zone
+
+A DNS zone that a Cloudflare `coolify_integration_token` of the team can access, found by its name, e.g. to check that a token covers a domain before DNS records use it. Coolify reads the zones of a token when the token is created and when its secret or capabilities change. Needs a token of a team admin or owner.
+
+## Example Usage
+
+```hcl
+# The Cloudflare token that can access the zone example.com.
+data "coolify_dns_zone" "example" {
+  name = "example.com"
+}
+
+output "dns_token" {
+  value = data.coolify_dns_zone.example.integration_token_uuid
+}
+```
+
+## Schema
+
+| Attribute | Type | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `name` | String | Required | Name of the zone, e.g. `example.com` (lower case, as Coolify stores it). |
+| `integration_token_uuid` | String | Optional | UUID of the Cloudflare token that can access the zone. Set it when several tokens of the team can access the zone. |
+| `account_name` | String | Read‑only | Name of the Cloudflare account of the zone. |
+| `integration_token_name` | String | Read‑only | Name of the Cloudflare token. |
+| `managed_records_count` | Number | Read‑only | Number of DNS records in the zone that Coolify manages with this token. |

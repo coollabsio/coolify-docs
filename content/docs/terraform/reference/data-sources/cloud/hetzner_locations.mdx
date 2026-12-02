@@ -1,0 +1,42 @@
+---
+title: "hetzner_locations"
+description: "The Hetzner locations (data centers) that a coolify_hetzner_server can use."
+---
+
+{/* Generated from the docs/ folder of the Terraform provider by scripts/generate-terraform-reference.mjs. Do not edit. */}
+
+# coolify_hetzner_locations
+
+The Hetzner locations (data centers) that a `coolify_hetzner_server` can use. Coolify reads it from Hetzner's API with a cloud token.
+
+## Example Usage
+
+```hcl
+# The Hetzner locations, e.g. to check a location before Coolify buys a server there.
+data "coolify_hetzner_locations" "all" {
+  cloud_token_uuid = coolify_cloud_token.hetzner.uuid
+}
+
+output "eu_locations" {
+  value = [for l in data.coolify_hetzner_locations.all.locations : l.name if l.network_zone == "eu-central"]
+}
+```
+
+## Schema
+
+| Attribute | Type | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `cloud_token_uuid` | String | Required | UUID of a `coolify_cloud_token` of Hetzner (cloud `hetzner`): Coolify asks Hetzner's API with it. |
+| `locations` | Attributes List | Read‑only | The list, in Hetzner's order. (see [below for nested schema](#nestedatt--locations)) |
+
+<a id="nestedatt--locations"></a>
+### Nested Schema for `locations`
+
+| Attribute | Type | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `city` | String | Read‑only | City. |
+| `country` | String | Read‑only | Country code, e.g. `DE`. |
+| `description` | String | Read‑only | Description, e.g. `Nuremberg DC Park 1`. |
+| `id` | Number | Read‑only | ID of the location. |
+| `name` | String | Read‑only | Name of the location, e.g. `nbg1`: the `location` of a server. |
+| `network_zone` | String | Read‑only | Network zone, e.g. `eu-central`: a private network works only within one zone. |

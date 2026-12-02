@@ -1,0 +1,36 @@
+---
+title: "run_docker_cleanup"
+description: "Runs the Docker cleanup of a server now, like Cleanup Now in Coolify (POST /servers/{uuid}/docker-cleanup/run): it removes unused Docker images and build cache."
+---
+
+{/* Generated from the docs/ folder of the Terraform provider by scripts/generate-terraform-reference.mjs. Do not edit. */}
+
+# coolify_run_docker_cleanup
+
+Runs the Docker cleanup of a server now, like **Cleanup Now** in Coolify (`POST /servers/{uuid}/docker-cleanup/run`): it removes unused Docker images and build cache. The cleanup runs in the background.
+
+Run it with `terraform apply -invoke=action.coolify_run_docker_cleanup.<name>` or an `action_trigger` in the `lifecycle` block of a resource. Actions need Terraform 1.14 or newer: OpenTofu has no `action` blocks yet.
+
+Needs an API token with the **write** and **deploy** permissions.
+
+## Example Usage
+
+```hcl
+# Free disk space on the server now:
+#   terraform apply -invoke=action.coolify_run_docker_cleanup.worker
+action "coolify_run_docker_cleanup" "worker" {
+  config {
+    server_uuid            = coolify_server.worker.uuid
+    delete_unused_volumes  = false # never delete data
+    delete_unused_networks = true
+  }
+}
+```
+
+## Schema
+
+| Attribute | Type | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `server_uuid` | String | Required | UUID of the server. |
+| `delete_unused_networks` | Boolean | Optional | Also delete Docker networks that no container uses. Default: the server's setting. |
+| `delete_unused_volumes` | Boolean | Optional | Also delete Docker volumes that no container uses. **This deletes data.** Default: the server's setting (`delete_unused_volumes` of `coolify_server_docker_cleanup`). |

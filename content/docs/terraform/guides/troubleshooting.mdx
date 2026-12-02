@@ -1,0 +1,54 @@
+---
+title: "Troubleshooting"
+description: "Coolify versions, token permissions, debug logs, HTTPS and the most common errors."
+---
+
+{/* Generated from the docs/ folder of the Terraform provider by scripts/generate-terraform-reference.mjs. Do not edit. */}
+
+## Coolify versions
+
+The provider supports Coolify v4.5.1 and newer and refuses older versions. A resource or an
+attribute that a newer Coolify added fails at plan time with the version it needs, for example
+`coolify_integration_token needs Coolify v4.6.0 or newer; the instance runs v4.5.3`. Update
+Coolify, or remove it from the configuration.
+
+## Token permissions
+
+| Permission | Needed for |
+|---|---|
+| `read`, `write`, `delete` | most resources (Coolify v4.5 has no `delete`: there `write` deletes, and deleting an application, database or service also needs `deploy`) |
+| `deploy` | the actions that deploy, start, stop or restart, enabled scheduled tasks, file content of storages, log drains, Sentinel, public databases, registry logins, the proxy configuration |
+| `read:sensitive` | reading secrets that Coolify generated (database passwords and connection URLs), `wait` of the `coolify_validate_server` action (the validation logs) |
+| `write:sensitive` | the instance email settings |
+
+A missing permission shows as `HTTP 403: Missing required permissions: <permission>`.
+
+## Debug log
+
+Run the command again with `TF_LOG=DEBUG`. The provider logs each request to Coolify: method,
+path, status and time. It never logs the token or a request or answer body.
+
+```shell
+TF_LOG=DEBUG terraform apply 2> debug.log
+```
+
+## HTTPS, proxies and redirects
+
+* The provider checks the endpoint's certificate with the trust store of the system. For a
+  certificate from a private CA, add the CA to the system's trust store (on Linux
+  `SSL_CERT_FILE` also works).
+* An HTTP proxy is used from `HTTPS_PROXY`, `HTTP_PROXY` and `NO_PROXY`.
+* The provider does not follow redirects. An error like `HTTP 301 redirect to ...` means the
+  endpoint is not the API URL itself: use `https://<your Coolify>/api/v1`.
+
+## Common errors
+
+* **"... Coolify has other values than planned"**: someone changed the object in Coolify (the UI,
+  the API or another Terraform run) while Terraform applied it. The state holds what Coolify has;
+  run `terraform apply` again. If nobody changed it, report a bug with the values in the error.
+* **"... already exists in Coolify"**: the object (for example an environment variable with the
+  same key) exists already. Import it with the import ID in the error, or remove it in Coolify.
+* **"action reference cycle"**: an action is triggered by the resource that it names. Trigger it
+  from a `terraform_data` resource (see [Getting started](/terraform/guides/getting-started)).
+* **No drift for a variable value**: the provider never reads values of environment variables
+  back, so a value changed in the Coolify UI does not show in the plan.

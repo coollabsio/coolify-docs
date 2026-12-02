@@ -1,0 +1,32 @@
+---
+title: "sync_dns_zones"
+description: "Reads the DNS zones of a Cloudflare integration token again (POST /security/integration-tokens/{uuid}/sync-zones), for example after the token got access to a new zone."
+---
+
+{/* Generated from the docs/ folder of the Terraform provider by scripts/generate-terraform-reference.mjs. Do not edit. */}
+
+# coolify_sync_dns_zones
+
+Reads the DNS zones of a Cloudflare integration token again (`POST /security/integration-tokens/{uuid}/sync-zones`), for example after the token got access to a new zone. The `coolify_dns_zone` data source and DNS records see the zones after it.
+
+Run it with `terraform apply -invoke=action.coolify_sync_dns_zones.<name>` or an `action_trigger` in the `lifecycle` block of a resource. Actions need Terraform 1.14 or newer: OpenTofu has no `action` blocks yet.
+
+Needs Coolify v4.6 and an API token with the **write** permission.
+
+## Example Usage
+
+```hcl
+# Read the zones of the Cloudflare token again after you gave it access to a new zone:
+#   terraform apply -invoke=action.coolify_sync_dns_zones.cloudflare
+action "coolify_sync_dns_zones" "cloudflare" {
+  config {
+    integration_token_uuid = coolify_integration_token.cloudflare.uuid
+  }
+}
+```
+
+## Schema
+
+| Attribute | Type | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `integration_token_uuid` | String | Required | UUID of the Cloudflare integration token (`coolify_integration_token` with `type = "cloudflare"`). |

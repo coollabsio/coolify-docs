@@ -1,0 +1,38 @@
+---
+title: "destinations"
+description: "Every destination (a Docker network on a server) of the team, on all servers."
+---
+
+{/* Generated from the docs/ folder of the Terraform provider by scripts/generate-terraform-reference.mjs. Do not edit. */}
+
+# coolify_destinations
+
+Every destination (a Docker network on a server) of the team, on all servers. `coolify_server_destination` finds one destination.
+
+## Example Usage
+
+```hcl
+# Every destination of the team, e.g. to find the destinations of one Docker network on all servers.
+data "coolify_destinations" "all" {}
+
+output "coolify_network_destinations" {
+  value = { for d in data.coolify_destinations.all.destinations : d.server_uuid => d.uuid if d.network == "coolify" }
+}
+```
+
+## Schema
+
+| Attribute | Type | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `destinations` | Attributes List | Read‑only | The destinations: first the standalone Docker ones, then the Swarm ones. (see [below for nested schema](#nestedatt--destinations)) |
+
+<a id="nestedatt--destinations"></a>
+### Nested Schema for `destinations`
+
+| Attribute | Type | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `name` | String | Read‑only | Name of the destination. |
+| `network` | String | Read‑only | Docker network of the destination, unique on the server. |
+| `server_uuid` | String | Read‑only | UUID of the server. |
+| `type` | String | Read‑only | `standalone` or `swarm`. |
+| `uuid` | String | Read‑only | UUID of the destination. |

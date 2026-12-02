@@ -1,0 +1,39 @@
+---
+title: "hostinger_templates"
+description: "The Hostinger operating system templates."
+---
+
+{/* Generated from the docs/ folder of the Terraform provider by scripts/generate-terraform-reference.mjs. Do not edit. */}
+
+# coolify_hostinger_templates
+
+The Hostinger operating system templates. Coolify reads it from Hostinger's API with a cloud token.
+
+## Example Usage
+
+```hcl
+# The id of the Ubuntu 24.04 template, for template_id.
+data "coolify_hostinger_templates" "all" {
+  cloud_token_uuid = coolify_cloud_token.hostinger.uuid
+}
+
+output "ubuntu" {
+  value = one([for t in data.coolify_hostinger_templates.all.templates : t.id if t.name == "Ubuntu 24.04 LTS"])
+}
+```
+
+## Schema
+
+| Attribute | Type | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `cloud_token_uuid` | String | Required | UUID of a `coolify_cloud_token` of Hostinger (cloud `hostinger`): Coolify asks Hostinger's API with it. |
+| `templates` | Attributes List | Read‑only | The list, in Hostinger's order. (see [below for nested schema](#nestedatt--templates)) |
+
+<a id="nestedatt--templates"></a>
+### Nested Schema for `templates`
+
+| Attribute | Type | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `description` | String | Read‑only | Description. |
+| `id` | Number | Read‑only | ID: the `template_id` of a VPS. |
+| `name` | String | Read‑only | Name, e.g. `Ubuntu 24.04 LTS`. |

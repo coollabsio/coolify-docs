@@ -1,0 +1,9 @@
+{
+  "title": "Integrations",
+  "pages": [
+    "github_app",
+    "gitlab_app",
+    "integration_token",
+    "s3_storage"
+  ]
+}

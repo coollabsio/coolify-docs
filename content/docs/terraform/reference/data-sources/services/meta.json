@@ -1,0 +1,7 @@
+{
+  "title": "Services",
+  "pages": [
+    "service",
+    "service_secret_manager_keys"
+  ]
+}

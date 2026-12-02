@@ -1,0 +1,11 @@
+{
+  "title": "Servers",
+  "pages": [
+    "destinations",
+    "private_key",
+    "server",
+    "server_destination",
+    "server_domains",
+    "server_resources"
+  ]
+}

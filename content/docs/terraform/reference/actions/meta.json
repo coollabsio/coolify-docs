@@ -1,0 +1,19 @@
+{
+  "title": "Actions",
+  "pages": [
+    "deploy",
+    "import_secret_manager_keys",
+    "restart",
+    "restart_proxy",
+    "run_database_backup",
+    "run_docker_cleanup",
+    "run_scheduled_task",
+    "run_storage_backup",
+    "start",
+    "stop",
+    "sync_dns_zones",
+    "validate_cloud_token",
+    "validate_s3_storage",
+    "validate_server"
+  ]
+}

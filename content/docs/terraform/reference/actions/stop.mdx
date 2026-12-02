@@ -1,0 +1,46 @@
+---
+title: "stop"
+description: "Stops an application, a service, one container of a service or a database, like the Stop button in Coolify."
+---
+
+{/* Generated from the docs/ folder of the Terraform provider by scripts/generate-terraform-reference.mjs. Do not edit. */}
+
+# coolify_stop
+
+Stops an application, a service, one container of a service or a database, like the **Stop** button in Coolify. Coolify stops it in the background; a container of a service stops with `docker stop` and then has the status `exited`. A service or database that is already stopped gives a warning, not an error.
+
+Run it with `terraform apply -invoke=action.coolify_stop.<name>` or an `action_trigger` in the `lifecycle` block of a resource. Actions need Terraform 1.14 or newer: OpenTofu has no `action` blocks yet.
+
+Needs an API token with the **deploy** permission (or root).
+
+## Example Usage
+
+```hcl
+# Stop a service when you ask for it:
+#   terraform apply -invoke=action.coolify_stop.wordpress
+action "coolify_stop" "wordpress" {
+  config {
+    service_uuid   = coolify_service.wordpress.uuid
+    docker_cleanup = false # keep unused images and networks
+  }
+}
+
+# Stop one container of a service; the other containers keep running.
+action "coolify_stop" "wordpress_web" {
+  config {
+    service_uuid             = coolify_service.wordpress.uuid
+    service_application_uuid = coolify_service_application.wordpress.uuid
+  }
+}
+```
+
+## Schema
+
+| Attribute | Type | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `application_uuid` | String | Optional | UUID of the application. Set exactly one of `application_uuid`, `service_uuid`, `database_uuid`. |
+| `database_uuid` | String | Optional | UUID of the database. Set exactly one of `application_uuid`, `service_uuid`, `database_uuid`. |
+| `docker_cleanup` | Boolean | Optional | Run Coolify's Docker cleanup on the server after the stop (as the server's Docker cleanup does). Not for one container of a service. Coolify's default is `true`. |
+| `service_application_uuid` | String | Optional | UUID of an application container of the service in `service_uuid` (`uuid` of `coolify_service_application`, or of an entry of `applications` of `coolify_service`): the action works on this container only. Needs `service_uuid`; not with `service_database_uuid`. |
+| `service_database_uuid` | String | Optional | UUID of a database container of the service in `service_uuid` (`uuid` of `coolify_service_database`, or of an entry of `databases` of `coolify_service`): the action works on this container only. Needs `service_uuid`; not with `service_application_uuid`. |
+| `service_uuid` | String | Optional | UUID of the service. Set exactly one of `application_uuid`, `service_uuid`, `database_uuid`. With `service_application_uuid` or `service_database_uuid`, the action works on that one container of the service. |

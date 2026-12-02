@@ -1,0 +1,38 @@
+---
+title: "hostinger_post_install_scripts"
+description: "The post-install scripts of the Hostinger account (without their content)."
+---
+
+{/* Generated from the docs/ folder of the Terraform provider by scripts/generate-terraform-reference.mjs. Do not edit. */}
+
+# coolify_hostinger_post_install_scripts
+
+The post-install scripts of the Hostinger account (without their content). Coolify reads it from Hostinger's API with a cloud token.
+
+## Example Usage
+
+```hcl
+# The id of the post-install script "install-tools", for post_install_script_id.
+data "coolify_hostinger_post_install_scripts" "all" {
+  cloud_token_uuid = coolify_cloud_token.hostinger.uuid
+}
+
+output "install_tools" {
+  value = one([for s in data.coolify_hostinger_post_install_scripts.all.post_install_scripts : s.id if s.name == "install-tools"])
+}
+```
+
+## Schema
+
+| Attribute | Type | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `cloud_token_uuid` | String | Required | UUID of a `coolify_cloud_token` of Hostinger (cloud `hostinger`): Coolify asks Hostinger's API with it. |
+| `post_install_scripts` | Attributes List | Read‑only | The list, in Hostinger's order. (see [below for nested schema](#nestedatt--post_install_scripts)) |
+
+<a id="nestedatt--post_install_scripts"></a>
+### Nested Schema for `post_install_scripts`
+
+| Attribute | Type | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `id` | Number | Read‑only | ID: the `post_install_script_id` of a VPS. |
+| `name` | String | Read‑only | Name of the script. |

@@ -1,0 +1,29 @@
+---
+title: "environment"
+description: "An environment of a project in Coolify, found by name (unique in the project, e.g."
+---
+
+{/* Generated from the docs/ folder of the Terraform provider by scripts/generate-terraform-reference.mjs. Do not edit. */}
+
+# coolify_project_environment
+
+An environment of a project in Coolify, found by `name` (unique in the project, e.g. `production`) or by `uuid`.
+
+## Example Usage
+
+```hcl
+# The production environment that Coolify creates in every project.
+data "coolify_project_environment" "production" {
+  project_uuid = data.coolify_project.shop.uuid
+  name         = "production"
+}
+```
+
+## Schema
+
+| Attribute | Type | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `project_uuid` | String | Required | UUID of the project. |
+| `name` | String | Optional | Name of the environment. Set `uuid` or `name`. |
+| `uuid` | String | Optional | UUID of the environment. Set `uuid` or `name`. |
+| `description` | String | Read‑only | Description of the environment. |

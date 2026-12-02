@@ -1,0 +1,26 @@
+{
+  "title": "Terraform",
+  "root": true,
+  "pages": [
+    "---Overview---",
+    "what-is-the-terraform-provider",
+    "how-the-provider-works",
+    "---Get started---",
+    "installation",
+    "authentication",
+    "guides/getting-started",
+    "---Guides---",
+    "guides/troubleshooting",
+    "guides/migrate-from-community-providers",
+    "---Other tools---",
+    "opentofu",
+    "---Reference---",
+    "reference/provider",
+    "---Resources---",
+    "...reference/resources",
+    "---Data Sources---",
+    "...reference/data-sources",
+    "---Actions---",
+    "...reference/actions"
+  ]
+}

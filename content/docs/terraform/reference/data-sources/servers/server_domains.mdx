@@ -1,0 +1,38 @@
+---
+title: "domains"
+description: "The domains of the applications and service containers on a server, by the IP address that they must point to, e.g."
+---
+
+{/* Generated from the docs/ folder of the Terraform provider by scripts/generate-terraform-reference.mjs. Do not edit. */}
+
+# coolify_server_domains
+
+The domains of the applications and service containers on a server, by the IP address that they must point to, e.g. to create DNS records for them.
+
+## Example Usage
+
+```hcl
+# The domains on the server that Coolify runs on, by the IP address they must point to.
+data "coolify_server_domains" "localhost" {
+  server_uuid = data.coolify_server.localhost.uuid
+}
+
+output "domains_by_ip" {
+  value = { for a in data.coolify_server_domains.localhost.addresses : a.ip => distinct(a.domains) }
+}
+```
+
+## Schema
+
+| Attribute | Type | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `server_uuid` | String | Required | UUID of the server. |
+| `addresses` | Attributes List | Read‑only | One entry per IP address. For the server that Coolify runs on, the IP addresses are the public IPv4 and IPv6 address in the instance settings (`host.docker.internal` when neither is set); for other servers the server's `ip`. (see [below for nested schema](#nestedatt--addresses)) |
+
+<a id="nestedatt--addresses"></a>
+### Nested Schema for `addresses`
+
+| Attribute | Type | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `domains` | List of String | Read‑only | Host names of the domains, without scheme, port and path, e.g. `app.example.com`. A host can be listed more than once, e.g. for two URLs with different paths. |
+| `ip` | String | Read‑only | IP address (or host name) of the server. |

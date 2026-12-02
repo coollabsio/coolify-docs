@@ -1,0 +1,14 @@
+{
+  "title": "Resources",
+  "pages": [
+    "projects",
+    "applications",
+    "databases",
+    "services",
+    "servers",
+    "cloud",
+    "notifications",
+    "integrations",
+    "team"
+  ]
+}

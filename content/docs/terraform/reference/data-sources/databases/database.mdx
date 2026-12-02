@@ -1,0 +1,50 @@
+---
+title: "database"
+description: "A database of any type that exists in Coolify, found by uuid or by name."
+---
+
+{/* Generated from the docs/ folder of the Terraform provider by scripts/generate-terraform-reference.mjs. Do not edit. */}
+
+# coolify_database
+
+A database of any type that exists in Coolify, found by `uuid` or by `name`. It has the attributes that every type shares; passwords, configuration files and connection URLs are not available.
+
+## Example Usage
+
+```hcl
+# A database made in the Coolify UI, of any type.
+data "coolify_database" "main" {
+  name = "main-db"
+}
+
+output "main_db_type" {
+  value = data.coolify_database.main.type # e.g. "postgresql"
+}
+```
+
+## Schema
+
+| Attribute | Type | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `name` | String | Optional | Name of the database. Set `uuid` or `name`. Names are not unique, also not across types: when more databases have the name, use `uuid`. |
+| `uuid` | String | Optional | UUID of the database. Set `uuid` or `name`. |
+| `description` | String | Read‑only | Description of the database. |
+| `image` | String | Read‑only | Docker image with tag. |
+| `is_public` | Boolean | Read‑only | Whether Coolify makes the database reachable from outside the server on `public_port`. Null for SQLite. |
+| `limits` | Attributes | Read‑only | Resource limits of the container, as Docker takes them. `0` means no limit. (see [below for nested schema](#nestedatt--limits)) |
+| `public_port` | Number | Read‑only | Port on the server for public access. Null when not set and for SQLite. |
+| `status` | String | Read‑only | Status of the container as Coolify saw it last, `<state>:<health>`, e.g. `running:healthy` or `exited:unhealthy`. |
+| `type` | String | Read‑only | Type of the database, as in the name of its resource (`coolify_<type>`): `postgresql`, `mysql`, `mariadb`, `mongodb`, `redis`, `keydb`, `dragonfly`, `clickhouse` or `sqlite`. |
+
+<a id="nestedatt--limits"></a>
+### Nested Schema for `limits`
+
+| Attribute | Type | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `cpu_shares` | Number | Read‑only | Relative CPU weight, e.g. `1024`. |
+| `cpus` | String | Read‑only | Number of CPUs, e.g. `1.5`. |
+| `cpuset` | String | Read‑only | CPUs that the container may use, e.g. `0-1`. |
+| `memory` | String | Read‑only | Memory limit, e.g. `512m`. |
+| `memory_reservation` | String | Read‑only | Soft memory limit. |
+| `memory_swap` | String | Read‑only | Memory plus swap limit. |
+| `memory_swappiness` | Number | Read‑only | Swappiness, 0 to 100. |

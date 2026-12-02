@@ -1,0 +1,30 @@
+---
+title: "destination"
+description: "A destination (a Docker network on a server) that exists in Coolify, found by uuid or by server_uuid and network."
+---
+
+{/* Generated from the docs/ folder of the Terraform provider by scripts/generate-terraform-reference.mjs. Do not edit. */}
+
+# coolify_server_destination
+
+A destination (a Docker network on a server) that exists in Coolify, found by `uuid` or by `server_uuid` and `network`. Every validated server has a destination with the network `coolify`.
+
+## Example Usage
+
+```hcl
+# The default destination (network "coolify") of the server that Coolify runs on.
+data "coolify_server_destination" "default" {
+  server_uuid = data.coolify_server.localhost.uuid
+  network     = "coolify"
+}
+```
+
+## Schema
+
+| Attribute | Type | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `network` | String | Optional | Docker network of the destination, unique on the server, e.g. `coolify`. Set it with `server_uuid`, or set `uuid`. |
+| `server_uuid` | String | Optional | UUID of the server. Set it with `network`, or set `uuid`. |
+| `uuid` | String | Optional | UUID of the destination. Set `uuid`, or `server_uuid` and `network`. |
+| `name` | String | Read‑only | Name of the destination. |
+| `type` | String | Read‑only | `standalone` or `swarm`. |

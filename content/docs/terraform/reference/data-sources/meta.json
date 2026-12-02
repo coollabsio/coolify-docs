@@ -1,0 +1,13 @@
+{
+  "title": "Data Sources",
+  "pages": [
+    "projects",
+    "applications",
+    "databases",
+    "services",
+    "servers",
+    "cloud",
+    "integrations",
+    "team"
+  ]
+}

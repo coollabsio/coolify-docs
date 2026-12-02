@@ -40,6 +40,10 @@ bun run generate:services
 # Regenerate the CLI command reference from github.com/coollabsio/coolify-cli
 bun run generate:cli-reference
 
+# Regenerate the Terraform section (content/docs/terraform/) from the docs/ folder of the
+# Terraform provider (COOLIFY_TERRAFORM_DOCS=<path to its docs/> reads a local checkout)
+bun run generate:terraform-reference
+
 # Refresh config/openapi.json from the Coolify repository
 bun run generate:openapi
 
@@ -56,7 +60,7 @@ bun run types:check
 bun run preview
 ```
 
-`bun run dev` and `bun run build` run `generate:cli-reference`, `generate:openapi`, and `generate:services` before starting Vite. `bun run types:check` runs `generate:services`, `fumadocs-mdx`, and `tsc --noEmit`.
+`bun run dev` and `bun run build` run `generate:cli-reference`, `generate:terraform-reference`, `generate:openapi`, and `generate:services` before starting Vite. `bun run types:check` runs `generate:services`, `fumadocs-mdx`, and `tsc --noEmit`.
 
 `generate:openapi` rewrites `config/openapi.json` on every dev or build run. Only commit that file when you intend to update the API reference.
 
@@ -68,6 +72,7 @@ Do not run `bun run generate:content`. `scripts/generate-fumadocs-content.mjs` i
 content/docs/               # Documentation source: MDX pages and meta.json sidebar files
 content/docs/services/      # One-click service pages; all.mdx is generated
 content/docs/cli/command-reference/commands/  # Generated CLI reference
+content/docs/terraform/     # Generated Terraform section (overview, guides, reference)
 public/                     # Public assets served under the /docs base path
 public/images/              # Documentation images, grouped by section
 templates/                  # Page templates (blank, guide, service, troubleshooting)
@@ -170,5 +175,5 @@ Production and next.coolify.io strip the `/docs` prefix before the request reach
 ## Important Notes
 
 - The documentation can lag behind Coolify releases; check the Coolify source for behavior-sensitive claims.
-- `src/generated/services.json`, `content/docs/services/all.mdx`, and the CLI command reference are generated. Regenerate them rather than editing them by hand.
+- `src/generated/services.json`, `content/docs/services/all.mdx`, the CLI command reference, and the Terraform section (`content/docs/terraform/`, from the provider's `docs/` folder) are generated. Regenerate them rather than editing them by hand; change the Terraform pages in the provider repository.
 - Keep redirects stable because existing docs URLs are indexed and linked externally.

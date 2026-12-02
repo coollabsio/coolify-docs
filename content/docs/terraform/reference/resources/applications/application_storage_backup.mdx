@@ -1,0 +1,46 @@
+---
+title: "storage_backup"
+description: "The backup schedule of a storage of an application (coolify_application_storage): a persistent volume or a directory."
+---
+
+{/* Generated from the docs/ folder of the Terraform provider by scripts/generate-terraform-reference.mjs. Do not edit. */}
+
+# coolify_application_storage_backup
+
+The backup schedule of a storage of an application (`coolify_application_storage`): a persistent volume or a directory. A storage has at most one schedule; creating this resource replaces a schedule that the storage already has. Coolify has no API to read a schedule, so a change made in Coolify does not show in the plan, and the resource cannot be imported. Destroying it also deletes the backups (local and on S3).
+
+## Example Usage
+
+```hcl
+# Back up the uploads volume every night, keep 14 local backups and upload them to S3.
+resource "coolify_application_storage_backup" "uploads" {
+  application_uuid         = coolify_application.web.uuid
+  storage_uuid             = coolify_application_storage.uploads.uuid
+  frequency                = "0 2 * * *"
+  retention_amount_locally = 14
+  save_s3                  = true
+  s3_storage_uuids         = [coolify_s3_storage.backups.uuid]
+}
+```
+
+## Schema
+
+| Attribute | Type | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `application_uuid` | String | Required | UUID of the application. Changing it creates a new schedule. |
+| `frequency` | String | Required | When the backup runs: a cron expression (`0 2 * * *`) or `every_minute`, `hourly`, `daily`, `weekly`, `monthly`, `yearly`. |
+| `storage_uuid` | String | Required | UUID of the storage: a persistent volume or a directory (`is_directory`), not a file. Changing it creates a new schedule. |
+| `disable_local_backup` | Boolean | Optional | Keep the backups only on S3 (needs `save_s3`). Default: `false`. |
+| `enabled` | Boolean | Optional | Run the backups. Default: `true`. |
+| `missing_backup_notification_days` | Number | Optional | Notify after this many days without a backup (`0`: never). 0 to 365. Default: `0`. |
+| `retention_amount_locally` | Number | Optional | Number of local backups to keep (`0`: all). 0 to 10000. Default: `7`. |
+| `retention_amount_s3` | Number | Optional | Number of backups to keep on S3 (`0`: all). 0 to 10000. Default: `7`. |
+| `retention_days_locally` | Number | Optional | Days to keep local backups (`0`: no limit). 0 to 2147483647. Default: `0`. |
+| `retention_days_s3` | Number | Optional | Days to keep backups on S3 (`0`: no limit). 0 to 2147483647. Default: `0`. |
+| `retention_max_storage_locally` | Number | Optional | Maximum size of the local backups in GB. 0 to 9999999999; `0` means no limit. Default: `0`. |
+| `retention_max_storage_s3` | Number | Optional | Maximum size of the backups on S3 in GB. 0 to 9999999999; `0` means no limit. Default: `0`. |
+| `s3_storage_uuids` | List of String | Optional | UUIDs of the S3 storages that get the backups (with `save_s3`); the first is the primary one. |
+| `save_s3` | Boolean | Optional | Upload the backups to S3 (needs `s3_storage_uuids`). Default: `false`. |
+| `stop_during_backup` | Boolean | Optional | Stop the containers during the backup, so the files do not change. Needs a token with the `deploy` permission. Default: `false`. |
+| `timeout` | Number | Optional | Seconds after which a backup fails. 60 to 36000. Default: `36000`. |
+| `uuid` | String | Read‑only | UUID of the schedule, set by Coolify. |
