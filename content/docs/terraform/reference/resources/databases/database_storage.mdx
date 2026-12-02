@@ -34,19 +34,19 @@ resource "coolify_database_storage" "ca" {
 
 > **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `database_uuid` | String | Yes | UUID of the database. Changing it creates a new storage. |
-| `mount_path` | String | Yes | Absolute path in the container, e.g. `/data`. |
-| `type` | String | Yes | Type of the storage: `persistent` (a Docker volume) or `file` (a file or directory of the server, mounted in the container). Changing it creates a new storage. |
-| `content` | String, Sensitive | No | Content of the file (a `file` that is not a directory or host file). Without content Coolify writes an empty file. Setting or changing it needs a token with the `deploy` permission, because Coolify writes the file on the server at once. Coolify removes whitespace at the start and end. Terraform stores it in the state; use `content_wo` to keep it out. Coolify returns the content only to tokens with `read:sensitive`, so a change made outside Terraform does not show in the plan. |
-| `content_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | No | Like `content`, but write-only: Terraform never stores it. Needs `content_wo_version`; change the version to send a new content. |
-| `content_wo_version` | Number | No | Any number that you change together with `content_wo`: a new version sends the content. |
-| `fs_path` | String | No | Path on the server (`file` only). A relative path is in the resource directory `/data/coolify/databases/<database_uuid>`; an absolute path can be anywhere, but outside the resource directory it needs a token with the `deploy` permission. Required for directories and host files (absolute there). Default for a file: the resource directory plus `mount_path`. Changing it creates a new storage. |
-| `is_directory` | Boolean | No | Mount a directory of the server (`file` only; needs `fs_path`). Coolify creates it. Default: `false`. Changing it creates a new storage. |
-| `is_host_file` | Boolean | No | Mount a file that exists on the server (`file` only; needs an absolute `fs_path`). Coolify never writes or deletes it. Default: `false`. Changing it creates a new storage. |
-| `name` | String | No | Name of the volume (`persistent` only, required there): letters, numbers, `.`, `_` and `-`, starting with a letter or number. Coolify names the Docker volume `<database_uuid>-<name>`. A new name is a new, empty Docker volume after the next deployment. |
-| `uuid` | String | Read-only | UUID of the storage, set by Coolify. |
+| `database_uuid` | String | Required | UUID of the database. Changing it creates a new storage. |
+| `mount_path` | String | Required | Absolute path in the container, e.g. `/data`. |
+| `type` | String | Required | Type of the storage: `persistent` (a Docker volume) or `file` (a file or directory of the server, mounted in the container). Changing it creates a new storage. |
+| `content` | String, Sensitive | Optional | Content of the file (a `file` that is not a directory or host file). Without content Coolify writes an empty file. Setting or changing it needs a token with the `deploy` permission, because Coolify writes the file on the server at once. Coolify removes whitespace at the start and end. Terraform stores it in the state; use `content_wo` to keep it out. Coolify returns the content only to tokens with `read:sensitive`, so a change made outside Terraform does not show in the plan. |
+| `content_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | Optional | Like `content`, but write-only: Terraform never stores it. Needs `content_wo_version`; change the version to send a new content. |
+| `content_wo_version` | Number | Optional | Any number that you change together with `content_wo`: a new version sends the content. |
+| `fs_path` | String | Optional | Path on the server (`file` only). A relative path is in the resource directory `/data/coolify/databases/<database_uuid>`; an absolute path can be anywhere, but outside the resource directory it needs a token with the `deploy` permission. Required for directories and host files (absolute there). Default for a file: the resource directory plus `mount_path`. Changing it creates a new storage. |
+| `is_directory` | Boolean | Optional | Mount a directory of the server (`file` only; needs `fs_path`). Coolify creates it. Default: `false`. Changing it creates a new storage. |
+| `is_host_file` | Boolean | Optional | Mount a file that exists on the server (`file` only; needs an absolute `fs_path`). Coolify never writes or deletes it. Default: `false`. Changing it creates a new storage. |
+| `name` | String | Optional | Name of the volume (`persistent` only, required there): letters, numbers, `.`, `_` and `-`, starting with a letter or number. Coolify names the Docker volume `<database_uuid>-<name>`. A new name is a new, empty Docker volume after the next deployment. |
+| `uuid` | String | Read‑only | UUID of the storage, set by Coolify. |
 
 ## Import
 

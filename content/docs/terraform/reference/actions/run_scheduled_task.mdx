@@ -28,8 +28,8 @@ action "coolify_run_scheduled_task" "clear_cache" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `task_uuid` | String | Yes | UUID of the scheduled task (`uuid` of `coolify_application_scheduled_task` or `coolify_service_scheduled_task`). |
-| `application_uuid` | String | No | UUID of the application. Set exactly one of `application_uuid`, `service_uuid`. |
-| `service_uuid` | String | No | UUID of the service. Set exactly one of `application_uuid`, `service_uuid`. |
+| `task_uuid` | String | Required | UUID of the scheduled task (`uuid` of `coolify_application_scheduled_task` or `coolify_service_scheduled_task`). |
+| `application_uuid` | String | Optional | UUID of the application. Set exactly one of `application_uuid`, `service_uuid`. |
+| `service_uuid` | String | Optional | UUID of the service. Set exactly one of `application_uuid`, `service_uuid`. |

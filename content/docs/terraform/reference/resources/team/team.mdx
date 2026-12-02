@@ -27,15 +27,15 @@ output "team_name" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `is_build_server_fallback_enabled` | Boolean | No | Whether deployments can fall back to the deployment server when no usable dedicated build server is available. Coolify's default: `true`. |
-| `scan_images_on_new_servers` | Boolean | No | Whether the forms that add a server in the Coolify UI start with image scanning on. Servers that the API adds (`coolify_server`) keep scanning off; `coolify_server_image_scanning` turns it on. Coolify's default: `false`. Needs Coolify v4.7.0 or newer. |
-| `description` | String | Read-only | Description of the team, null when it has none. |
-| `id` | String | Read-only | Always `team`. |
-| `name` | String | Read-only | Name of the team. |
-| `personal_team` | Boolean | Read-only | Whether it is the personal team of a user. |
-| `team_id` | Number | Read-only | ID of the team. |
+| `is_build_server_fallback_enabled` | Boolean | Optional | Whether deployments can fall back to the deployment server when no usable dedicated build server is available. Coolify's default: `true`. |
+| `scan_images_on_new_servers` | Boolean | Optional | Whether the forms that add a server in the Coolify UI start with image scanning on. Servers that the API adds (`coolify_server`) keep scanning off; `coolify_server_image_scanning` turns it on. Coolify's default: `false`. Needs Coolify v4.7.0 or newer. |
+| `description` | String | Read‑only | Description of the team, null when it has none. |
+| `id` | String | Read‑only | Always `team`. |
+| `name` | String | Read‑only | Name of the team. |
+| `personal_team` | Boolean | Read‑only | Whether it is the personal team of a user. |
+| `team_id` | Number | Read‑only | ID of the team. |
 
 ## Import
 

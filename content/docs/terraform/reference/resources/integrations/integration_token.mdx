@@ -51,21 +51,21 @@ resource "coolify_integration_token" "vault" {
 
 > **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `name` | String | Yes | Name of the token, up to 255 characters. |
-| `type` | String | Yes | Provider of the token (`provider` in the Coolify API): `cloudflare`, `doppler`, `infisical` or `vault`. Changing it creates a new token. |
-| `automatic_dns` | Boolean | No | Cloudflare only: Coolify creates a DNS record when a domain in one of the token's zones is added to a resource. Default: `true`. |
-| `base_url` | String | No | Infisical and Vault (required): the `http` or `https` URL of the server, e.g. `https://app.infisical.com`. Coolify refuses local and private addresses. Changing it sends the token again. Coolify never returns it, so a change made outside Terraform does not show in the plan. |
-| `capabilities` | Set of String | No | What Coolify may do with the token. Cloudflare: `dns` (manage DNS records) and `tunnel` (Cloudflare Tunnel, needs `dns` too); default `["dns"]`. Secret managers: `secrets`, the default. |
-| `client_id` | String | No | Infisical only (required): the client ID of the machine identity. Changing it sends the token again. Coolify never returns it, so a change made outside Terraform does not show in the plan. |
-| `namespace` | String | No | Vault only: the namespace (Vault Enterprise). Changing it sends the token again. Coolify never returns it, so a change made outside Terraform does not show in the plan. |
-| `proxied_dns` | Boolean | No | Cloudflare only: Coolify creates new records proxied by Cloudflare (orange cloud), so the server's IP address is not public. Default: `false`. |
-| `timeout` | Number | No | Infisical and Vault: seconds that Coolify waits for the server, 1 to 300. Coolify never returns it, so a change made outside Terraform does not show in the plan. |
-| `token` | String, Sensitive | No | The secret: a Cloudflare API token, a Doppler service token or service account token (`dp.st.` or `dp.sa.`), the client secret of an Infisical machine identity, or a Vault token. Set `token` or `token_wo`. Terraform stores it in the state; use `token_wo` to keep it out. Coolify never returns it, so a change made outside Terraform does not show in the plan. After an import the next apply sends it again. |
-| `token_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | No | Like `token`, but write-only: Terraform never stores it, so it can come from an ephemeral value. Needs `token_wo_version`; change the version to send a new value. |
-| `token_wo_version` | Number | No | Any number that you change together with `token_wo`: a new version sends the value. |
-| `uuid` | String | Read-only | UUID of the token, set by Coolify. |
+| `name` | String | Required | Name of the token, up to 255 characters. |
+| `type` | String | Required | Provider of the token (`provider` in the Coolify API): `cloudflare`, `doppler`, `infisical` or `vault`. Changing it creates a new token. |
+| `automatic_dns` | Boolean | Optional | Cloudflare only: Coolify creates a DNS record when a domain in one of the token's zones is added to a resource. Default: `true`. |
+| `base_url` | String | Optional | Infisical and Vault (required): the `http` or `https` URL of the server, e.g. `https://app.infisical.com`. Coolify refuses local and private addresses. Changing it sends the token again. Coolify never returns it, so a change made outside Terraform does not show in the plan. |
+| `capabilities` | Set of String | Optional | What Coolify may do with the token. Cloudflare: `dns` (manage DNS records) and `tunnel` (Cloudflare Tunnel, needs `dns` too); default `["dns"]`. Secret managers: `secrets`, the default. |
+| `client_id` | String | Optional | Infisical only (required): the client ID of the machine identity. Changing it sends the token again. Coolify never returns it, so a change made outside Terraform does not show in the plan. |
+| `namespace` | String | Optional | Vault only: the namespace (Vault Enterprise). Changing it sends the token again. Coolify never returns it, so a change made outside Terraform does not show in the plan. |
+| `proxied_dns` | Boolean | Optional | Cloudflare only: Coolify creates new records proxied by Cloudflare (orange cloud), so the server's IP address is not public. Default: `false`. |
+| `timeout` | Number | Optional | Infisical and Vault: seconds that Coolify waits for the server, 1 to 300. Coolify never returns it, so a change made outside Terraform does not show in the plan. |
+| `token` | String, Sensitive | Optional | The secret: a Cloudflare API token, a Doppler service token or service account token (`dp.st.` or `dp.sa.`), the client secret of an Infisical machine identity, or a Vault token. Set `token` or `token_wo`. Terraform stores it in the state; use `token_wo` to keep it out. Coolify never returns it, so a change made outside Terraform does not show in the plan. After an import the next apply sends it again. |
+| `token_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | Optional | Like `token`, but write-only: Terraform never stores it, so it can come from an ephemeral value. Needs `token_wo_version`; change the version to send a new value. |
+| `token_wo_version` | Number | Optional | Any number that you change together with `token_wo`: a new version sends the value. |
+| `uuid` | String | Read‑only | UUID of the token, set by Coolify. |
 
 ## Import
 

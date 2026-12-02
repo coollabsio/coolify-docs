@@ -29,18 +29,18 @@ output "github_app_uuid" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `id` | Number | No | Numeric ID of the GitHub app. Set `id`, `uuid` or `name`. |
-| `name` | String | No | Name of the GitHub app. Set `id`, `uuid` or `name`. Names are not unique: when more apps have the name, use `uuid`. |
-| `uuid` | String | No | UUID of the GitHub app. Set `id`, `uuid` or `name`. |
-| `api_url` | String | Read-only | URL of the GitHub API. |
-| `app_id` | Number | Read-only | App ID of the GitHub app; null for the public source. |
-| `client_id` | String | Read-only | Client ID of the GitHub app. |
-| `custom_port` | Number | Read-only | SSH port for git over SSH. |
-| `custom_user` | String | Read-only | SSH user for git over SSH. |
-| `html_url` | String | Read-only | URL of GitHub. |
-| `installation_id` | Number | Read-only | Installation ID of the GitHub app; null for the public source. |
-| `is_public` | Boolean | Read-only | The app is Coolify's public source (public repositories only). |
-| `is_system_wide` | Boolean | Read-only | The app is available to every team of the instance. |
-| `organization` | String | Read-only | GitHub organization that owns the app. |
+| `id` | Number | Optional | Numeric ID of the GitHub app. Set `id`, `uuid` or `name`. |
+| `name` | String | Optional | Name of the GitHub app. Set `id`, `uuid` or `name`. Names are not unique: when more apps have the name, use `uuid`. |
+| `uuid` | String | Optional | UUID of the GitHub app. Set `id`, `uuid` or `name`. |
+| `api_url` | String | Read‑only | URL of the GitHub API. |
+| `app_id` | Number | Read‑only | App ID of the GitHub app; null for the public source. |
+| `client_id` | String | Read‑only | Client ID of the GitHub app. |
+| `custom_port` | Number | Read‑only | SSH port for git over SSH. |
+| `custom_user` | String | Read‑only | SSH user for git over SSH. |
+| `html_url` | String | Read‑only | URL of GitHub. |
+| `installation_id` | Number | Read‑only | Installation ID of the GitHub app; null for the public source. |
+| `is_public` | Boolean | Read‑only | The app is Coolify's public source (public repositories only). |
+| `is_system_wide` | Boolean | Read‑only | The app is available to every team of the instance. |
+| `organization` | String | Read‑only | GitHub organization that owns the app. |

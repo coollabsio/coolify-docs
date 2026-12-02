@@ -24,22 +24,22 @@ output "small_sizes" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `cloud_token_uuid` | String | Yes | UUID of a `coolify_cloud_token` of DigitalOcean (cloud `digitalocean`): Coolify asks DigitalOcean's API with it. |
-| `sizes` | Attributes List | Read-only | The list, in DigitalOcean's order. (see [below for nested schema](#nestedatt--sizes)) |
+| `cloud_token_uuid` | String | Required | UUID of a `coolify_cloud_token` of DigitalOcean (cloud `digitalocean`): Coolify asks DigitalOcean's API with it. |
+| `sizes` | Attributes List | Read‑only | The list, in DigitalOcean's order. (see [below for nested schema](#nestedatt--sizes)) |
 
 <a id="nestedatt--sizes"></a>
 ### Nested Schema for `sizes`
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `description` | String | Read-only | Description, e.g. `Basic`. |
-| `disk` | Number | Read-only | Disk size in GB. |
-| `memory` | Number | Read-only | Memory in MB. |
-| `price_hourly` | Number | Read-only | Price per hour in USD. |
-| `price_monthly` | Number | Read-only | Price per month in USD. |
-| `regions` | List of String | Read-only | Slugs of the regions that offer the size. |
-| `slug` | String | Read-only | Slug, e.g. `s-1vcpu-1gb`: the `size` of a droplet. |
-| `transfer` | Number | Read-only | Included transfer in TB. |
-| `vcpus` | Number | Read-only | Number of virtual CPUs. |
+| `description` | String | Read‑only | Description, e.g. `Basic`. |
+| `disk` | Number | Read‑only | Disk size in GB. |
+| `memory` | Number | Read‑only | Memory in MB. |
+| `price_hourly` | Number | Read‑only | Price per hour in USD. |
+| `price_monthly` | Number | Read‑only | Price per month in USD. |
+| `regions` | List of String | Read‑only | Slugs of the regions that offer the size. |
+| `slug` | String | Read‑only | Slug, e.g. `s-1vcpu-1gb`: the `size` of a droplet. |
+| `transfer` | Number | Read‑only | Included transfer in TB. |
+| `vcpus` | Number | Read‑only | Number of virtual CPUs. |

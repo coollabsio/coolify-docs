@@ -35,29 +35,29 @@ resource "coolify_server_log_drain" "example" {
 
 > **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `server_uuid` | String | Yes | UUID of the server. Changing it manages the settings of the other server. |
-| `is_logdrain_axiom_enabled` | Boolean | No | Send the logs to Axiom. Needs `logdrain_axiom_dataset_name` and `logdrain_axiom_api_key` (here or already in Coolify). |
-| `is_logdrain_cloudwatch_enabled` | Boolean | No | Send the logs to Amazon CloudWatch Logs. Needs `logdrain_cloudwatch_region` and `logdrain_cloudwatch_group`, and no other log drain may be on. |
-| `is_logdrain_custom_enabled` | Boolean | No | Send the logs with your own Fluent Bit configuration. Needs `logdrain_custom_config` (here or already in Coolify). |
-| `is_logdrain_newrelic_enabled` | Boolean | No | Send the logs to New Relic. Needs `logdrain_newrelic_license_key` and `logdrain_newrelic_base_uri` (here or already in Coolify). |
-| `logdrain_axiom_api_key` | String, Sensitive | No | API token of Axiom. Terraform stores it in the state; use `logdrain_axiom_api_key_wo` to keep it out. Coolify returns it only to tokens with `read:sensitive`, so a change made outside Terraform does not show in the plan. |
-| `logdrain_axiom_api_key_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | No | Like `logdrain_axiom_api_key`, but write-only: Terraform never stores it. Needs `logdrain_axiom_api_key_wo_version`; change the version to send a new value. |
-| `logdrain_axiom_api_key_wo_version` | Number | No | Any number that you change together with `logdrain_axiom_api_key_wo`: a new version sends the value. |
-| `logdrain_axiom_dataset_name` | String | No | Name of the Axiom dataset. |
-| `logdrain_axiom_domain` | String | No | Host name of the Axiom edge deployment, e.g. `eu-central-1.aws.edge.axiom.co`. |
-| `logdrain_cloudwatch_group` | String | No | CloudWatch log group: 1 to 512 letters, numbers and `. - _ / #`. |
-| `logdrain_cloudwatch_region` | String | No | AWS region, e.g. `eu-central-1`. |
-| `logdrain_cloudwatch_stream_prefix` | String | No | Prefix of the CloudWatch log streams: up to 256 letters, numbers and `_ - . / #`. |
-| `logdrain_custom_config` | String, Sensitive | No | Fluent Bit configuration (outputs) of the custom log drain. Coolify refuses the `lua`, `wasm`, `exec`, `exec_wasi` and `file` plugins, `@INCLUDE` and `plugins_file`. Terraform stores it in the state; use `logdrain_custom_config_wo` to keep it out. Coolify returns it only to tokens with `read:sensitive`, so a change made outside Terraform does not show in the plan. |
-| `logdrain_custom_config_parser` | String | No | Fluent Bit parsers of the custom log drain: only `[PARSER]` and `[MULTILINE_PARSER]` sections. Coolify returns it only to tokens with `read:sensitive`, so a change made outside Terraform does not show in the plan. |
-| `logdrain_custom_config_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | No | Like `logdrain_custom_config`, but write-only: Terraform never stores it. Needs `logdrain_custom_config_wo_version`; change the version to send a new value. |
-| `logdrain_custom_config_wo_version` | Number | No | Any number that you change together with `logdrain_custom_config_wo`: a new version sends the value. |
-| `logdrain_newrelic_base_uri` | String | No | URL of the New Relic log API, e.g. `https://log-api.newrelic.com/log/v1`. |
-| `logdrain_newrelic_license_key` | String, Sensitive | No | License key of New Relic. Terraform stores it in the state; use `logdrain_newrelic_license_key_wo` to keep it out. Coolify returns it only to tokens with `read:sensitive`, so a change made outside Terraform does not show in the plan. |
-| `logdrain_newrelic_license_key_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | No | Like `logdrain_newrelic_license_key`, but write-only: Terraform never stores it. Needs `logdrain_newrelic_license_key_wo_version`; change the version to send a new value. |
-| `logdrain_newrelic_license_key_wo_version` | Number | No | Any number that you change together with `logdrain_newrelic_license_key_wo`: a new version sends the value. |
+| `server_uuid` | String | Required | UUID of the server. Changing it manages the settings of the other server. |
+| `is_logdrain_axiom_enabled` | Boolean | Optional | Send the logs to Axiom. Needs `logdrain_axiom_dataset_name` and `logdrain_axiom_api_key` (here or already in Coolify). |
+| `is_logdrain_cloudwatch_enabled` | Boolean | Optional | Send the logs to Amazon CloudWatch Logs. Needs `logdrain_cloudwatch_region` and `logdrain_cloudwatch_group`, and no other log drain may be on. |
+| `is_logdrain_custom_enabled` | Boolean | Optional | Send the logs with your own Fluent Bit configuration. Needs `logdrain_custom_config` (here or already in Coolify). |
+| `is_logdrain_newrelic_enabled` | Boolean | Optional | Send the logs to New Relic. Needs `logdrain_newrelic_license_key` and `logdrain_newrelic_base_uri` (here or already in Coolify). |
+| `logdrain_axiom_api_key` | String, Sensitive | Optional | API token of Axiom. Terraform stores it in the state; use `logdrain_axiom_api_key_wo` to keep it out. Coolify returns it only to tokens with `read:sensitive`, so a change made outside Terraform does not show in the plan. |
+| `logdrain_axiom_api_key_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | Optional | Like `logdrain_axiom_api_key`, but write-only: Terraform never stores it. Needs `logdrain_axiom_api_key_wo_version`; change the version to send a new value. |
+| `logdrain_axiom_api_key_wo_version` | Number | Optional | Any number that you change together with `logdrain_axiom_api_key_wo`: a new version sends the value. |
+| `logdrain_axiom_dataset_name` | String | Optional | Name of the Axiom dataset. |
+| `logdrain_axiom_domain` | String | Optional | Host name of the Axiom edge deployment, e.g. `eu-central-1.aws.edge.axiom.co`. |
+| `logdrain_cloudwatch_group` | String | Optional | CloudWatch log group: 1 to 512 letters, numbers and `. - _ / #`. |
+| `logdrain_cloudwatch_region` | String | Optional | AWS region, e.g. `eu-central-1`. |
+| `logdrain_cloudwatch_stream_prefix` | String | Optional | Prefix of the CloudWatch log streams: up to 256 letters, numbers and `_ - . / #`. |
+| `logdrain_custom_config` | String, Sensitive | Optional | Fluent Bit configuration (outputs) of the custom log drain. Coolify refuses the `lua`, `wasm`, `exec`, `exec_wasi` and `file` plugins, `@INCLUDE` and `plugins_file`. Terraform stores it in the state; use `logdrain_custom_config_wo` to keep it out. Coolify returns it only to tokens with `read:sensitive`, so a change made outside Terraform does not show in the plan. |
+| `logdrain_custom_config_parser` | String | Optional | Fluent Bit parsers of the custom log drain: only `[PARSER]` and `[MULTILINE_PARSER]` sections. Coolify returns it only to tokens with `read:sensitive`, so a change made outside Terraform does not show in the plan. |
+| `logdrain_custom_config_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | Optional | Like `logdrain_custom_config`, but write-only: Terraform never stores it. Needs `logdrain_custom_config_wo_version`; change the version to send a new value. |
+| `logdrain_custom_config_wo_version` | Number | Optional | Any number that you change together with `logdrain_custom_config_wo`: a new version sends the value. |
+| `logdrain_newrelic_base_uri` | String | Optional | URL of the New Relic log API, e.g. `https://log-api.newrelic.com/log/v1`. |
+| `logdrain_newrelic_license_key` | String, Sensitive | Optional | License key of New Relic. Terraform stores it in the state; use `logdrain_newrelic_license_key_wo` to keep it out. Coolify returns it only to tokens with `read:sensitive`, so a change made outside Terraform does not show in the plan. |
+| `logdrain_newrelic_license_key_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | Optional | Like `logdrain_newrelic_license_key`, but write-only: Terraform never stores it. Needs `logdrain_newrelic_license_key_wo_version`; change the version to send a new value. |
+| `logdrain_newrelic_license_key_wo_version` | Number | Optional | Any number that you change together with `logdrain_newrelic_license_key_wo`: a new version sends the value. |
 
 ## Import
 

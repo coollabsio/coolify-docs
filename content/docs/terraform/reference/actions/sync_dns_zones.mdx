@@ -27,6 +27,6 @@ action "coolify_sync_dns_zones" "cloudflare" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `integration_token_uuid` | String | Yes | UUID of the Cloudflare integration token (`coolify_integration_token` with `type = "cloudflare"`). |
+| `integration_token_uuid` | String | Required | UUID of the Cloudflare integration token (`coolify_integration_token` with `type = "cloudflare"`). |

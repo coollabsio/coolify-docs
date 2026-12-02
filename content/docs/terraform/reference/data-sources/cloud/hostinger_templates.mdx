@@ -24,16 +24,16 @@ output "ubuntu" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `cloud_token_uuid` | String | Yes | UUID of a `coolify_cloud_token` of Hostinger (cloud `hostinger`): Coolify asks Hostinger's API with it. |
-| `templates` | Attributes List | Read-only | The list, in Hostinger's order. (see [below for nested schema](#nestedatt--templates)) |
+| `cloud_token_uuid` | String | Required | UUID of a `coolify_cloud_token` of Hostinger (cloud `hostinger`): Coolify asks Hostinger's API with it. |
+| `templates` | Attributes List | Read‑only | The list, in Hostinger's order. (see [below for nested schema](#nestedatt--templates)) |
 
 <a id="nestedatt--templates"></a>
 ### Nested Schema for `templates`
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `description` | String | Read-only | Description. |
-| `id` | Number | Read-only | ID: the `template_id` of a VPS. |
-| `name` | String | Read-only | Name, e.g. `Ubuntu 24.04 LTS`. |
+| `description` | String | Read‑only | Description. |
+| `id` | Number | Read‑only | ID: the `template_id` of a VPS. |
+| `name` | String | Read‑only | Name, e.g. `Ubuntu 24.04 LTS`. |

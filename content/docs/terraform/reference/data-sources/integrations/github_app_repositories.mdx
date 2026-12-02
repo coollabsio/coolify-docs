@@ -24,21 +24,21 @@ output "private_repositories" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `github_app_id` | Number | Yes | Numeric ID of a GitHub app of the API token's team (`coolify_github_app.id`). System-wide apps of other teams and the public GitHub source (id `0`, no installation) do not work. |
-| `repositories` | Attributes List | Read-only | The repositories, sorted by name (all of them: Coolify reads every page, up to 10,000). (see [below for nested schema](#nestedatt--repositories)) |
+| `github_app_id` | Number | Required | Numeric ID of a GitHub app of the API token's team (`coolify_github_app.id`). System-wide apps of other teams and the public GitHub source (id `0`, no installation) do not work. |
+| `repositories` | Attributes List | Read‑only | The repositories, sorted by name (all of them: Coolify reads every page, up to 10,000). (see [below for nested schema](#nestedatt--repositories)) |
 
 <a id="nestedatt--repositories"></a>
 ### Nested Schema for `repositories`
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `archived` | Boolean | Read-only | Whether the repository is archived. |
-| `default_branch` | String | Read-only | Default branch, e.g. `main`. |
-| `full_name` | String | Read-only | Owner and name, e.g. `coollabsio/coolify`. |
-| `html_url` | String | Read-only | Web URL of the repository. |
-| `id` | Number | Read-only | GitHub's ID of the repository. |
-| `name` | String | Read-only | Name of the repository, e.g. `coolify`. |
-| `owner` | String | Read-only | Login of the owner (user or organization). |
-| `private` | Boolean | Read-only | Whether the repository is private. |
+| `archived` | Boolean | Read‑only | Whether the repository is archived. |
+| `default_branch` | String | Read‑only | Default branch, e.g. `main`. |
+| `full_name` | String | Read‑only | Owner and name, e.g. `coollabsio/coolify`. |
+| `html_url` | String | Read‑only | Web URL of the repository. |
+| `id` | Number | Read‑only | GitHub's ID of the repository. |
+| `name` | String | Read‑only | Name of the repository, e.g. `coolify`. |
+| `owner` | String | Read‑only | Login of the owner (user or organization). |
+| `private` | Boolean | Read‑only | Whether the repository is private. |

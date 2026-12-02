@@ -24,10 +24,10 @@ output "dns_token" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `name` | String | Yes | Name of the zone, e.g. `example.com` (lower case, as Coolify stores it). |
-| `integration_token_uuid` | String | No | UUID of the Cloudflare token that can access the zone. Set it when several tokens of the team can access the zone. |
-| `account_name` | String | Read-only | Name of the Cloudflare account of the zone. |
-| `integration_token_name` | String | Read-only | Name of the Cloudflare token. |
-| `managed_records_count` | Number | Read-only | Number of DNS records in the zone that Coolify manages with this token. |
+| `name` | String | Required | Name of the zone, e.g. `example.com` (lower case, as Coolify stores it). |
+| `integration_token_uuid` | String | Optional | UUID of the Cloudflare token that can access the zone. Set it when several tokens of the team can access the zone. |
+| `account_name` | String | Read‑only | Name of the Cloudflare account of the zone. |
+| `integration_token_name` | String | Read‑only | Name of the Cloudflare token. |
+| `managed_records_count` | Number | Read‑only | Number of DNS records in the zone that Coolify manages with this token. |

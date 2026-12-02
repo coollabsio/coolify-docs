@@ -24,18 +24,18 @@ output "eu_regions" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `cloud_token_uuid` | String | Yes | UUID of a `coolify_cloud_token` of Vultr (cloud `vultr`): Coolify asks Vultr's API with it. |
-| `regions` | Attributes List | Read-only | The list, in Vultr's order. (see [below for nested schema](#nestedatt--regions)) |
+| `cloud_token_uuid` | String | Required | UUID of a `coolify_cloud_token` of Vultr (cloud `vultr`): Coolify asks Vultr's API with it. |
+| `regions` | Attributes List | Read‑only | The list, in Vultr's order. (see [below for nested schema](#nestedatt--regions)) |
 
 <a id="nestedatt--regions"></a>
 ### Nested Schema for `regions`
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `city` | String | Read-only | City. |
-| `continent` | String | Read-only | Continent. |
-| `country` | String | Read-only | Country code. |
-| `id` | String | Read-only | ID, e.g. `fra`: the `region` of an instance. |
-| `options` | List of String | Read-only | Options of the region, e.g. `ddos_protection`. |
+| `city` | String | Read‑only | City. |
+| `continent` | String | Read‑only | Continent. |
+| `country` | String | Read‑only | Country code. |
+| `id` | String | Read‑only | ID, e.g. `fra`: the `region` of an instance. |
+| `options` | List of String | Read‑only | Options of the region, e.g. `ddos_protection`. |

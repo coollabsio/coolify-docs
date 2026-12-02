@@ -24,16 +24,16 @@ output "backups_storage_uuid" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `name` | String | No | Name of the storage. Set `uuid` or `name`. Names are not unique: when more storages have the name, use `uuid`. |
-| `uuid` | String | No | UUID of the storage. Set `uuid` or `name`. |
-| `bucket` | String | Read-only | Name of the S3 bucket (`s3` only). |
-| `description` | String | Read-only | Description of the storage. |
-| `endpoint` | String | Read-only | URL of the storage. |
-| `is_usable` | Boolean | Read-only | Whether Coolify may use the storage for backups (its last connection check worked). |
-| `private_key_uuid` | String | Read-only | UUID of the private key that an `sftp` storage logs in with; null with a password. |
-| `region` | String | Read-only | Region of the S3 bucket (`s3` only). |
-| `skip_tls_verification` | Boolean | Read-only | Whether Coolify skips the TLS certificate check of the endpoint. |
-| `type` | String | Read-only | Protocol of the storage: `s3`, `sftp`, `ftps` or `webdav`. |
-| `use_path_style_endpoint` | Boolean | Read-only | Whether Coolify uses path-style URLs (`endpoint/bucket`). |
+| `name` | String | Optional | Name of the storage. Set `uuid` or `name`. Names are not unique: when more storages have the name, use `uuid`. |
+| `uuid` | String | Optional | UUID of the storage. Set `uuid` or `name`. |
+| `bucket` | String | Read‑only | Name of the S3 bucket (`s3` only). |
+| `description` | String | Read‑only | Description of the storage. |
+| `endpoint` | String | Read‑only | URL of the storage. |
+| `is_usable` | Boolean | Read‑only | Whether Coolify may use the storage for backups (its last connection check worked). |
+| `private_key_uuid` | String | Read‑only | UUID of the private key that an `sftp` storage logs in with; null with a password. |
+| `region` | String | Read‑only | Region of the S3 bucket (`s3` only). |
+| `skip_tls_verification` | Boolean | Read‑only | Whether Coolify skips the TLS certificate check of the endpoint. |
+| `type` | String | Read‑only | Protocol of the storage: `s3`, `sftp`, `ftps` or `webdav`. |
+| `use_path_style_endpoint` | Boolean | Read‑only | Whether Coolify uses path-style URLs (`endpoint/bucket`). |

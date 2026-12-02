@@ -33,51 +33,51 @@ resource "coolify_dragonfly" "main" {
 
 > **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `environment_uuid` | String | Yes | UUID of the environment in the project. Changing it moves the database to that environment (nothing is restarted): the uuid stays. |
-| `project_uuid` | String | Yes | UUID of the project. To move the database to another project, change it together with `environment_uuid` (an environment of that project): Coolify moves it, the uuid stays. |
-| `server_uuid` | String | Yes | UUID of the server that runs the database. Changing it creates a new database. |
-| `delete_backups` | Boolean | No | Whether a destroy deletes the backup files of the database, on the server and on S3. Default: `false`. `true` needs Coolify v4.7; before, a destroy always deletes the volume backups and never the database dumps. Changing it changes only the state; the value in the state at the destroy counts. |
-| `delete_configurations` | Boolean | No | Whether a destroy deletes the configuration files of the database on the server. Default: `true`. Changing it changes only the state; the value in the state at the destroy counts. |
-| `delete_volumes` | Boolean | No | Whether a destroy (also a replace) deletes the Docker volumes of the database, with the data in them. Default: `false`: the volumes stay on the server, so a destroy by mistake loses no data, and Coolify forgets them (remove them on the server, or set this to `true` and apply before the destroy). A server whose docker cleanup deletes unused volumes deletes them too. Changing it changes only the state; the value in the state at the destroy counts. |
-| `description` | String | No | Description, up to 255 characters: letters, numbers, spaces and `- _ . , ! ? ( ) ' " + = * / @ &`. Omit it for no description (`""` is not allowed). |
-| `destination_uuid` | String | No | UUID of the destination (Docker network) on the server. Needed when the server has more than one; Coolify ignores it when the server has only one. Changing it creates a new database. Coolify does not return it, so after an import the first apply only stores it. |
-| `docker_cleanup` | Boolean | No | Whether a destroy runs a docker cleanup on the server when its disk usage is at or above its cleanup threshold. Default: `true`. Changing it changes only the state; the value in the state at the destroy counts. |
-| `dragonfly_password` | String, Sensitive | No | Password, 1 to 128 characters: letters, numbers and `!@#%^*()_+-=[]{}:,.?/~`. Terraform stores it in the state; use `dragonfly_password_wo` to keep it out. Without either, Coolify sets a random one: with a token that has `read:sensitive`, Terraform reads it into this attribute; with other tokens it stays null. Coolify returns the password only to such tokens, so only then does a change made outside Terraform show in the plan. |
-| `dragonfly_password_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | No | Like `dragonfly_password`, but write-only: Terraform never stores it. Needs `dragonfly_password_wo_version`; change the version to send a new value. |
-| `dragonfly_password_wo_version` | Number | No | Any number that you change together with `dragonfly_password_wo`: a new version sends the value. |
-| `health_check_enabled` | Boolean | No | Whether Docker checks the health of the database with the probe of its type (e.g. `pg_isready`). Default: Coolify's (`true`). Like the other `health_check_*` values, it applies at the next start. |
-| `health_check_interval` | Number | No | Seconds between two health checks, at least 1. Default: Coolify's (15). |
-| `health_check_retries` | Number | No | Failed health checks in a row before the database is unhealthy, at least 1. Default: Coolify's (5). |
-| `health_check_start_period` | Number | No | Seconds after the start in which failed health checks do not count, 0 or more. Default: Coolify's (5). |
-| `health_check_timeout` | Number | No | Seconds a health check may take, at least 1. Default: Coolify's (5). |
-| `image` | String | No | Docker image with tag. Default: Coolify's image for the type. |
-| `include_coolify_default_variables` | Boolean | No | Whether Coolify adds its predefined `COOLIFY_*` variables to the environment (at the next start). Changing it needs a team admin or owner. |
-| `is_log_drain_enabled` | Boolean | No | Whether Coolify sends the logs of the database to the log drain of the server (at the next start). `true` needs a log drain on the server (`coolify_server_log_drain`); otherwise Coolify refuses it. |
-| `is_public` | Boolean | No | Whether Coolify makes the database reachable from outside the server on `public_port`. Changing it later starts or stops a proxy on the server, so the API token then needs the `deploy` permission. |
-| `limits` | Attributes | No | Resource limits of the container, as Docker takes them. `0` means no limit. Values that are not set keep Coolify's values. (see [below for nested schema](#nestedatt--limits)) |
-| `name` | String | No | Name. Coolify requires 3 to 255 characters: letters, numbers, spaces and `- _ . / @ & ( ) # , : +`. Default: a name that Coolify makes from the type and the uuid. |
-| `public_port` | Number | No | Port on the server for public access, 1024 to 65535, not used by another database. Needed with `is_public = true`. |
-| `public_port_timeout` | Number | No | Timeout of the proxy of the public port in seconds, at least 1. Default: Coolify's (3600). |
-| `redact_all_env_values_in_logs` | Boolean | No | Whether Coolify hides every environment variable value in logs; when `false`, only locked values and passwords. Changing it needs a team admin or owner. |
-| `tags` | Set of String | No | Names of the tags of the database (lower case, 2 to 255 characters, without `<`). Coolify creates a missing tag and keeps it when it is removed from the database; use `coolify_tag` to own a tag. Tags added outside Terraform are removed on the next apply. Omit it for no tags (an empty set is not allowed). |
-| `external_db_url` | String, Sensitive | Read-only | URL to connect from outside the server while `is_public = true`, with the password in it. Coolify returns it only to tokens with `read:sensitive`; for other tokens, and for a private database, it is null. |
-| `internal_db_url` | String, Sensitive | Read-only | URL to connect from the same Docker network, with the password in it. Coolify returns it only to tokens with `read:sensitive`; for other tokens it is null. |
-| `uuid` | String | Read-only | UUID of the Dragonfly database, set by Coolify. |
+| `environment_uuid` | String | Required | UUID of the environment in the project. Changing it moves the database to that environment (nothing is restarted): the uuid stays. |
+| `project_uuid` | String | Required | UUID of the project. To move the database to another project, change it together with `environment_uuid` (an environment of that project): Coolify moves it, the uuid stays. |
+| `server_uuid` | String | Required | UUID of the server that runs the database. Changing it creates a new database. |
+| `delete_backups` | Boolean | Optional | Whether a destroy deletes the backup files of the database, on the server and on S3. Default: `false`. `true` needs Coolify v4.7; before, a destroy always deletes the volume backups and never the database dumps. Changing it changes only the state; the value in the state at the destroy counts. |
+| `delete_configurations` | Boolean | Optional | Whether a destroy deletes the configuration files of the database on the server. Default: `true`. Changing it changes only the state; the value in the state at the destroy counts. |
+| `delete_volumes` | Boolean | Optional | Whether a destroy (also a replace) deletes the Docker volumes of the database, with the data in them. Default: `false`: the volumes stay on the server, so a destroy by mistake loses no data, and Coolify forgets them (remove them on the server, or set this to `true` and apply before the destroy). A server whose docker cleanup deletes unused volumes deletes them too. Changing it changes only the state; the value in the state at the destroy counts. |
+| `description` | String | Optional | Description, up to 255 characters: letters, numbers, spaces and `- _ . , ! ? ( ) ' " + = * / @ &`. Omit it for no description (`""` is not allowed). |
+| `destination_uuid` | String | Optional | UUID of the destination (Docker network) on the server. Needed when the server has more than one; Coolify ignores it when the server has only one. Changing it creates a new database. Coolify does not return it, so after an import the first apply only stores it. |
+| `docker_cleanup` | Boolean | Optional | Whether a destroy runs a docker cleanup on the server when its disk usage is at or above its cleanup threshold. Default: `true`. Changing it changes only the state; the value in the state at the destroy counts. |
+| `dragonfly_password` | String, Sensitive | Optional | Password, 1 to 128 characters: letters, numbers and `!@#%^*()_+-=[]{}:,.?/~`. Terraform stores it in the state; use `dragonfly_password_wo` to keep it out. Without either, Coolify sets a random one: with a token that has `read:sensitive`, Terraform reads it into this attribute; with other tokens it stays null. Coolify returns the password only to such tokens, so only then does a change made outside Terraform show in the plan. |
+| `dragonfly_password_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | Optional | Like `dragonfly_password`, but write-only: Terraform never stores it. Needs `dragonfly_password_wo_version`; change the version to send a new value. |
+| `dragonfly_password_wo_version` | Number | Optional | Any number that you change together with `dragonfly_password_wo`: a new version sends the value. |
+| `health_check_enabled` | Boolean | Optional | Whether Docker checks the health of the database with the probe of its type (e.g. `pg_isready`). Default: Coolify's (`true`). Like the other `health_check_*` values, it applies at the next start. |
+| `health_check_interval` | Number | Optional | Seconds between two health checks, at least 1. Default: Coolify's (15). |
+| `health_check_retries` | Number | Optional | Failed health checks in a row before the database is unhealthy, at least 1. Default: Coolify's (5). |
+| `health_check_start_period` | Number | Optional | Seconds after the start in which failed health checks do not count, 0 or more. Default: Coolify's (5). |
+| `health_check_timeout` | Number | Optional | Seconds a health check may take, at least 1. Default: Coolify's (5). |
+| `image` | String | Optional | Docker image with tag. Default: Coolify's image for the type. |
+| `include_coolify_default_variables` | Boolean | Optional | Whether Coolify adds its predefined `COOLIFY_*` variables to the environment (at the next start). Changing it needs a team admin or owner. |
+| `is_log_drain_enabled` | Boolean | Optional | Whether Coolify sends the logs of the database to the log drain of the server (at the next start). `true` needs a log drain on the server (`coolify_server_log_drain`); otherwise Coolify refuses it. |
+| `is_public` | Boolean | Optional | Whether Coolify makes the database reachable from outside the server on `public_port`. Changing it later starts or stops a proxy on the server, so the API token then needs the `deploy` permission. |
+| `limits` | Attributes | Optional | Resource limits of the container, as Docker takes them. `0` means no limit. Values that are not set keep Coolify's values. (see [below for nested schema](#nestedatt--limits)) |
+| `name` | String | Optional | Name. Coolify requires 3 to 255 characters: letters, numbers, spaces and `- _ . / @ & ( ) # , : +`. Default: a name that Coolify makes from the type and the uuid. |
+| `public_port` | Number | Optional | Port on the server for public access, 1024 to 65535, not used by another database. Needed with `is_public = true`. |
+| `public_port_timeout` | Number | Optional | Timeout of the proxy of the public port in seconds, at least 1. Default: Coolify's (3600). |
+| `redact_all_env_values_in_logs` | Boolean | Optional | Whether Coolify hides every environment variable value in logs; when `false`, only locked values and passwords. Changing it needs a team admin or owner. |
+| `tags` | Set of String | Optional | Names of the tags of the database (lower case, 2 to 255 characters, without `<`). Coolify creates a missing tag and keeps it when it is removed from the database; use `coolify_tag` to own a tag. Tags added outside Terraform are removed on the next apply. Omit it for no tags (an empty set is not allowed). |
+| `external_db_url` | String, Sensitive | Read‑only | URL to connect from outside the server while `is_public = true`, with the password in it. Coolify returns it only to tokens with `read:sensitive`; for other tokens, and for a private database, it is null. |
+| `internal_db_url` | String, Sensitive | Read‑only | URL to connect from the same Docker network, with the password in it. Coolify returns it only to tokens with `read:sensitive`; for other tokens it is null. |
+| `uuid` | String | Read‑only | UUID of the Dragonfly database, set by Coolify. |
 
 <a id="nestedatt--limits"></a>
 ### Nested Schema for `limits`
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `cpu_shares` | Number | No | Relative CPU weight, e.g. `1024`. |
-| `cpus` | String | No | Number of CPUs, e.g. `1.5`. |
-| `cpuset` | String | No | CPUs that the container may use, e.g. `0-1`. |
-| `memory` | String | No | Memory limit, e.g. `512m`. |
-| `memory_reservation` | String | No | Soft memory limit. |
-| `memory_swap` | String | No | Memory plus swap limit. |
-| `memory_swappiness` | Number | No | Swappiness, 0 to 100. |
+| `cpu_shares` | Number | Optional | Relative CPU weight, e.g. `1024`. |
+| `cpus` | String | Optional | Number of CPUs, e.g. `1.5`. |
+| `cpuset` | String | Optional | CPUs that the container may use, e.g. `0-1`. |
+| `memory` | String | Optional | Memory limit, e.g. `512m`. |
+| `memory_reservation` | String | Optional | Soft memory limit. |
+| `memory_swap` | String | Optional | Memory plus swap limit. |
+| `memory_swappiness` | Number | Optional | Swappiness, 0 to 100. |
 
 ## Import
 

@@ -38,16 +38,16 @@ output "deploy_key_public" {
 
 > **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `name` | String | Yes | Name of the private key. Coolify requires 3 to 255 characters: letters, numbers, spaces and `- _ . / @ & ( ) # , : +`. |
-| `description` | String | No | Description of the private key, up to 255 characters: letters, numbers, spaces and `- _ . , ! ? ( ) ' " + = * / @ &`. Without it, Coolify sets "Created by Coolify via API". Removing it from the configuration keeps the current description. |
-| `private_key` | String, Sensitive | No | The private key in OpenSSH or PEM format (it starts with `-----BEGIN`), unencrypted: Ed25519, ECDSA or RSA with at least 2048 bits. Terraform stores it in the state; use `private_key_wo` to keep it out. Set exactly one of the two. Coolify refuses a key that the team already has. Changing it updates the key in place. The provider never reads the key back from Coolify (Coolify returns it only to tokens with `read:sensitive`, reformatted). When `fingerprint` shows that the key was changed outside Terraform, and after an import, the next apply sends the key again. |
-| `private_key_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | No | The private key like `private_key`, but write-only: Terraform never stores it in the plan or the state, so it can come from an ephemeral value. Needs `private_key_wo_version`. Terraform cannot see a change of this value: to send a new key, change `private_key_wo_version`. |
-| `private_key_wo_version` | Number | No | Any number that you change together with `private_key_wo`: a new version sends the key to Coolify. When `fingerprint` shows that the key was changed outside Terraform, and after an import, the next apply sends the key again. |
-| `fingerprint` | String | Read-only | SHA-256 fingerprint of the public key, as Coolify shows it. |
-| `public_key` | String | Read-only | The OpenSSH public key of the private key, e.g. for `authorized_keys` on a server. |
-| `uuid` | String | Read-only | UUID of the private key, set by Coolify. |
+| `name` | String | Required | Name of the private key. Coolify requires 3 to 255 characters: letters, numbers, spaces and `- _ . / @ & ( ) # , : +`. |
+| `description` | String | Optional | Description of the private key, up to 255 characters: letters, numbers, spaces and `- _ . , ! ? ( ) ' " + = * / @ &`. Without it, Coolify sets "Created by Coolify via API". Removing it from the configuration keeps the current description. |
+| `private_key` | String, Sensitive | Optional | The private key in OpenSSH or PEM format (it starts with `-----BEGIN`), unencrypted: Ed25519, ECDSA or RSA with at least 2048 bits. Terraform stores it in the state; use `private_key_wo` to keep it out. Set exactly one of the two. Coolify refuses a key that the team already has. Changing it updates the key in place. The provider never reads the key back from Coolify (Coolify returns it only to tokens with `read:sensitive`, reformatted). When `fingerprint` shows that the key was changed outside Terraform, and after an import, the next apply sends the key again. |
+| `private_key_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | Optional | The private key like `private_key`, but write-only: Terraform never stores it in the plan or the state, so it can come from an ephemeral value. Needs `private_key_wo_version`. Terraform cannot see a change of this value: to send a new key, change `private_key_wo_version`. |
+| `private_key_wo_version` | Number | Optional | Any number that you change together with `private_key_wo`: a new version sends the key to Coolify. When `fingerprint` shows that the key was changed outside Terraform, and after an import, the next apply sends the key again. |
+| `fingerprint` | String | Read‑only | SHA-256 fingerprint of the public key, as Coolify shows it. |
+| `public_key` | String | Read‑only | The OpenSSH public key of the private key, e.g. for `authorized_keys` on a server. |
+| `uuid` | String | Read‑only | UUID of the private key, set by Coolify. |
 
 ## Import
 

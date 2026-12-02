@@ -27,16 +27,16 @@ resource "coolify_service_dns" "tools" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `hostname` | String | Yes | Name of the record: the host of one of the `urls` of the service without scheme, port and path, in lower case, e.g. `app.example.com`. Changing it creates a new record. |
-| `service_uuid` | String | Yes | UUID of the service. Changing it creates a new record. |
-| `address` | String | No | IP address that the record points to: a public IPv4 (an `A` record) or IPv6 address (an `AAAA` record) of the server, e.g. its public IPv4 set in Coolify. Default: the first public address of the server (IPv4 first). For both an `A` and an `AAAA` record, use two resources with the same hostname. Changing it creates a new record. |
-| `integration_token_uuid` | String | No | UUID of the Cloudflare `coolify_integration_token` that creates the record. Default: the one token whose zone contains the hostname (with several, set it). Changing it creates a new record. |
-| `replace_existing_record` | Boolean | No | When Cloudflare already has another record of the hostname (e.g. pointing to an old server), point it to this server instead of failing. Coolify does not mark a replaced record as its own (`owned`), so it never deletes it. Records that Coolify manages are replaced without it. Default: `false`. |
-| `owned` | Boolean | Read-only | Whether Coolify created the record at Cloudflare, so it may delete it. An adopted or replaced record is not owned. |
-| `type` | String | Read-only | Type of the record: `A` or `AAAA`. |
-| `uuid` | String | Read-only | UUID of the record in Coolify. |
+| `hostname` | String | Required | Name of the record: the host of one of the `urls` of the service without scheme, port and path, in lower case, e.g. `app.example.com`. Changing it creates a new record. |
+| `service_uuid` | String | Required | UUID of the service. Changing it creates a new record. |
+| `address` | String | Optional | IP address that the record points to: a public IPv4 (an `A` record) or IPv6 address (an `AAAA` record) of the server, e.g. its public IPv4 set in Coolify. Default: the first public address of the server (IPv4 first). For both an `A` and an `AAAA` record, use two resources with the same hostname. Changing it creates a new record. |
+| `integration_token_uuid` | String | Optional | UUID of the Cloudflare `coolify_integration_token` that creates the record. Default: the one token whose zone contains the hostname (with several, set it). Changing it creates a new record. |
+| `replace_existing_record` | Boolean | Optional | When Cloudflare already has another record of the hostname (e.g. pointing to an old server), point it to this server instead of failing. Coolify does not mark a replaced record as its own (`owned`), so it never deletes it. Records that Coolify manages are replaced without it. Default: `false`. |
+| `owned` | Boolean | Read‑only | Whether Coolify created the record at Cloudflare, so it may delete it. An adopted or replaced record is not owned. |
+| `type` | String | Read‑only | Type of the record: `A` or `AAAA`. |
+| `uuid` | String | Read‑only | UUID of the record in Coolify. |
 
 ## Import
 

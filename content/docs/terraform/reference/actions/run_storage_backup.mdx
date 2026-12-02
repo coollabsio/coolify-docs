@@ -28,9 +28,9 @@ action "coolify_run_storage_backup" "uploads" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `storage_uuid` | String | Yes | UUID of the storage that has a backup schedule (`coolify_<kind>_storage_backup`). |
-| `application_uuid` | String | No | UUID of the application. Set exactly one of `application_uuid`, `service_uuid`, `database_uuid`. |
-| `database_uuid` | String | No | UUID of the database. Set exactly one of `application_uuid`, `service_uuid`, `database_uuid`. |
-| `service_uuid` | String | No | UUID of the service. Set exactly one of `application_uuid`, `service_uuid`, `database_uuid`. |
+| `storage_uuid` | String | Required | UUID of the storage that has a backup schedule (`coolify_<kind>_storage_backup`). |
+| `application_uuid` | String | Optional | UUID of the application. Set exactly one of `application_uuid`, `service_uuid`, `database_uuid`. |
+| `database_uuid` | String | Optional | UUID of the database. Set exactly one of `application_uuid`, `service_uuid`, `database_uuid`. |
+| `service_uuid` | String | Optional | UUID of the service. Set exactly one of `application_uuid`, `service_uuid`, `database_uuid`. |

@@ -21,10 +21,10 @@ data "coolify_server_destination" "default" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `network` | String | No | Docker network of the destination, unique on the server, e.g. `coolify`. Set it with `server_uuid`, or set `uuid`. |
-| `server_uuid` | String | No | UUID of the server. Set it with `network`, or set `uuid`. |
-| `uuid` | String | No | UUID of the destination. Set `uuid`, or `server_uuid` and `network`. |
-| `name` | String | Read-only | Name of the destination. |
-| `type` | String | Read-only | `standalone` or `swarm`. |
+| `network` | String | Optional | Docker network of the destination, unique on the server, e.g. `coolify`. Set it with `server_uuid`, or set `uuid`. |
+| `server_uuid` | String | Optional | UUID of the server. Set it with `network`, or set `uuid`. |
+| `uuid` | String | Optional | UUID of the destination. Set `uuid`, or `server_uuid` and `network`. |
+| `name` | String | Read‑only | Name of the destination. |
+| `type` | String | Read‑only | `standalone` or `swarm`. |

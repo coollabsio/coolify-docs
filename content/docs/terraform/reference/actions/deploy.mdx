@@ -63,10 +63,10 @@ action "coolify_deploy" "production" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `force` | Boolean | No | Build applications again without the Docker build cache. Default `false`. |
-| `tags` | List of String | No | Deploy the applications and services that have one of these tags (Coolify does not deploy databases by tag). Coolify skips a tag that does not exist; the action fails only when none of the tags exists. |
-| `timeout` | Number | No | How long `wait` waits, in seconds. Default `1800` (30 minutes). When the time is over, the action fails, but the deployment goes on in Coolify. |
-| `uuids` | List of String | No | UUIDs of applications, services and databases to deploy. An application gets a new deployment; a service or a database is started (Coolify v4.7 and newer pull the latest images of a service first). The action fails when Coolify does not find one of them. |
-| `wait` | Boolean | No | Wait until the deployment of each application has finished, and fail when it failed or was cancelled. Default `false`: the action ends when Coolify has queued the deployment. Coolify starts services and databases without a deployment, so there is nothing to wait for. |
+| `force` | Boolean | Optional | Build applications again without the Docker build cache. Default `false`. |
+| `tags` | List of String | Optional | Deploy the applications and services that have one of these tags (Coolify does not deploy databases by tag). Coolify skips a tag that does not exist; the action fails only when none of the tags exists. |
+| `timeout` | Number | Optional | How long `wait` waits, in seconds. Default `1800` (30 minutes). When the time is over, the action fails, but the deployment goes on in Coolify. |
+| `uuids` | List of String | Optional | UUIDs of applications, services and databases to deploy. An application gets a new deployment; a service or a database is started (Coolify v4.7 and newer pull the latest images of a service first). The action fails when Coolify does not find one of them. |
+| `wait` | Boolean | Optional | Wait until the deployment of each application has finished, and fail when it failed or was cancelled. Default `false`: the action ends when Coolify has queued the deployment. Coolify starts services and databases without a deployment, so there is nothing to wait for. |

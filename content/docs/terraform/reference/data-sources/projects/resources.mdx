@@ -22,16 +22,16 @@ output "stopped_resources" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `resources` | Attributes List | Read-only | The resources: first the applications, then the services, then the databases. (see [below for nested schema](#nestedatt--resources)) |
+| `resources` | Attributes List | Read‑only | The resources: first the applications, then the services, then the databases. (see [below for nested schema](#nestedatt--resources)) |
 
 <a id="nestedatt--resources"></a>
 ### Nested Schema for `resources`
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `name` | String | Read-only | Name of the resource. |
-| `status` | String | Read-only | Status, e.g. `running:healthy` or `exited:unhealthy` (`<state>:<health>`); a service has the state of all its containers, e.g. `exited`. |
-| `type` | String | Read-only | `application`, `service`, or `standalone-<type>` for a database (e.g. `standalone-postgresql`). |
-| `uuid` | String | Read-only | UUID of the resource. |
+| `name` | String | Read‑only | Name of the resource. |
+| `status` | String | Read‑only | Status, e.g. `running:healthy` or `exited:unhealthy` (`<state>:<health>`); a service has the state of all its containers, e.g. `exited`. |
+| `type` | String | Read‑only | `application`, `service`, or `standalone-<type>` for a database (e.g. `standalone-postgresql`). |
+| `uuid` | String | Read‑only | UUID of the resource. |

@@ -35,29 +35,29 @@ resource "coolify_setting_email" "this" {
 
 > **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `notification_from_address` | String | No | Sender address of the notification emails. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. Needs Coolify v4.7.0 or newer. |
-| `notification_from_name` | String | No | Sender name of the notification emails, up to 255 characters. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. Needs Coolify v4.7.0 or newer. |
-| `resend_api_key` | String, Sensitive | No | API key of Resend, up to 255 characters. Terraform stores it in the state; use `resend_api_key_wo` to keep it out. The provider never reads it back (Coolify returns it only to tokens with `read:sensitive`), so a change made outside Terraform does not show in the plan. Removing it from the configuration keeps the value in Coolify. |
-| `resend_api_key_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | No | Like `resend_api_key`, but write-only: Terraform never stores it. Needs `resend_api_key_wo_version`; change the version to send a new value. |
-| `resend_api_key_wo_version` | Number | No | Any number that you change together with `resend_api_key_wo`: a new version sends the value. |
-| `resend_enabled` | Boolean | No | Whether Coolify sends emails with Resend. |
-| `resend_from_address` | String | No | Sender address of the emails sent by Resend. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. Needs Coolify v4.7.0 or newer. |
-| `resend_from_name` | String | No | Sender name of the emails sent by Resend, up to 255 characters. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. Needs Coolify v4.7.0 or newer. |
-| `smtp_ehlo_domain` | String | No | Host name that Coolify sends with SMTP `EHLO`, up to 253 characters. Coolify uses the system's when it is not set. |
-| `smtp_enabled` | Boolean | No | Whether Coolify sends emails with the SMTP server of this resource. |
-| `smtp_encryption` | String | No | Encryption of the SMTP connection: `starttls`, `tls` or `none`. |
-| `smtp_from_address` | String | No | Sender address of the emails sent by SMTP. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. |
-| `smtp_from_name` | String | No | Sender name of the emails sent by SMTP, up to 255 characters. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. |
-| `smtp_host` | String | No | Host name or IP address of the SMTP server, up to 255 characters. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. |
-| `smtp_password` | String, Sensitive | No | Password for the SMTP server, up to 255 characters. Terraform stores it in the state; use `smtp_password_wo` to keep it out. The provider never reads it back (Coolify returns it only to tokens with `read:sensitive`), so a change made outside Terraform does not show in the plan. Removing it from the configuration keeps the value in Coolify. |
-| `smtp_password_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | No | Like `smtp_password`, but write-only: Terraform never stores it. Needs `smtp_password_wo_version`; change the version to send a new value. |
-| `smtp_password_wo_version` | Number | No | Any number that you change together with `smtp_password_wo`: a new version sends the value. |
-| `smtp_port` | Number | No | Port of the SMTP server, 1 to 65535. |
-| `smtp_timeout` | Number | No | Timeout of the SMTP connection in seconds, 0 or more. |
-| `smtp_username` | String | No | User name for the SMTP server, up to 255 characters. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. |
-| `id` | String | Read-only | Always `instance`. |
+| `notification_from_address` | String | Optional | Sender address of the notification emails. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. Needs Coolify v4.7.0 or newer. |
+| `notification_from_name` | String | Optional | Sender name of the notification emails, up to 255 characters. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. Needs Coolify v4.7.0 or newer. |
+| `resend_api_key` | String, Sensitive | Optional | API key of Resend, up to 255 characters. Terraform stores it in the state; use `resend_api_key_wo` to keep it out. The provider never reads it back (Coolify returns it only to tokens with `read:sensitive`), so a change made outside Terraform does not show in the plan. Removing it from the configuration keeps the value in Coolify. |
+| `resend_api_key_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | Optional | Like `resend_api_key`, but write-only: Terraform never stores it. Needs `resend_api_key_wo_version`; change the version to send a new value. |
+| `resend_api_key_wo_version` | Number | Optional | Any number that you change together with `resend_api_key_wo`: a new version sends the value. |
+| `resend_enabled` | Boolean | Optional | Whether Coolify sends emails with Resend. |
+| `resend_from_address` | String | Optional | Sender address of the emails sent by Resend. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. Needs Coolify v4.7.0 or newer. |
+| `resend_from_name` | String | Optional | Sender name of the emails sent by Resend, up to 255 characters. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. Needs Coolify v4.7.0 or newer. |
+| `smtp_ehlo_domain` | String | Optional | Host name that Coolify sends with SMTP `EHLO`, up to 253 characters. Coolify uses the system's when it is not set. |
+| `smtp_enabled` | Boolean | Optional | Whether Coolify sends emails with the SMTP server of this resource. |
+| `smtp_encryption` | String | Optional | Encryption of the SMTP connection: `starttls`, `tls` or `none`. |
+| `smtp_from_address` | String | Optional | Sender address of the emails sent by SMTP. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. |
+| `smtp_from_name` | String | Optional | Sender name of the emails sent by SMTP, up to 255 characters. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. |
+| `smtp_host` | String | Optional | Host name or IP address of the SMTP server, up to 255 characters. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. |
+| `smtp_password` | String, Sensitive | Optional | Password for the SMTP server, up to 255 characters. Terraform stores it in the state; use `smtp_password_wo` to keep it out. The provider never reads it back (Coolify returns it only to tokens with `read:sensitive`), so a change made outside Terraform does not show in the plan. Removing it from the configuration keeps the value in Coolify. |
+| `smtp_password_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | Optional | Like `smtp_password`, but write-only: Terraform never stores it. Needs `smtp_password_wo_version`; change the version to send a new value. |
+| `smtp_password_wo_version` | Number | Optional | Any number that you change together with `smtp_password_wo`: a new version sends the value. |
+| `smtp_port` | Number | Optional | Port of the SMTP server, 1 to 65535. |
+| `smtp_timeout` | Number | Optional | Timeout of the SMTP connection in seconds, 0 or more. |
+| `smtp_username` | String | Optional | User name for the SMTP server, up to 255 characters. Coolify returns it only to tokens with `read:sensitive`: for other tokens the provider keeps the configured value, and a change made outside Terraform does not show in the plan. |
+| `id` | String | Read‑only | Always `instance`. |
 
 ## Import
 

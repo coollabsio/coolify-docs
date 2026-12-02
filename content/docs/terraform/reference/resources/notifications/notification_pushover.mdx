@@ -35,33 +35,33 @@ resource "coolify_notification_pushover" "example" {
 
 > **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `backup_failure_pushover_notifications` | Boolean | No | Whether Coolify sends a notification by Pushover when a database backup fails. |
-| `backup_success_pushover_notifications` | Boolean | No | Whether Coolify sends a notification by Pushover when a database backup succeeds. |
-| `deployment_failure_pushover_notifications` | Boolean | No | Whether Coolify sends a notification by Pushover when a deployment fails. |
-| `deployment_success_pushover_notifications` | Boolean | No | Whether Coolify sends a notification by Pushover when a deployment succeeds. |
-| `docker_cleanup_failure_pushover_notifications` | Boolean | No | Whether Coolify sends a notification by Pushover when a Docker cleanup of a server fails. |
-| `docker_cleanup_success_pushover_notifications` | Boolean | No | Whether Coolify sends a notification by Pushover when a Docker cleanup of a server succeeds. |
-| `image_vulnerabilities_pushover_notifications` | Boolean | No | Whether Coolify sends a notification by Pushover when an image scan finds vulnerabilities. Needs Coolify v4.7.0 or newer. |
-| `pushover_api_token` | String, Sensitive | No | API token of the Pushover application, up to 255 characters. Terraform stores it in the state; use `pushover_api_token_wo` to keep it out. The provider never reads it back (Coolify returns it only to tokens with `read:sensitive`), so a change made outside Terraform does not show in the plan. Removing it from the configuration keeps the value in Coolify. |
-| `pushover_api_token_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | No | Like `pushover_api_token`, but write-only: Terraform never stores it. Needs `pushover_api_token_wo_version`; change the version to send a new value. |
-| `pushover_api_token_wo_version` | Number | No | Any number that you change together with `pushover_api_token_wo`: a new version sends the value. |
-| `pushover_enabled` | Boolean | No | Whether Coolify sends notifications by Pushover. Coolify turns it off by itself after 3 failed deliveries in a row (a wrong URL, token or key), which then shows as a change in the plan. |
-| `pushover_user_key` | String, Sensitive | No | User key of Pushover, up to 255 characters. Terraform stores it in the state; use `pushover_user_key_wo` to keep it out. The provider never reads it back (Coolify returns it only to tokens with `read:sensitive`), so a change made outside Terraform does not show in the plan. Removing it from the configuration keeps the value in Coolify. |
-| `pushover_user_key_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | No | Like `pushover_user_key`, but write-only: Terraform never stores it. Needs `pushover_user_key_wo_version`; change the version to send a new value. |
-| `pushover_user_key_wo_version` | Number | No | Any number that you change together with `pushover_user_key_wo`: a new version sends the value. |
-| `restart_limit_reached_pushover_notifications` | Boolean | No | Whether Coolify sends a notification by Pushover when a container is restarted too often and reaches its restart limit. |
-| `scheduled_task_failure_pushover_notifications` | Boolean | No | Whether Coolify sends a notification by Pushover when a scheduled task fails. |
-| `scheduled_task_success_pushover_notifications` | Boolean | No | Whether Coolify sends a notification by Pushover when a scheduled task succeeds. |
-| `server_disk_usage_pushover_notifications` | Boolean | No | Whether Coolify sends a notification by Pushover when the disk usage of a server is above its limit. |
-| `server_patch_pushover_notifications` | Boolean | No | Whether Coolify sends a notification by Pushover when a server has package updates. |
-| `server_reachable_pushover_notifications` | Boolean | No | Whether Coolify sends a notification by Pushover when a server is reachable again. |
-| `server_unreachable_pushover_notifications` | Boolean | No | Whether Coolify sends a notification by Pushover when a server is not reachable. |
-| `status_change_pushover_notifications` | Boolean | No | Whether Coolify sends a notification by Pushover when the status of a resource changes (for example, it stops). |
-| `traefik_outdated_pushover_notifications` | Boolean | No | Whether Coolify sends a notification by Pushover when the Traefik proxy of a server is outdated. |
-| `id` | String | Read-only | Always `pushover`. |
-| `team_id` | Number | Read-only | ID of the team that the settings belong to: the team of the API token. |
+| `backup_failure_pushover_notifications` | Boolean | Optional | Whether Coolify sends a notification by Pushover when a database backup fails. |
+| `backup_success_pushover_notifications` | Boolean | Optional | Whether Coolify sends a notification by Pushover when a database backup succeeds. |
+| `deployment_failure_pushover_notifications` | Boolean | Optional | Whether Coolify sends a notification by Pushover when a deployment fails. |
+| `deployment_success_pushover_notifications` | Boolean | Optional | Whether Coolify sends a notification by Pushover when a deployment succeeds. |
+| `docker_cleanup_failure_pushover_notifications` | Boolean | Optional | Whether Coolify sends a notification by Pushover when a Docker cleanup of a server fails. |
+| `docker_cleanup_success_pushover_notifications` | Boolean | Optional | Whether Coolify sends a notification by Pushover when a Docker cleanup of a server succeeds. |
+| `image_vulnerabilities_pushover_notifications` | Boolean | Optional | Whether Coolify sends a notification by Pushover when an image scan finds vulnerabilities. Needs Coolify v4.7.0 or newer. |
+| `pushover_api_token` | String, Sensitive | Optional | API token of the Pushover application, up to 255 characters. Terraform stores it in the state; use `pushover_api_token_wo` to keep it out. The provider never reads it back (Coolify returns it only to tokens with `read:sensitive`), so a change made outside Terraform does not show in the plan. Removing it from the configuration keeps the value in Coolify. |
+| `pushover_api_token_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | Optional | Like `pushover_api_token`, but write-only: Terraform never stores it. Needs `pushover_api_token_wo_version`; change the version to send a new value. |
+| `pushover_api_token_wo_version` | Number | Optional | Any number that you change together with `pushover_api_token_wo`: a new version sends the value. |
+| `pushover_enabled` | Boolean | Optional | Whether Coolify sends notifications by Pushover. Coolify turns it off by itself after 3 failed deliveries in a row (a wrong URL, token or key), which then shows as a change in the plan. |
+| `pushover_user_key` | String, Sensitive | Optional | User key of Pushover, up to 255 characters. Terraform stores it in the state; use `pushover_user_key_wo` to keep it out. The provider never reads it back (Coolify returns it only to tokens with `read:sensitive`), so a change made outside Terraform does not show in the plan. Removing it from the configuration keeps the value in Coolify. |
+| `pushover_user_key_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | Optional | Like `pushover_user_key`, but write-only: Terraform never stores it. Needs `pushover_user_key_wo_version`; change the version to send a new value. |
+| `pushover_user_key_wo_version` | Number | Optional | Any number that you change together with `pushover_user_key_wo`: a new version sends the value. |
+| `restart_limit_reached_pushover_notifications` | Boolean | Optional | Whether Coolify sends a notification by Pushover when a container is restarted too often and reaches its restart limit. |
+| `scheduled_task_failure_pushover_notifications` | Boolean | Optional | Whether Coolify sends a notification by Pushover when a scheduled task fails. |
+| `scheduled_task_success_pushover_notifications` | Boolean | Optional | Whether Coolify sends a notification by Pushover when a scheduled task succeeds. |
+| `server_disk_usage_pushover_notifications` | Boolean | Optional | Whether Coolify sends a notification by Pushover when the disk usage of a server is above its limit. |
+| `server_patch_pushover_notifications` | Boolean | Optional | Whether Coolify sends a notification by Pushover when a server has package updates. |
+| `server_reachable_pushover_notifications` | Boolean | Optional | Whether Coolify sends a notification by Pushover when a server is reachable again. |
+| `server_unreachable_pushover_notifications` | Boolean | Optional | Whether Coolify sends a notification by Pushover when a server is not reachable. |
+| `status_change_pushover_notifications` | Boolean | Optional | Whether Coolify sends a notification by Pushover when the status of a resource changes (for example, it stops). |
+| `traefik_outdated_pushover_notifications` | Boolean | Optional | Whether Coolify sends a notification by Pushover when the Traefik proxy of a server is outdated. |
+| `id` | String | Read‑only | Always `pushover`. |
+| `team_id` | Number | Read‑only | ID of the team that the settings belong to: the team of the API token. |
 
 ## Import
 

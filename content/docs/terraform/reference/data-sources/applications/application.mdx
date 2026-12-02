@@ -24,56 +24,56 @@ output "web_domains" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `name` | String | No | Name of the application. Set `uuid` or `name`. Names are not unique: when more applications have the name, use `uuid`. |
-| `uuid` | String | No | UUID of the application. Set `uuid` or `name`. |
-| `build_pack` | String | Read-only | How Coolify builds the application: `nixpacks`, `railpack`, `static`, `dockerfile`, `dockercompose`, or `dockerimage` for a Docker image. |
-| `description` | String | Read-only | Description of the application. |
-| `docker_image` | Attributes | Read-only | The Docker image that the application runs (`build_pack = "dockerimage"`); null for the other build packs. (see [below for nested schema](#nestedatt--docker_image)) |
-| `domains` | List of String | Read-only | URLs that the proxy routes to the application. |
-| `git_branch` | String | Read-only | Git branch. Null for a Docker image. |
-| `git_repository` | String | Read-only | Git repository, e.g. `owner/repo` for github.com or a URL. Null for a Docker image. For an application made from a Dockerfile, Coolify shows `coollabsio/coolify` here. |
-| `health_check` | Attributes | Read-only | HTTP health check of the container. (see [below for nested schema](#nestedatt--health_check)) |
-| `limits` | Attributes | Read-only | Resource limits of the container, as Docker takes them. `0` means no limit. (see [below for nested schema](#nestedatt--limits)) |
-| `ports_exposes` | String | Read-only | Container ports that the application listens on, comma separated. |
-| `status` | String | Read-only | Status of the containers as Coolify saw it last, `<state>:<health>`, e.g. `running:healthy` or `exited:unhealthy`. |
+| `name` | String | Optional | Name of the application. Set `uuid` or `name`. Names are not unique: when more applications have the name, use `uuid`. |
+| `uuid` | String | Optional | UUID of the application. Set `uuid` or `name`. |
+| `build_pack` | String | Read‑only | How Coolify builds the application: `nixpacks`, `railpack`, `static`, `dockerfile`, `dockercompose`, or `dockerimage` for a Docker image. |
+| `description` | String | Read‑only | Description of the application. |
+| `docker_image` | Attributes | Read‑only | The Docker image that the application runs (`build_pack = "dockerimage"`); null for the other build packs. (see [below for nested schema](#nestedatt--docker_image)) |
+| `domains` | List of String | Read‑only | URLs that the proxy routes to the application. |
+| `git_branch` | String | Read‑only | Git branch. Null for a Docker image. |
+| `git_repository` | String | Read‑only | Git repository, e.g. `owner/repo` for github.com or a URL. Null for a Docker image. For an application made from a Dockerfile, Coolify shows `coollabsio/coolify` here. |
+| `health_check` | Attributes | Read‑only | HTTP health check of the container. (see [below for nested schema](#nestedatt--health_check)) |
+| `limits` | Attributes | Read‑only | Resource limits of the container, as Docker takes them. `0` means no limit. (see [below for nested schema](#nestedatt--limits)) |
+| `ports_exposes` | String | Read‑only | Container ports that the application listens on, comma separated. |
+| `status` | String | Read‑only | Status of the containers as Coolify saw it last, `<state>:<health>`, e.g. `running:healthy` or `exited:unhealthy`. |
 
 <a id="nestedatt--docker_image"></a>
 ### Nested Schema for `docker_image`
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `image` | String | Read-only | Image name without the tag. |
-| `tag` | String | Read-only | Image tag. |
+| `image` | String | Read‑only | Image name without the tag. |
+| `tag` | String | Read‑only | Image tag. |
 
 <a id="nestedatt--health_check"></a>
 ### Nested Schema for `health_check`
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `enabled` | Boolean | Read-only | Whether Coolify checks the health. |
-| `host` | String | Read-only | Host header. |
-| `interval` | Number | Read-only | Seconds between checks. |
-| `method` | String | Read-only | HTTP method. |
-| `path` | String | Read-only | Path, e.g. `/health`. |
-| `port` | String | Read-only | Port; null means the first of `ports_exposes`. |
-| `retries` | Number | Read-only | Failed checks before the container is unhealthy. |
-| `return_code` | Number | Read-only | Expected HTTP status. |
-| `scheme` | String | Read-only | `http` or `https`. |
-| `start_period` | Number | Read-only | Seconds after the start in which failures do not count. |
-| `timeout` | Number | Read-only | Seconds before a check fails. |
-| `type` | String | Read-only | `http` or `cmd` (a command, which Coolify returns only to tokens with `read:sensitive`). |
+| `enabled` | Boolean | Read‑only | Whether Coolify checks the health. |
+| `host` | String | Read‑only | Host header. |
+| `interval` | Number | Read‑only | Seconds between checks. |
+| `method` | String | Read‑only | HTTP method. |
+| `path` | String | Read‑only | Path, e.g. `/health`. |
+| `port` | String | Read‑only | Port; null means the first of `ports_exposes`. |
+| `retries` | Number | Read‑only | Failed checks before the container is unhealthy. |
+| `return_code` | Number | Read‑only | Expected HTTP status. |
+| `scheme` | String | Read‑only | `http` or `https`. |
+| `start_period` | Number | Read‑only | Seconds after the start in which failures do not count. |
+| `timeout` | Number | Read‑only | Seconds before a check fails. |
+| `type` | String | Read‑only | `http` or `cmd` (a command, which Coolify returns only to tokens with `read:sensitive`). |
 
 <a id="nestedatt--limits"></a>
 ### Nested Schema for `limits`
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `cpu_shares` | Number | Read-only | Relative CPU weight, e.g. `1024`. |
-| `cpus` | String | Read-only | Number of CPUs, e.g. `1.5`. |
-| `cpuset` | String | Read-only | CPUs that the container may use, e.g. `0-1`. |
-| `memory` | String | Read-only | Memory limit, e.g. `512m`. |
-| `memory_reservation` | String | Read-only | Soft memory limit. |
-| `memory_swap` | String | Read-only | Memory plus swap limit. |
-| `memory_swappiness` | Number | Read-only | Swappiness, 0 to 100. |
+| `cpu_shares` | Number | Read‑only | Relative CPU weight, e.g. `1024`. |
+| `cpus` | String | Read‑only | Number of CPUs, e.g. `1.5`. |
+| `cpuset` | String | Read‑only | CPUs that the container may use, e.g. `0-1`. |
+| `memory` | String | Read‑only | Memory limit, e.g. `512m`. |
+| `memory_reservation` | String | Read‑only | Soft memory limit. |
+| `memory_swap` | String | Read‑only | Memory plus swap limit. |
+| `memory_swappiness` | Number | Read‑only | Swappiness, 0 to 100. |

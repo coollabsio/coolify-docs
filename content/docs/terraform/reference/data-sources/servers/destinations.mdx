@@ -22,17 +22,17 @@ output "coolify_network_destinations" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `destinations` | Attributes List | Read-only | The destinations: first the standalone Docker ones, then the Swarm ones. (see [below for nested schema](#nestedatt--destinations)) |
+| `destinations` | Attributes List | Read‑only | The destinations: first the standalone Docker ones, then the Swarm ones. (see [below for nested schema](#nestedatt--destinations)) |
 
 <a id="nestedatt--destinations"></a>
 ### Nested Schema for `destinations`
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `name` | String | Read-only | Name of the destination. |
-| `network` | String | Read-only | Docker network of the destination, unique on the server. |
-| `server_uuid` | String | Read-only | UUID of the server. |
-| `type` | String | Read-only | `standalone` or `swarm`. |
-| `uuid` | String | Read-only | UUID of the destination. |
+| `name` | String | Read‑only | Name of the destination. |
+| `network` | String | Read‑only | Docker network of the destination, unique on the server. |
+| `server_uuid` | String | Read‑only | UUID of the server. |
+| `type` | String | Read‑only | `standalone` or `swarm`. |
+| `uuid` | String | Read‑only | UUID of the destination. |

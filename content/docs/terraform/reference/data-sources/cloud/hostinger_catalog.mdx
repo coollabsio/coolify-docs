@@ -24,29 +24,29 @@ output "monthly" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `cloud_token_uuid` | String | Yes | UUID of a `coolify_cloud_token` of Hostinger (cloud `hostinger`): Coolify asks Hostinger's API with it. |
-| `items` | Attributes List | Read-only | The list, in Hostinger's order. (see [below for nested schema](#nestedatt--items)) |
+| `cloud_token_uuid` | String | Required | UUID of a `coolify_cloud_token` of Hostinger (cloud `hostinger`): Coolify asks Hostinger's API with it. |
+| `items` | Attributes List | Read‑only | The list, in Hostinger's order. (see [below for nested schema](#nestedatt--items)) |
 
 <a id="nestedatt--items"></a>
 ### Nested Schema for `items`
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `id` | String | Read-only | ID of the plan, e.g. `hostingercom-vps-kvm2`. |
-| `name` | String | Read-only | Name, e.g. `KVM 2`. |
-| `prices` | Attributes List | Read-only | Prices of the plan, one per billing period. (see [below for nested schema](#nestedatt--items--prices)) |
+| `id` | String | Read‑only | ID of the plan, e.g. `hostingercom-vps-kvm2`. |
+| `name` | String | Read‑only | Name, e.g. `KVM 2`. |
+| `prices` | Attributes List | Read‑only | Prices of the plan, one per billing period. (see [below for nested schema](#nestedatt--items--prices)) |
 
 <a id="nestedatt--items--prices"></a>
 ### Nested Schema for `items.prices`
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `currency` | String | Read-only | Currency, e.g. `USD`. |
-| `first_period_price` | Number | Read-only | Price of the first period, in cents. |
-| `id` | String | Read-only | ID of the price, e.g. `hostingercom-vps-kvm2-usd-1m`: the `item_id` of a VPS. |
-| `name` | String | Read-only | Name of the price. |
-| `period` | Number | Read-only | Length of the billing period. |
-| `period_unit` | String | Read-only | Unit of the period, e.g. `month`. |
-| `price` | Number | Read-only | Price of a period, in cents. |
+| `currency` | String | Read‑only | Currency, e.g. `USD`. |
+| `first_period_price` | Number | Read‑only | Price of the first period, in cents. |
+| `id` | String | Read‑only | ID of the price, e.g. `hostingercom-vps-kvm2-usd-1m`: the `item_id` of a VPS. |
+| `name` | String | Read‑only | Name of the price. |
+| `period` | Number | Read‑only | Length of the billing period. |
+| `period_unit` | String | Read‑only | Unit of the period, e.g. `month`. |
+| `price` | Number | Read‑only | Price of a period, in cents. |

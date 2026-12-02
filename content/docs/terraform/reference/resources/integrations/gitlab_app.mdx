@@ -36,25 +36,25 @@ resource "coolify_gitlab_app" "example" {
 
 > **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `html_url` | String | Yes | URL of the GitLab instance, e.g. `https://gitlab.com`, without a final `/`. Coolify refuses a host that does not resolve or resolves to a private, loopback or link-local address. |
-| `name` | String | Yes | Name of the GitLab app, up to 255 characters. |
-| `api_url` | String | No | URL of the GitLab API, without a final `/`. Without it, Coolify sets `<html_url>/api/v4`. |
-| `client_id` | String | No | Application ID of the GitLab OAuth application, up to 255 characters. |
-| `client_secret` | String, Sensitive | No | Secret of the GitLab OAuth application. Terraform stores it in the state; use `client_secret_wo` to keep it out. Coolify returns it only to tokens with `read:sensitive`, so the provider never reads it back and a change made outside Terraform does not show in the plan. Removing it from the configuration keeps the current value in Coolify. |
-| `client_secret_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | No | Like `client_secret`, but write-only: Terraform never stores it. Needs `client_secret_wo_version`; change the version to send a new value. |
-| `client_secret_wo_version` | Number | No | Any number that you change together with `client_secret_wo`: a new version sends the value. |
-| `custom_port` | Number | No | SSH port for git over SSH, 1 to 65535. Default: `22`. |
-| `custom_user` | String | No | SSH user for git over SSH. Default: `git`. |
-| `group_name` | String | No | GitLab group of the app, up to 255 characters. |
-| `is_system_wide` | Boolean | No | Make the GitLab app available to every team of the instance. Needs an admin or owner of the root team (else 403). Self-hosted Coolify only: Coolify Cloud ignores it. Default: `false`. |
-| `redirect_uri` | String | No | Redirect URI of the OAuth application (a URL of this Coolify). |
-| `webhook_token` | String, Sensitive | No | Secret token that GitLab sends with webhooks. Without it (and without `webhook_token_wo`), Coolify makes a random token, which the provider cannot read. Terraform stores it in the state; use `webhook_token_wo` to keep it out. Coolify returns it only to tokens with `read:sensitive`, so the provider never reads it back and a change made outside Terraform does not show in the plan. Removing it from the configuration keeps the current value in Coolify. |
-| `webhook_token_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | No | Like `webhook_token`, but write-only: Terraform never stores it. Needs `webhook_token_wo_version`; change the version to send a new value. |
-| `webhook_token_wo_version` | Number | No | Any number that you change together with `webhook_token_wo`: a new version sends the value. |
-| `id` | Number | Read-only | Numeric ID of the GitLab app, set by Coolify. The API addresses the app by it; it is the import ID. |
-| `uuid` | String | Read-only | UUID of the GitLab app, set by Coolify. |
+| `html_url` | String | Required | URL of the GitLab instance, e.g. `https://gitlab.com`, without a final `/`. Coolify refuses a host that does not resolve or resolves to a private, loopback or link-local address. |
+| `name` | String | Required | Name of the GitLab app, up to 255 characters. |
+| `api_url` | String | Optional | URL of the GitLab API, without a final `/`. Without it, Coolify sets `<html_url>/api/v4`. |
+| `client_id` | String | Optional | Application ID of the GitLab OAuth application, up to 255 characters. |
+| `client_secret` | String, Sensitive | Optional | Secret of the GitLab OAuth application. Terraform stores it in the state; use `client_secret_wo` to keep it out. Coolify returns it only to tokens with `read:sensitive`, so the provider never reads it back and a change made outside Terraform does not show in the plan. Removing it from the configuration keeps the current value in Coolify. |
+| `client_secret_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | Optional | Like `client_secret`, but write-only: Terraform never stores it. Needs `client_secret_wo_version`; change the version to send a new value. |
+| `client_secret_wo_version` | Number | Optional | Any number that you change together with `client_secret_wo`: a new version sends the value. |
+| `custom_port` | Number | Optional | SSH port for git over SSH, 1 to 65535. Default: `22`. |
+| `custom_user` | String | Optional | SSH user for git over SSH. Default: `git`. |
+| `group_name` | String | Optional | GitLab group of the app, up to 255 characters. |
+| `is_system_wide` | Boolean | Optional | Make the GitLab app available to every team of the instance. Needs an admin or owner of the root team (else 403). Self-hosted Coolify only: Coolify Cloud ignores it. Default: `false`. |
+| `redirect_uri` | String | Optional | Redirect URI of the OAuth application (a URL of this Coolify). |
+| `webhook_token` | String, Sensitive | Optional | Secret token that GitLab sends with webhooks. Without it (and without `webhook_token_wo`), Coolify makes a random token, which the provider cannot read. Terraform stores it in the state; use `webhook_token_wo` to keep it out. Coolify returns it only to tokens with `read:sensitive`, so the provider never reads it back and a change made outside Terraform does not show in the plan. Removing it from the configuration keeps the current value in Coolify. |
+| `webhook_token_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | Optional | Like `webhook_token`, but write-only: Terraform never stores it. Needs `webhook_token_wo_version`; change the version to send a new value. |
+| `webhook_token_wo_version` | Number | Optional | Any number that you change together with `webhook_token_wo`: a new version sends the value. |
+| `id` | Number | Read‑only | Numeric ID of the GitLab app, set by Coolify. The API addresses the app by it; it is the import ID. |
+| `uuid` | String | Read‑only | UUID of the GitLab app, set by Coolify. |
 
 ## Import
 

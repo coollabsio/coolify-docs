@@ -24,7 +24,7 @@ output "base_script_uuid" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `name` | String | No | Name of the cloud-init script. Set `uuid` or `name`. Names are not unique: when more scripts have the name, use `uuid`. |
-| `uuid` | String | No | UUID of the cloud-init script. Set `uuid` or `name`. |
+| `name` | String | Optional | Name of the cloud-init script. Set `uuid` or `name`. Names are not unique: when more scripts have the name, use `uuid`. |
+| `uuid` | String | Optional | UUID of the cloud-init script. Set `uuid` or `name`. |

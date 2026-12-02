@@ -28,7 +28,7 @@ action "coolify_run_database_backup" "nightly" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `backup_uuid` | String | Yes | UUID of the backup schedule (`uuid` of `coolify_database_backup`). |
-| `database_uuid` | String | Yes | UUID of the database. |
+| `backup_uuid` | String | Required | UUID of the backup schedule (`uuid` of `coolify_database_backup`). |
+| `database_uuid` | String | Required | UUID of the database. |

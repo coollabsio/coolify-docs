@@ -24,30 +24,30 @@ output "analytics_urls" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `name` | String | No | Name of the service. Set `uuid` or `name`. Names are not unique: when more services have the name, use `uuid`. |
-| `uuid` | String | No | UUID of the service. Set `uuid` or `name`. |
-| `applications` | Attributes List | Read-only | The containers that the proxy can route to, sorted by name. (see [below for nested schema](#nestedatt--applications)) |
-| `connect_to_docker_network` | Boolean | Read-only | Whether the containers join the destination's network, so other resources can reach them by name. |
-| `databases` | Attributes List | Read-only | The database containers, sorted by name. (see [below for nested schema](#nestedatt--databases)) |
-| `description` | String | Read-only | Description of the service. |
-| `status` | String | Read-only | Status of all containers as Coolify saw it last, e.g. `exited` or `running:healthy`. |
-| `type` | String | Read-only | One-click template that the service was made from, e.g. `it-tools`; null for a service from your own Docker Compose file. |
+| `name` | String | Optional | Name of the service. Set `uuid` or `name`. Names are not unique: when more services have the name, use `uuid`. |
+| `uuid` | String | Optional | UUID of the service. Set `uuid` or `name`. |
+| `applications` | Attributes List | Read‑only | The containers that the proxy can route to, sorted by name. (see [below for nested schema](#nestedatt--applications)) |
+| `connect_to_docker_network` | Boolean | Read‑only | Whether the containers join the destination's network, so other resources can reach them by name. |
+| `databases` | Attributes List | Read‑only | The database containers, sorted by name. (see [below for nested schema](#nestedatt--databases)) |
+| `description` | String | Read‑only | Description of the service. |
+| `status` | String | Read‑only | Status of all containers as Coolify saw it last, e.g. `exited` or `running:healthy`. |
+| `type` | String | Read‑only | One-click template that the service was made from, e.g. `it-tools`; null for a service from your own Docker Compose file. |
 
 <a id="nestedatt--applications"></a>
 ### Nested Schema for `applications`
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `fqdn` | String | Read-only | Its URLs, comma separated. |
-| `name` | String | Read-only | Name in the Compose file. |
-| `uuid` | String | Read-only | UUID of the container in Coolify. |
+| `fqdn` | String | Read‑only | Its URLs, comma separated. |
+| `name` | String | Read‑only | Name in the Compose file. |
+| `uuid` | String | Read‑only | UUID of the container in Coolify. |
 
 <a id="nestedatt--databases"></a>
 ### Nested Schema for `databases`
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `name` | String | Read-only | Name in the Compose file. |
-| `uuid` | String | Read-only | UUID of the container in Coolify. |
+| `name` | String | Read‑only | Name in the Compose file. |
+| `uuid` | String | Read‑only | UUID of the container in Coolify. |

@@ -20,8 +20,8 @@ data "coolify_project" "shop" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `name` | String | No | Name of the project. Set `uuid` or `name`. Names are not unique: when more projects have the name, use `uuid`. |
-| `uuid` | String | No | UUID of the project. Set `uuid` or `name`. |
-| `description` | String | Read-only | Description of the project. |
+| `name` | String | Optional | Name of the project. Set `uuid` or `name`. Names are not unique: when more projects have the name, use `uuid`. |
+| `uuid` | String | Optional | UUID of the project. Set `uuid` or `name`. |
+| `description` | String | Read‑only | Description of the project. |

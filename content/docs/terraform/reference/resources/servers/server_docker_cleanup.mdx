@@ -24,15 +24,15 @@ resource "coolify_server_docker_cleanup" "example" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `server_uuid` | String | Yes | UUID of the server. Changing it manages the settings of the other server. |
-| `delete_unused_networks` | Boolean | No | Also delete unused Docker networks. |
-| `delete_unused_volumes` | Boolean | No | Also delete unused Docker volumes (their data is lost). Turning it on needs a token with the `deploy` permission. |
-| `disable_application_image_retention` | Boolean | No | Also delete the older images of applications that Coolify keeps for rollbacks. |
-| `docker_cleanup_frequency` | String | No | When the cleanup runs: a cron expression with 5 fields, e.g. `0 3 * * *`, or one of `every_minute`, `hourly`, `daily`, `weekly`, `monthly`, `yearly` (also with `@`). Coolify stores the cron expression of a name; the provider treats both as the same value. |
-| `docker_cleanup_threshold` | Number | No | Disk usage in percent (1 to 99) from which a scheduled cleanup runs. |
-| `force_docker_cleanup` | Boolean | No | Clean up at every scheduled run, also below `docker_cleanup_threshold`. |
+| `server_uuid` | String | Required | UUID of the server. Changing it manages the settings of the other server. |
+| `delete_unused_networks` | Boolean | Optional | Also delete unused Docker networks. |
+| `delete_unused_volumes` | Boolean | Optional | Also delete unused Docker volumes (their data is lost). Turning it on needs a token with the `deploy` permission. |
+| `disable_application_image_retention` | Boolean | Optional | Also delete the older images of applications that Coolify keeps for rollbacks. |
+| `docker_cleanup_frequency` | String | Optional | When the cleanup runs: a cron expression with 5 fields, e.g. `0 3 * * *`, or one of `every_minute`, `hourly`, `daily`, `weekly`, `monthly`, `yearly` (also with `@`). Coolify stores the cron expression of a name; the provider treats both as the same value. |
+| `docker_cleanup_threshold` | Number | Optional | Disk usage in percent (1 to 99) from which a scheduled cleanup runs. |
+| `force_docker_cleanup` | Boolean | Optional | Clean up at every scheduled run, also below `docker_cleanup_threshold`. |
 
 ## Import
 

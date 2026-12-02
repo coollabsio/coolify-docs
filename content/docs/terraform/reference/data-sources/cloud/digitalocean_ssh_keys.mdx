@@ -24,17 +24,17 @@ output "keys" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `cloud_token_uuid` | String | Yes | UUID of a `coolify_cloud_token` of DigitalOcean (cloud `digitalocean`): Coolify asks DigitalOcean's API with it. |
-| `ssh_keys` | Attributes List | Read-only | The list, in DigitalOcean's order. (see [below for nested schema](#nestedatt--ssh_keys)) |
+| `cloud_token_uuid` | String | Required | UUID of a `coolify_cloud_token` of DigitalOcean (cloud `digitalocean`): Coolify asks DigitalOcean's API with it. |
+| `ssh_keys` | Attributes List | Read‑only | The list, in DigitalOcean's order. (see [below for nested schema](#nestedatt--ssh_keys)) |
 
 <a id="nestedatt--ssh_keys"></a>
 ### Nested Schema for `ssh_keys`
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `fingerprint` | String | Read-only | MD5 fingerprint of the key. |
-| `id` | Number | Read-only | ID of the key: use it in the `..._ssh_key_ids` of a server. |
-| `name` | String | Read-only | Name of the key. |
-| `public_key` | String | Read-only | The public key. |
+| `fingerprint` | String | Read‑only | MD5 fingerprint of the key. |
+| `id` | Number | Read‑only | ID of the key: use it in the `..._ssh_key_ids` of a server. |
+| `name` | String | Read‑only | Name of the key. |
+| `public_key` | String | Read‑only | The public key. |

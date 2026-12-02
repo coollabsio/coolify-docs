@@ -24,15 +24,15 @@ output "web_firewall" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `cloud_token_uuid` | String | Yes | UUID of a `coolify_cloud_token` of Hetzner (cloud `hetzner`): Coolify asks Hetzner's API with it. |
-| `firewalls` | Attributes List | Read-only | The list, in Hetzner's order. (see [below for nested schema](#nestedatt--firewalls)) |
+| `cloud_token_uuid` | String | Required | UUID of a `coolify_cloud_token` of Hetzner (cloud `hetzner`): Coolify asks Hetzner's API with it. |
+| `firewalls` | Attributes List | Read‑only | The list, in Hetzner's order. (see [below for nested schema](#nestedatt--firewalls)) |
 
 <a id="nestedatt--firewalls"></a>
 ### Nested Schema for `firewalls`
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `id` | Number | Read-only | ID of the firewall: use it in `hetzner_firewall_ids`. |
-| `name` | String | Read-only | Name of the firewall. |
+| `id` | Number | Read‑only | ID of the firewall: use it in `hetzner_firewall_ids`. |
+| `name` | String | Read‑only | Name of the firewall. |

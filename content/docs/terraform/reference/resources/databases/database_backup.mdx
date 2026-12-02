@@ -39,26 +39,26 @@ resource "coolify_database_backup" "weekly" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `database_uuid` | String | Yes | UUID of the database (e.g. `coolify_postgresql.example.uuid`). Changing it creates a new backup. |
-| `frequency` | String | Yes | When the backup runs: a cron expression with 5 fields (e.g. `0 3 * * *`) or one of `every_minute`, `hourly`, `daily`, `weekly`, `monthly`, `yearly`, `@hourly`, `@daily`, `@weekly`, `@monthly`, `@yearly`. |
-| `database_backup_retention_amount_locally` | Number | No | Number of backups to keep on the server; `0` keeps them all. Default: `0`. |
-| `database_backup_retention_amount_s3` | Number | No | Number of backups to keep in S3; `0` keeps them all. Default: `0`. |
-| `database_backup_retention_days_locally` | Number | No | Days to keep backups on the server; `0` keeps them without a time limit. Default: `0`. |
-| `database_backup_retention_days_s3` | Number | No | Days to keep backups in S3; `0` keeps them without a time limit. Default: `0`. |
-| `database_backup_retention_max_storage_locally` | Number | No | Coolify deletes the oldest backups on the server when they need more than this many GB. `0` keeps them all. Default: `0`. |
-| `database_backup_retention_max_storage_s3` | Number | No | Coolify deletes the oldest backups in S3 when they need more than this many GB. `0` keeps them all. Default: `0`. |
-| `databases_to_backup` | String | No | Databases to back up, separated by `,` (e.g. `app,users`). For MongoDB, `\|` separates databases, and `db:col1,col2` limits a database to collections. Without it, Coolify takes the database of PostgreSQL, MySQL, MariaDB and ClickHouse (`postgres_db`, ...) and all databases of the other types. |
-| `disable_local_backup` | Boolean | No | Delete the backup file on the server after the upload to S3. Needs `save_s3`. Default: `false`. |
-| `dump_all` | Boolean | No | Back up all databases with one dump (`pg_dumpall`, `mysqldump --all-databases`, ...) instead of `databases_to_backup`. For PostgreSQL, MySQL and MariaDB. Default: `false`. |
-| `enabled` | Boolean | No | Coolify runs the backup at the frequency. Default: `true`. |
-| `missing_backup_notification_days` | Number | No | Send a notification when no backup ran for this many days, 0 to 365; `0` sends none. Default: `0`. |
-| `s3_storage_uuid` | String | No | UUID of the primary S3 storage (e.g. `coolify_s3_storage.example.uuid`). Alone, it is the only S3 storage of the backup; with `s3_storage_uuids`, it must be one of them. Without it, the primary storage stays when it is still in `s3_storage_uuids`, else it is the first of them in sort order. |
-| `s3_storage_uuids` | Set of String | No | UUIDs of every S3 storage that Coolify uploads the backup to. Without it, the backup uses only `s3_storage_uuid`, or no S3 storage. |
-| `save_s3` | Boolean | No | Upload each backup to the S3 storages in `s3_storage_uuid` / `s3_storage_uuids`. Needs one of them. Default: `false`. |
-| `timeout` | Number | No | Seconds after which Coolify stops the backup, 60 to 36000. Default: `3600`. |
-| `uuid` | String | Read-only | UUID of the backup, set by Coolify. |
+| `database_uuid` | String | Required | UUID of the database (e.g. `coolify_postgresql.example.uuid`). Changing it creates a new backup. |
+| `frequency` | String | Required | When the backup runs: a cron expression with 5 fields (e.g. `0 3 * * *`) or one of `every_minute`, `hourly`, `daily`, `weekly`, `monthly`, `yearly`, `@hourly`, `@daily`, `@weekly`, `@monthly`, `@yearly`. |
+| `database_backup_retention_amount_locally` | Number | Optional | Number of backups to keep on the server; `0` keeps them all. Default: `0`. |
+| `database_backup_retention_amount_s3` | Number | Optional | Number of backups to keep in S3; `0` keeps them all. Default: `0`. |
+| `database_backup_retention_days_locally` | Number | Optional | Days to keep backups on the server; `0` keeps them without a time limit. Default: `0`. |
+| `database_backup_retention_days_s3` | Number | Optional | Days to keep backups in S3; `0` keeps them without a time limit. Default: `0`. |
+| `database_backup_retention_max_storage_locally` | Number | Optional | Coolify deletes the oldest backups on the server when they need more than this many GB. `0` keeps them all. Default: `0`. |
+| `database_backup_retention_max_storage_s3` | Number | Optional | Coolify deletes the oldest backups in S3 when they need more than this many GB. `0` keeps them all. Default: `0`. |
+| `databases_to_backup` | String | Optional | Databases to back up, separated by `,` (e.g. `app,users`). For MongoDB, `\|` separates databases, and `db:col1,col2` limits a database to collections. Without it, Coolify takes the database of PostgreSQL, MySQL, MariaDB and ClickHouse (`postgres_db`, ...) and all databases of the other types. |
+| `disable_local_backup` | Boolean | Optional | Delete the backup file on the server after the upload to S3. Needs `save_s3`. Default: `false`. |
+| `dump_all` | Boolean | Optional | Back up all databases with one dump (`pg_dumpall`, `mysqldump --all-databases`, ...) instead of `databases_to_backup`. For PostgreSQL, MySQL and MariaDB. Default: `false`. |
+| `enabled` | Boolean | Optional | Coolify runs the backup at the frequency. Default: `true`. |
+| `missing_backup_notification_days` | Number | Optional | Send a notification when no backup ran for this many days, 0 to 365; `0` sends none. Default: `0`. |
+| `s3_storage_uuid` | String | Optional | UUID of the primary S3 storage (e.g. `coolify_s3_storage.example.uuid`). Alone, it is the only S3 storage of the backup; with `s3_storage_uuids`, it must be one of them. Without it, the primary storage stays when it is still in `s3_storage_uuids`, else it is the first of them in sort order. |
+| `s3_storage_uuids` | Set of String | Optional | UUIDs of every S3 storage that Coolify uploads the backup to. Without it, the backup uses only `s3_storage_uuid`, or no S3 storage. |
+| `save_s3` | Boolean | Optional | Upload each backup to the S3 storages in `s3_storage_uuid` / `s3_storage_uuids`. Needs one of them. Default: `false`. |
+| `timeout` | Number | Optional | Seconds after which Coolify stops the backup, 60 to 36000. Default: `3600`. |
+| `uuid` | String | Read‑only | UUID of the backup, set by Coolify. |
 
 ## Import
 

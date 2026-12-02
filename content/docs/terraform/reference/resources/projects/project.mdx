@@ -20,11 +20,11 @@ resource "coolify_project" "example" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `name` | String | Yes | Name of the project. Coolify requires 3 to 255 characters: letters, numbers, spaces and `- _ . / @ & ( ) # , : +`. |
-| `description` | String | No | Description of the project, up to 255 characters: letters, numbers, spaces and `- _ . , ! ? ( ) ' " + = * / @ &`. Omit it for no description (Coolify stores an empty description and a missing one the same way, so `""` is not allowed). |
-| `uuid` | String | Read-only | UUID of the project, set by Coolify. |
+| `name` | String | Required | Name of the project. Coolify requires 3 to 255 characters: letters, numbers, spaces and `- _ . / @ & ( ) # , : +`. |
+| `description` | String | Optional | Description of the project, up to 255 characters: letters, numbers, spaces and `- _ . , ! ? ( ) ' " + = * / @ &`. Omit it for no description (Coolify stores an empty description and a missing one the same way, so `""` is not allowed). |
+| `uuid` | String | Read‑only | UUID of the project, set by Coolify. |
 
 ## Import
 

@@ -29,13 +29,13 @@ resource "coolify_cloud_init_script" "base" {
 
 > **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `name` | String | Yes | Name of the cloud-init script, up to 255 characters. |
-| `script` | String, Sensitive | No | The script: a shell script that starts with `#!`, or cloud-config YAML (with or without a `#cloud-config` first line). Coolify refuses YAML that it cannot parse. It stores the script encrypted and without the whitespace around it (so a heredoc's final newline is not stored). Terraform stores it in the state; use `script_wo` to keep it out. Set exactly one of the two. The provider never reads the script back from Coolify (Coolify returns it only to tokens with `read:sensitive`), so a change made outside Terraform does not show in the plan; after an import the next apply sends the script again. |
-| `script_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | No | The script like `script`, but write-only: Terraform never stores it in the plan or the state, so it can come from an ephemeral value. Needs `script_wo_version`. Terraform cannot see a change of this value: to send a new script, change `script_wo_version`. |
-| `script_wo_version` | Number | No | Any number that you change together with `script_wo`: a new version sends the script to Coolify. After an import the next apply sends the script again. |
-| `uuid` | String | Read-only | UUID of the cloud-init script, set by Coolify. |
+| `name` | String | Required | Name of the cloud-init script, up to 255 characters. |
+| `script` | String, Sensitive | Optional | The script: a shell script that starts with `#!`, or cloud-config YAML (with or without a `#cloud-config` first line). Coolify refuses YAML that it cannot parse. It stores the script encrypted and without the whitespace around it (so a heredoc's final newline is not stored). Terraform stores it in the state; use `script_wo` to keep it out. Set exactly one of the two. The provider never reads the script back from Coolify (Coolify returns it only to tokens with `read:sensitive`), so a change made outside Terraform does not show in the plan; after an import the next apply sends the script again. |
+| `script_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | Optional | The script like `script`, but write-only: Terraform never stores it in the plan or the state, so it can come from an ephemeral value. Needs `script_wo_version`. Terraform cannot see a change of this value: to send a new script, change `script_wo_version`. |
+| `script_wo_version` | Number | Optional | Any number that you change together with `script_wo`: a new version sends the script to Coolify. After an import the next apply sends the script again. |
+| `uuid` | String | Read‑only | UUID of the cloud-init script, set by Coolify. |
 
 ## Import
 

@@ -35,8 +35,8 @@ provider "coolify" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `allow_insecure` | Boolean | No | Allow an `http` endpoint on another machine. Without it, the provider refuses such an endpoint, because the token and secrets such as private keys would go over the network unencrypted. `http` to this machine (`localhost`, `127.0.0.1`, `::1`) is always allowed. Can also be set with the `COOLIFY_ALLOW_INSECURE` environment variable (`true` or `false`). |
-| `endpoint` | String | No | Base URL of the Coolify API, including `/api/v1`, e.g. `https://coolify.example.com/api/v1`. Can also be set with the `COOLIFY_ENDPOINT` environment variable. |
-| `token` | String, Sensitive | No | Coolify API token. Create one in the Coolify UI under **Keys & Tokens > API tokens** with the `read`, `write` and `delete` permissions (`delete` is needed to destroy resources; Coolify v4.5 has no `delete`, there `write` allows it). Can also be set with the `COOLIFY_TOKEN` environment variable (recommended, so the token is not in your configuration). |
+| `allow_insecure` | Boolean | Optional | Allow an `http` endpoint on another machine. Without it, the provider refuses such an endpoint, because the token and secrets such as private keys would go over the network unencrypted. `http` to this machine (`localhost`, `127.0.0.1`, `::1`) is always allowed. Can also be set with the `COOLIFY_ALLOW_INSECURE` environment variable (`true` or `false`). |
+| `endpoint` | String | Optional | Base URL of the Coolify API, including `/api/v1`, e.g. `https://coolify.example.com/api/v1`. Can also be set with the `COOLIFY_ENDPOINT` environment variable. |
+| `token` | String, Sensitive | Optional | Coolify API token. Create one in the Coolify UI under **Keys & Tokens > API tokens** with the `read`, `write` and `delete` permissions (`delete` is needed to destroy resources; Coolify v4.5 has no `delete`, there `write` allows it). Can also be set with the `COOLIFY_TOKEN` environment variable (recommended, so the token is not in your configuration). |

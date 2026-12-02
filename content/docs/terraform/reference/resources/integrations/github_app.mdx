@@ -60,27 +60,27 @@ resource "coolify_github_app" "example" {
 
 > **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `app_id` | Number | Yes | App ID of the GitHub app. |
-| `client_id` | String | Yes | Client ID of the GitHub app, up to 255 characters. |
-| `html_url` | String | Yes | URL of GitHub, e.g. `https://github.com` or the URL of GitHub Enterprise Server. Coolify refuses a host that does not resolve or resolves to a loopback or link-local address. |
-| `installation_id` | Number | Yes | ID of the installation of the app on the account or organization. |
-| `name` | String | Yes | Name of the GitHub app at GitHub, up to 255 characters. Coolify uses it in links to the app's settings. |
-| `private_key_uuid` | String | Yes | UUID of the `coolify_private_key` with the private key of the GitHub app (GitHub makes it as a PEM file). Coolify returns only a numeric key id, so the provider keeps this value from the configuration. |
-| `api_url` | String | No | URL of the GitHub API. Without it, Coolify sets it from `html_url`: `https://api.github.com` for github.com, `https://api.<host>` for `*.ghe.com`, else `<html_url origin>/api/v3`. |
-| `client_secret` | String, Sensitive | No | Client secret of the GitHub app. Set it or `client_secret_wo`. Terraform stores it in the state; use `client_secret_wo` to keep it out. Coolify returns it only to tokens with `read:sensitive`, so the provider never reads it back and a change made outside Terraform does not show in the plan. Removing it from the configuration keeps the current value in Coolify. |
-| `client_secret_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | No | Like `client_secret`, but write-only: Terraform never stores it. Needs `client_secret_wo_version`; change the version to send a new value. |
-| `client_secret_wo_version` | Number | No | Any number that you change together with `client_secret_wo`: a new version sends the value. |
-| `custom_port` | Number | No | SSH port for git over SSH, 1 to 65535. Default: `22`. |
-| `custom_user` | String | No | SSH user for git over SSH. Default: `git`. |
-| `is_system_wide` | Boolean | No | Make the GitHub app available to every team of the instance. Needs an admin or owner of the root team (else 403). Self-hosted Coolify only: Coolify Cloud ignores it. Default: `false`. |
-| `organization` | String | No | GitHub organization that owns the app; omit it for an app of a user account. Up to 255 characters, without whitespace, `/`, `?` and `#`. |
-| `webhook_secret` | String, Sensitive | No | Webhook secret of the GitHub app. Set it or `webhook_secret_wo`. Terraform stores it in the state; use `webhook_secret_wo` to keep it out. Coolify returns it only to tokens with `read:sensitive`, so the provider never reads it back and a change made outside Terraform does not show in the plan. Removing it from the configuration keeps the current value in Coolify. |
-| `webhook_secret_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | No | Like `webhook_secret`, but write-only: Terraform never stores it. Needs `webhook_secret_wo_version`; change the version to send a new value. |
-| `webhook_secret_wo_version` | Number | No | Any number that you change together with `webhook_secret_wo`: a new version sends the value. |
-| `id` | Number | Read-only | Numeric ID of the GitHub app, set by Coolify. The API addresses the app by it; it is the import ID. |
-| `uuid` | String | Read-only | UUID of the GitHub app, set by Coolify. |
+| `app_id` | Number | Required | App ID of the GitHub app. |
+| `client_id` | String | Required | Client ID of the GitHub app, up to 255 characters. |
+| `html_url` | String | Required | URL of GitHub, e.g. `https://github.com` or the URL of GitHub Enterprise Server. Coolify refuses a host that does not resolve or resolves to a loopback or link-local address. |
+| `installation_id` | Number | Required | ID of the installation of the app on the account or organization. |
+| `name` | String | Required | Name of the GitHub app at GitHub, up to 255 characters. Coolify uses it in links to the app's settings. |
+| `private_key_uuid` | String | Required | UUID of the `coolify_private_key` with the private key of the GitHub app (GitHub makes it as a PEM file). Coolify returns only a numeric key id, so the provider keeps this value from the configuration. |
+| `api_url` | String | Optional | URL of the GitHub API. Without it, Coolify sets it from `html_url`: `https://api.github.com` for github.com, `https://api.<host>` for `*.ghe.com`, else `<html_url origin>/api/v3`. |
+| `client_secret` | String, Sensitive | Optional | Client secret of the GitHub app. Set it or `client_secret_wo`. Terraform stores it in the state; use `client_secret_wo` to keep it out. Coolify returns it only to tokens with `read:sensitive`, so the provider never reads it back and a change made outside Terraform does not show in the plan. Removing it from the configuration keeps the current value in Coolify. |
+| `client_secret_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | Optional | Like `client_secret`, but write-only: Terraform never stores it. Needs `client_secret_wo_version`; change the version to send a new value. |
+| `client_secret_wo_version` | Number | Optional | Any number that you change together with `client_secret_wo`: a new version sends the value. |
+| `custom_port` | Number | Optional | SSH port for git over SSH, 1 to 65535. Default: `22`. |
+| `custom_user` | String | Optional | SSH user for git over SSH. Default: `git`. |
+| `is_system_wide` | Boolean | Optional | Make the GitHub app available to every team of the instance. Needs an admin or owner of the root team (else 403). Self-hosted Coolify only: Coolify Cloud ignores it. Default: `false`. |
+| `organization` | String | Optional | GitHub organization that owns the app; omit it for an app of a user account. Up to 255 characters, without whitespace, `/`, `?` and `#`. |
+| `webhook_secret` | String, Sensitive | Optional | Webhook secret of the GitHub app. Set it or `webhook_secret_wo`. Terraform stores it in the state; use `webhook_secret_wo` to keep it out. Coolify returns it only to tokens with `read:sensitive`, so the provider never reads it back and a change made outside Terraform does not show in the plan. Removing it from the configuration keeps the current value in Coolify. |
+| `webhook_secret_wo` | String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) | Optional | Like `webhook_secret`, but write-only: Terraform never stores it. Needs `webhook_secret_wo_version`; change the version to send a new value. |
+| `webhook_secret_wo_version` | Number | Optional | Any number that you change together with `webhook_secret_wo`: a new version sends the value. |
+| `id` | Number | Read‑only | Numeric ID of the GitHub app, set by Coolify. The API addresses the app by it; it is the import ID. |
+| `uuid` | String | Read‑only | UUID of the GitHub app, set by Coolify. |
 
 ## Import
 

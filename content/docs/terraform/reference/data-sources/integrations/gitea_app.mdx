@@ -24,17 +24,17 @@ output "gitea_app_uuid" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `id` | Number | No | Numeric ID of the Gitea app. Set `id`, `uuid` or `name`. |
-| `name` | String | No | Name of the Gitea app. Set `id`, `uuid` or `name`. Names are not unique: when more apps have the name, use `uuid`. |
-| `uuid` | String | No | UUID of the Gitea app. Set `id`, `uuid` or `name`. |
-| `api_url` | String | Read-only | URL of the Gitea API. |
-| `client_id` | String | Read-only | Client ID of the Gitea OAuth application. |
-| `custom_port` | Number | Read-only | SSH port for git over SSH. |
-| `custom_user` | String | Read-only | SSH user for git over SSH. |
-| `html_url` | String | Read-only | URL of the Gitea instance. |
-| `is_connected` | Boolean | Read-only | Coolify has an access token for Gitea. |
-| `is_public` | Boolean | Read-only | The app is Coolify's public source (public repositories only). |
-| `is_system_wide` | Boolean | Read-only | The app is available to every team of the instance. |
-| `organization` | String | Read-only | Owners (comma-separated) whose repositories the app may use; empty allows all. |
+| `id` | Number | Optional | Numeric ID of the Gitea app. Set `id`, `uuid` or `name`. |
+| `name` | String | Optional | Name of the Gitea app. Set `id`, `uuid` or `name`. Names are not unique: when more apps have the name, use `uuid`. |
+| `uuid` | String | Optional | UUID of the Gitea app. Set `id`, `uuid` or `name`. |
+| `api_url` | String | Read‑only | URL of the Gitea API. |
+| `client_id` | String | Read‑only | Client ID of the Gitea OAuth application. |
+| `custom_port` | Number | Read‑only | SSH port for git over SSH. |
+| `custom_user` | String | Read‑only | SSH user for git over SSH. |
+| `html_url` | String | Read‑only | URL of the Gitea instance. |
+| `is_connected` | Boolean | Read‑only | Coolify has an access token for Gitea. |
+| `is_public` | Boolean | Read‑only | The app is Coolify's public source (public repositories only). |
+| `is_system_wide` | Boolean | Read‑only | The app is available to every team of the instance. |
+| `organization` | String | Read‑only | Owners (comma-separated) whose repositories the app may use; empty allows all. |

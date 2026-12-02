@@ -25,17 +25,17 @@ output "branch_names" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `github_app_id` | Number | Yes | Numeric ID of a GitHub app of the API token's team (`coolify_github_app.id`). System-wide apps of other teams and the public GitHub source (id `0`, no installation) do not work. |
-| `repository` | String | Yes | Owner and name of the repository, e.g. `coollabsio/coolify` (`full_name` in `coolify_github_app_repositories`). Letters, digits, `_`, `.` and `-` only; a part must not start with a dot (Coolify's web server refuses such paths, e.g. `acme/.github`). |
-| `branches` | Attributes List | Read-only | The branches, in GitHub's order. (see [below for nested schema](#nestedatt--branches)) |
+| `github_app_id` | Number | Required | Numeric ID of a GitHub app of the API token's team (`coolify_github_app.id`). System-wide apps of other teams and the public GitHub source (id `0`, no installation) do not work. |
+| `repository` | String | Required | Owner and name of the repository, e.g. `coollabsio/coolify` (`full_name` in `coolify_github_app_repositories`). Letters, digits, `_`, `.` and `-` only; a part must not start with a dot (Coolify's web server refuses such paths, e.g. `acme/.github`). |
+| `branches` | Attributes List | Read‑only | The branches, in GitHub's order. (see [below for nested schema](#nestedatt--branches)) |
 
 <a id="nestedatt--branches"></a>
 ### Nested Schema for `branches`
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `commit_sha` | String | Read-only | SHA of the last commit of the branch. |
-| `name` | String | Read-only | Name of the branch. |
-| `protected` | Boolean | Read-only | Whether the branch is protected. |
+| `commit_sha` | String | Read‑only | SHA of the last commit of the branch. |
+| `name` | String | Read‑only | Name of the branch. |
+| `protected` | Boolean | Read‑only | Whether the branch is protected. |

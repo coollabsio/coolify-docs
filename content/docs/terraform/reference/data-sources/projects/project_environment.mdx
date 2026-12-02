@@ -21,9 +21,9 @@ data "coolify_project_environment" "production" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `project_uuid` | String | Yes | UUID of the project. |
-| `name` | String | No | Name of the environment. Set `uuid` or `name`. |
-| `uuid` | String | No | UUID of the environment. Set `uuid` or `name`. |
-| `description` | String | Read-only | Description of the environment. |
+| `project_uuid` | String | Required | UUID of the project. |
+| `name` | String | Optional | Name of the environment. Set `uuid` or `name`. |
+| `uuid` | String | Optional | UUID of the environment. Set `uuid` or `name`. |
+| `description` | String | Read‑only | Description of the environment. |

@@ -24,18 +24,18 @@ output "amsterdam" {
 
 ## Schema
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `cloud_token_uuid` | String | Yes | UUID of a `coolify_cloud_token` of Hostinger (cloud `hostinger`): Coolify asks Hostinger's API with it. |
-| `data_centers` | Attributes List | Read-only | The list, in Hostinger's order. (see [below for nested schema](#nestedatt--data_centers)) |
+| `cloud_token_uuid` | String | Required | UUID of a `coolify_cloud_token` of Hostinger (cloud `hostinger`): Coolify asks Hostinger's API with it. |
+| `data_centers` | Attributes List | Read‑only | The list, in Hostinger's order. (see [below for nested schema](#nestedatt--data_centers)) |
 
 <a id="nestedatt--data_centers"></a>
 ### Nested Schema for `data_centers`
 
-| Attribute | Type | Required | Description |
+| Attribute | Type | Usage | Description |
 | :--- | :--- | :--- | :--- |
-| `city` | String | Read-only | City. |
-| `continent` | String | Read-only | Continent. |
-| `id` | Number | Read-only | ID: the `data_center_id` of a VPS. |
-| `location` | String | Read-only | Country code, e.g. `nl`. |
-| `name` | String | Read-only | Name of the data center. |
+| `city` | String | Read‑only | City. |
+| `continent` | String | Read‑only | Continent. |
+| `id` | Number | Read‑only | ID: the `data_center_id` of a VPS. |
+| `location` | String | Read‑only | Country code, e.g. `nl`. |
+| `name` | String | Read‑only | Name of the data center. |
