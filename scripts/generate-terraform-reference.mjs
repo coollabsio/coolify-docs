@@ -104,8 +104,9 @@ function renderPage({ title, description, body, kind, heading }) {
   const lines = body.replace(/^\s*# [^\n]*\n/, heading ? `# ${heading}\n` : '').split('\n')
   const out = []
   // The attribute lists of a schema (### Required, ### Optional, ### Read-Only, or "Required:" in a
-  // nested schema) become one table with a Required column, like the options of the CLI reference.
-  const requiredValue = { Required: 'Yes', Optional: 'No', 'Read-Only': 'Read-only' }
+  // nested schema) become one table with a Usage column, like the options of the CLI reference.
+  // Read-only has a non-breaking hyphen, so that the narrow column does not wrap it.
+  const usage = { Required: 'Required', Optional: 'Optional', 'Read-Only': 'Read\u2011only' }
   let table = []
   let notes = []
   let section = null
@@ -116,8 +117,8 @@ function renderPage({ title, description, body, kind, heading }) {
     if (notes.length) out.push(...notes, '')
     notes = []
     if (!table.length) return
-    out.push('| Attribute | Type | Required | Description |', '| :--- | :--- | :--- | :--- |')
-    for (const [name, type, required, text] of table) out.push(`| \`${name}\` | ${type} | ${required} | ${text.trim()} |`)
+    out.push('| Attribute | Type | Usage | Description |', '| :--- | :--- | :--- | :--- |')
+    for (const [name, type, use, text] of table) out.push(`| \`${name}\` | ${type} | ${use} | ${text.trim()} |`)
     out.push('')
     table = []
   }
@@ -139,7 +140,7 @@ function renderPage({ title, description, body, kind, heading }) {
     const attribute = line.match(schemaItem)
     if (attribute && section) {
       const [name, type, text] = attribute.slice(1).map((cell) => escapeText(rewriteLinks(cell, kind)).replaceAll('|', '\\|'))
-      table.push([name, type, requiredValue[section], text])
+      table.push([name, type, usage[section], text])
       continue
     }
     // Blank lines between the sections stay inside the table.
