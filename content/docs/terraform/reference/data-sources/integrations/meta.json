@@ -1,0 +1,12 @@
+{
+  "title": "Integrations",
+  "pages": [
+    "dns_zone",
+    "gitea_app",
+    "github_app",
+    "github_app_branches",
+    "github_app_repositories",
+    "gitlab_app",
+    "s3_storage"
+  ]
+}

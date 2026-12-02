@@ -1,0 +1,11 @@
+{
+  "title": "Cloud servers",
+  "pages": [
+    "cloud_init_script",
+    "cloud_token",
+    "digitalocean_server",
+    "hetzner_server",
+    "hostinger_server",
+    "vultr_server"
+  ]
+}

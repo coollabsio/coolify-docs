@@ -1,0 +1,19 @@
+{
+  "title": "Databases",
+  "pages": [
+    "clickhouse",
+    "dragonfly",
+    "keydb",
+    "mariadb",
+    "mongodb",
+    "mysql",
+    "postgresql",
+    "redis",
+    "sqlite",
+    "database_backup",
+    "database_env",
+    "database_secret_manager",
+    "database_storage",
+    "database_storage_backup"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Notifications",
+  "pages": [
+    "notification_discord",
+    "notification_email",
+    "notification_pushover",
+    "notification_slack",
+    "notification_telegram",
+    "notification_webhook"
+  ]
+}

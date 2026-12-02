@@ -1,9 +1,11 @@
 ---
-title: "coolify_deploy"
+title: "deploy"
 description: "Deploys applications, services and databases, like the Deploy button in Coolify (POST /deploy)."
 ---
 
 {/* Generated from the docs/ folder of the Terraform provider by scripts/generate-terraform-reference.mjs. Do not edit. */}
+
+# coolify_deploy
 
 Deploys applications, services and databases, like the **Deploy** button in Coolify (`POST /deploy`). Run it with `terraform apply -invoke=action.coolify_deploy.<name>`, or after a change with an `action_trigger` in the `lifecycle` block of a resource. Resources never deploy on their own. Actions need Terraform 1.14 or newer: OpenTofu has no `action` blocks yet.
 

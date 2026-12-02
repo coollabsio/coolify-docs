@@ -1,9 +1,11 @@
 ---
-title: "coolify_start"
+title: "start"
 description: "Starts an application, a service, one container of a service or a database, like the Start button in Coolify."
 ---
 
 {/* Generated from the docs/ folder of the Terraform provider by scripts/generate-terraform-reference.mjs. Do not edit. */}
+
+# coolify_start
 
 Starts an application, a service, one container of a service or a database, like the **Start** button in Coolify. For an application this queues a deployment (the same as `coolify_deploy`). A container of a service starts in the background with `docker compose up` for that container only: a running container is created again only when its configuration changed. A service or database that is already running gives a warning, not an error.
 

@@ -1,0 +1,14 @@
+{
+  "title": "Services",
+  "pages": [
+    "service",
+    "service_application",
+    "service_database",
+    "service_dns",
+    "service_env",
+    "service_scheduled_task",
+    "service_secret_manager",
+    "service_storage",
+    "service_storage_backup"
+  ]
+}

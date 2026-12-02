@@ -1,9 +1,11 @@
 ---
-title: "coolify_validate_server"
+title: "validate_server"
 description: "Starts the validation of a server, like Validate Server in Coolify (POST /servers/{uuid}/validate): Coolify connects over SSH and checks the operating system, the prerequisites and Docker."
 ---
 
 {/* Generated from the docs/ folder of the Terraform provider by scripts/generate-terraform-reference.mjs. Do not edit. */}
+
+# coolify_validate_server
 
 Starts the validation of a server, like **Validate Server** in Coolify (`POST /servers/{uuid}/validate`): Coolify connects over SSH and checks the operating system, the prerequisites and Docker. The validation runs in the background, so the action ends when it has started; the result shows in `is_reachable` and `is_usable` of `coolify_server` and the `coolify_server` data source after the next refresh. `coolify_server` can also validate on create with `instant_validate`. With `wait = true` the action waits for the result and fails with Coolify's reason when the validation fails (for example a wrong key, a closed port or no Docker).
 
