@@ -21,7 +21,7 @@ Follow [API Tokens](/core/security/credentials/api-tokens) to create a token for
 |---|---|
 | `read`, `write`, `delete` | most resources |
 | `deploy` | the actions that deploy, start, stop or restart, enabled scheduled tasks, file content of storages, log drains, Sentinel, public databases, registry logins, the proxy configuration |
-| `read:sensitive` | reading secrets that Coolify generated, such as database passwords and connection URLs |
+| `read:sensitive` | reading secrets that Coolify generated, such as database passwords and connection URLs, and waiting for a server validation (`wait` of `coolify_validate_server`) |
 | `write:sensitive` | the instance email settings |
 
 Coolify v4.5 has no `delete` permission. There, `write` deletes, and deleting an application, database or service also needs `deploy`.
