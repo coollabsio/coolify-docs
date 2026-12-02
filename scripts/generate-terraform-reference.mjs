@@ -1,7 +1,10 @@
-// Generates the Terraform section (content/docs/terraform/) from the docs/ folder of the Coolify
-// Terraform provider: the overview, the guides and the reference of every resource, data source
-// and action. The provider makes docs/ with tfplugindocs from its schema, so these pages follow the
-// provider and are never edited here. Run with `bun run generate:terraform-reference`.
+// Generates the guides (content/docs/terraform/guides/) and the reference
+// (content/docs/terraform/reference/: the provider configuration and every resource, data source and
+// action) of the Terraform section from the docs/ folder of the Coolify Terraform provider. The
+// provider makes docs/ with tfplugindocs from its schema, so these pages follow the provider and are
+// never edited here. The Overview and Get started pages and content/docs/terraform/meta.json are
+// written by hand: a new guide of the provider needs a line there. Run with
+// `bun run generate:terraform-reference`.
 import { execFileSync } from 'node:child_process'
 import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -66,7 +69,7 @@ function rewriteLinks(text, currentKind) {
     const parts = target.split('/').filter((part) => part !== '.' && part !== '..')
     const name = parts.at(-1)
     const kind = parts.length > 1 ? parts.at(-2) : currentKind
-    if (name === 'index') return `](/terraform${hash})`
+    if (name === 'index') return `](/terraform/reference/provider${hash})`
     if (kind === 'guides') return `](/terraform/guides/${name}${hash})`
     const known = kinds.find((k) => k.source === kind)
     return known ? `](/terraform/reference/${known.folder}/${name}${hash})` : all
@@ -118,15 +121,18 @@ async function markdownFiles(folder) {
 }
 
 async function generate(docs) {
-  await rm(output, { recursive: true, force: true })
+  // Only the generated folders: the hand-written pages next to them stay.
+  await rm(path.join(output, 'guides'), { recursive: true, force: true })
+  await rm(path.join(output, 'reference'), { recursive: true, force: true })
   await mkdir(path.join(output, 'guides'), { recursive: true })
+  await mkdir(path.join(output, 'reference'), { recursive: true })
 
   const index = parsePage(await readFile(path.join(docs, 'index.md'), 'utf8'))
   await writeFile(
-    path.join(output, 'index.mdx'),
+    path.join(output, 'reference', 'provider.mdx'),
     renderPage({
-      title: 'Terraform Provider',
-      description: 'Manage Coolify with Terraform: projects, applications, databases, services, servers and settings as code.',
+      title: 'Provider configuration',
+      description: 'The settings of the provider block: the endpoint, the token and allow_insecure.',
       body: index.body,
       kind: '',
     }),
@@ -170,31 +176,7 @@ async function generate(docs) {
   }
   await writeFile(
     path.join(output, 'reference', 'meta.json'),
-    `${JSON.stringify({ title: 'Reference', pages: referencePages.map((folder) => `...${folder}`) }, null, 2)}\n`,
-  )
-
-  await writeFile(
-    path.join(output, 'meta.json'),
-    `${JSON.stringify(
-      {
-        title: 'Terraform',
-        root: true,
-        pages: [
-          '---Overview---',
-          'index',
-          '---Guides---',
-          '...guides',
-          '---Resources---',
-          '...reference/resources',
-          '---Data Sources---',
-          '...reference/data-sources',
-          '---Actions---',
-          '...reference/actions',
-        ],
-      },
-      null,
-      2,
-    )}\n`,
+    `${JSON.stringify({ title: 'Reference', pages: ['provider', ...referencePages.map((folder) => `...${folder}`)] }, null, 2)}\n`,
   )
   console.log(`  Guides: ${guides.length}`)
 }
