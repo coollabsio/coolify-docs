@@ -1,0 +1,226 @@
+// Generates the Terraform section (content/docs/terraform/) from the docs/ folder of the Coolify
+// Terraform provider: the overview, the guides and the reference of every resource, data source
+// and action. The provider makes docs/ with tfplugindocs from its schema, so these pages follow the
+// provider and are never edited here. Run with `bun run generate:terraform-reference`.
+import { execFileSync } from 'node:child_process'
+import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const output = path.join(root, 'content/docs/terraform')
+// The provider repository. It moves to the coollabsio organization later.
+const repository = process.env.COOLIFY_TERRAFORM_REPOSITORY ?? 'https://github.com/ShadowArcanist/coolify-tf.git'
+
+// The reference kinds: the folder in the provider's docs/ and the folder and title here.
+const kinds = [
+  { source: 'resources', folder: 'resources', title: 'Resources', label: 'Resource' },
+  { source: 'data-sources', folder: 'data-sources', title: 'Data Sources', label: 'Data Source' },
+  { source: 'actions', folder: 'actions', title: 'Actions', label: 'Action' },
+]
+// The guides in the order of the sidebar; other guides follow in name order.
+const guideOrder = ['getting-started', 'troubleshooting', 'migrate-from-community-providers']
+
+/** The front matter (page_title, description) and the body of a tfplugindocs page. */
+function parsePage(source) {
+  const match = source.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/)
+  if (!match) return { meta: {}, body: source }
+  const meta = {}
+  const lines = match[1].split('\n')
+  for (let index = 0; index < lines.length; index += 1) {
+    const field = lines[index].match(/^(\w+):\s*(.*)$/)
+    if (!field) continue
+    let value = field[2]
+    if (value === '|-' || value === '|') {
+      const block = []
+      while (index + 1 < lines.length && /^\s+/.test(lines[index + 1])) block.push(lines[(index += 1)].trim())
+      value = block.join(' ')
+    }
+    meta[field[1]] = value.replace(/^"(.*)"$/, '$1')
+  }
+  return { meta, body: match[2] }
+}
+
+/** Text outside code for MDX: braces and angle brackets are escaped, except the anchors that
+ *  tfplugindocs writes (`<a id="..."></a>`). Inline code stays as it is. */
+function escapeText(text) {
+  return text
+    .split(/(`[^`\n]*`)/)
+    .map((part) => {
+      if (part.startsWith('`')) return part
+      return part
+        .replace(/<a id="([\w-]+)"><\/a>/g, '\u0000$1\u0000')
+        .replaceAll('{', '\\{')
+        .replaceAll('}', '\\}')
+        .replaceAll('<', '&lt;')
+        .replace(/\u0000([\w-]+)\u0000/g, '<a id="$1"></a>')
+    })
+    .join('')
+}
+
+/** A link to another page of the provider's docs (`../resources/x.md`, `x.md#y`) becomes the path
+ *  of that page in this section. */
+function rewriteLinks(text, currentKind) {
+  return text.replace(/\]\((?!https?:|#|\/)([^)\s]+?)\.md(#[^)]*)?\)/g, (all, target, hash = '') => {
+    const parts = target.split('/').filter((part) => part !== '.' && part !== '..')
+    const name = parts.at(-1)
+    const kind = parts.length > 1 ? parts.at(-2) : currentKind
+    if (name === 'index') return `](/terraform${hash})`
+    if (kind === 'guides') return `](/terraform/guides/${name}${hash})`
+    const known = kinds.find((k) => k.source === kind)
+    return known ? `](/terraform/reference/${known.folder}/${name}${hash})` : all
+  })
+}
+
+/** The MDX of one page: front matter, then the body without its first heading (the page title
+ *  shows it) and with code blocks kept as they are. */
+function renderPage({ title, description, body, kind }) {
+  const lines = body.replace(/^\s*# [^\n]*\n/, '').split('\n')
+  const out = []
+  let fence = null
+  for (const line of lines) {
+    const opening = line.match(/^(\s*)(```+|~~~+)(.*)$/)
+    if (fence) {
+      out.push(line)
+      if (opening && opening[2].startsWith(fence)) fence = null
+      continue
+    }
+    if (opening) {
+      fence = opening[2]
+      // Shiki highlights HCL; tfplugindocs names Terraform code "terraform".
+      out.push(`${opening[1]}${opening[2]}${opening[3] === 'terraform' ? 'hcl' : opening[3]}`)
+      continue
+    }
+    out.push(escapeText(rewriteLinks(line, kind)))
+  }
+  return [
+    '---',
+    `title: ${JSON.stringify(title)}`,
+    `description: ${JSON.stringify(description)}`,
+    '---',
+    '',
+    '{/* Generated from the docs/ folder of the Terraform provider by scripts/generate-terraform-reference.mjs. Do not edit. */}',
+    '',
+    out.join('\n').trim(),
+    '',
+  ].join('\n')
+}
+
+const firstSentence = (text) => (text ?? '').split(/(?<=\.)\s/)[0] ?? ''
+
+async function markdownFiles(folder) {
+  try {
+    return (await readdir(folder)).filter((name) => name.endsWith('.md')).sort()
+  } catch {
+    return []
+  }
+}
+
+async function generate(docs) {
+  await rm(output, { recursive: true, force: true })
+  await mkdir(path.join(output, 'guides'), { recursive: true })
+
+  const index = parsePage(await readFile(path.join(docs, 'index.md'), 'utf8'))
+  await writeFile(
+    path.join(output, 'index.mdx'),
+    renderPage({
+      title: 'Terraform Provider',
+      description: 'Manage Coolify with Terraform: projects, applications, databases, services, servers and settings as code.',
+      body: index.body,
+      kind: '',
+    }),
+  )
+
+  const guides = (await markdownFiles(path.join(docs, 'guides'))).map((file) => file.slice(0, -3))
+  guides.sort((a, b) => {
+    const rank = (name) => (guideOrder.includes(name) ? guideOrder.indexOf(name) : guideOrder.length)
+    return rank(a) - rank(b) || a.localeCompare(b)
+  })
+  for (const name of guides) {
+    const page = parsePage(await readFile(path.join(docs, 'guides', `${name}.md`), 'utf8'))
+    await writeFile(
+      path.join(output, 'guides', `${name}.mdx`),
+      renderPage({ title: page.meta.page_title ?? name, description: page.meta.description ?? '', body: page.body, kind: 'guides' }),
+    )
+  }
+  await writeFile(path.join(output, 'guides', 'meta.json'), `${JSON.stringify({ title: 'Guides', pages: guides }, null, 2)}\n`)
+
+  const referencePages = []
+  for (const kind of kinds) {
+    const names = (await markdownFiles(path.join(docs, kind.source))).map((file) => file.slice(0, -3))
+    if (!names.length) continue
+    const folder = path.join(output, 'reference', kind.folder)
+    await mkdir(folder, { recursive: true })
+    for (const name of names) {
+      const page = parsePage(await readFile(path.join(docs, kind.source, `${name}.md`), 'utf8'))
+      await writeFile(
+        path.join(folder, `${name}.mdx`),
+        renderPage({
+          title: `coolify_${name}`,
+          description: firstSentence(page.meta.description) || `The coolify_${name} ${kind.label.toLowerCase()}.`,
+          body: page.body,
+          kind: kind.source,
+        }),
+      )
+    }
+    await writeFile(path.join(folder, 'meta.json'), `${JSON.stringify({ title: kind.title, pages: names }, null, 2)}\n`)
+    referencePages.push(kind.folder)
+    console.log(`  ${kind.title}: ${names.length}`)
+  }
+  await writeFile(
+    path.join(output, 'reference', 'meta.json'),
+    `${JSON.stringify({ title: 'Reference', pages: referencePages.map((folder) => `...${folder}`) }, null, 2)}\n`,
+  )
+
+  await writeFile(
+    path.join(output, 'meta.json'),
+    `${JSON.stringify(
+      {
+        title: 'Terraform',
+        root: true,
+        pages: [
+          '---Overview---',
+          'index',
+          '---Guides---',
+          '...guides',
+          '---Resources---',
+          '...reference/resources',
+          '---Data Sources---',
+          '...reference/data-sources',
+          '---Actions---',
+          '...reference/actions',
+        ],
+      },
+      null,
+      2,
+    )}\n`,
+  )
+  console.log(`  Guides: ${guides.length}`)
+}
+
+async function main() {
+  // A local checkout of the provider instead of the clone, e.g. to see a change before it is pushed:
+  // COOLIFY_TERRAFORM_DOCS=../coolify-terraform/docs bun run generate:terraform-reference
+  if (process.env.COOLIFY_TERRAFORM_DOCS) {
+    console.log(`Reading the provider docs from ${process.env.COOLIFY_TERRAFORM_DOCS}...`)
+    await generate(path.resolve(process.env.COOLIFY_TERRAFORM_DOCS))
+    return
+  }
+  const temporaryDirectory = await mkdtemp(path.join(tmpdir(), 'coolify-terraform-'))
+  const cloneDirectory = path.join(temporaryDirectory, 'repository')
+  try {
+    console.log('Downloading the docs of the Coolify Terraform provider...')
+    execFileSync('git', ['clone', '--depth', '1', '--single-branch', '--quiet', repository, cloneDirectory], {
+      stdio: 'inherit',
+    })
+    await generate(path.join(cloneDirectory, 'docs'))
+  } finally {
+    await rm(temporaryDirectory, { recursive: true, force: true })
+  }
+}
+
+main().catch((error) => {
+  console.error(error)
+  process.exitCode = 1
+})

@@ -8,7 +8,7 @@ version: '3'
 tasks:
   # 🚀 Start the dev server with aube + Fumadocs (no Bun needed)
   # - Installs dependencies from bun.lock without rewriting it
-  # - Regenerates the CLI reference, OpenAPI spec and service catalog
+  # - Regenerates the CLI reference, Terraform reference, OpenAPI spec and service catalog
   #   (the same steps as `bun run dev`)
   # - Runs the server on port 2222 on all network interfaces
   # - Stops cleanly on Ctrl+C
@@ -19,6 +19,7 @@ tasks:
     cmds:
       - aube install --frozen-lockfile
       - aube run generate:cli-reference
+      - aube run generate:terraform-reference
       - aube run generate:openapi
       - aube run generate:services
       - aube exec vite dev --port 2222 --host 0.0.0.0
