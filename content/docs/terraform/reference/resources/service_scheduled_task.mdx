@@ -10,14 +10,14 @@ A scheduled task of a service in Coolify: Coolify runs the command in the contai
 ## Example Usage
 
 ```hcl
-# Runs every day in the container of the Compose service "app". An enabled task needs a token
-# with the deploy permission.
+# Runs every day in the database container of the Compose service "postgresql" (the umami template
+# of coolify_service). An enabled task needs a token with the deploy permission.
 resource "coolify_service_scheduled_task" "example" {
   service_uuid = coolify_service.analytics.uuid
-  name         = "Prune old events"
-  command      = "node scripts/prune.js"
+  name         = "Vacuum database"
+  command      = "vacuumdb --all --analyze --username \"$POSTGRES_USER\""
   frequency    = "daily"
-  container    = "app"
+  container    = "postgresql"
 }
 ```
 

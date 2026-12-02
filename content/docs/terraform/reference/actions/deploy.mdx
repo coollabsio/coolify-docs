@@ -25,6 +25,13 @@ resource "coolify_application" "web" {
     image = "nginx"
     tag   = "1.27-alpine"
   }
+}
+
+# A separate resource triggers the action: an action_trigger in coolify_application.web, whose
+# action refers to that same application, fails with "action reference cycle" when the
+# application changes. Add the values whose change needs a new deployment to input.
+resource "terraform_data" "deploy" {
+  input = [coolify_application.web.uuid, coolify_application.web.docker_image]
 
   lifecycle {
     action_trigger {

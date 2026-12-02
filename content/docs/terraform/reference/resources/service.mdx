@@ -16,9 +16,9 @@ resource "coolify_service" "analytics" {
   environment_uuid = data.coolify_project_environment.production.uuid
   server_uuid      = data.coolify_server.localhost.uuid
 
-  type = "plausible"
+  type = "umami"
   urls = {
-    plausible = "https://analytics.example.com"
+    umami = "https://analytics.example.com"
   }
 }
 
@@ -66,7 +66,7 @@ resource "coolify_service" "whoami" {
 - `name` (String) Name of the service. Coolify requires 3 to 255 characters: letters, numbers, spaces and `- _ . / @ & ( ) # , : +`. Default: a name that Coolify makes from the template.
 - `redact_all_env_values_in_logs` (Boolean) Whether Coolify hides every environment variable value in logs; when `false`, only locked values. Changing it needs a team admin or owner. Default: Coolify's (`true`).
 - `tags` (Set of String) Names of the tags of the service (lower case, 2 to 255 characters, without `<`). Coolify creates a missing tag and keeps it when it is removed from the service; use `coolify_tag` to own a tag. Tags added outside Terraform are removed on the next apply. Omit it for no tags (an empty set is not allowed).
-- `type` (String) One-click template of Coolify, e.g. `plausible` or `it-tools`. Set this or `docker_compose`. Changing it creates a new service.
+- `type` (String) One-click template of Coolify, e.g. `umami` or `it-tools`. Set this or `docker_compose`. Changing it creates a new service.
 - `urls` (Map of String) URL of a container, by its name in the Compose file, e.g. `{ web = "https://app.example.com" }`, in the form Coolify stores it (lower case, without a port). Containers that are not in the map keep their URLs.
 
 ### Read-Only

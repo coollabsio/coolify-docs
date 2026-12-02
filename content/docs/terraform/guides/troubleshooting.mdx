@@ -18,7 +18,7 @@ Coolify, or remove it from the configuration.
 |---|---|
 | `read`, `write`, `delete` | most resources (Coolify v4.5 has no `delete`: there `write` deletes, and deleting an application, database or service also needs `deploy`) |
 | `deploy` | the actions that deploy, start, stop or restart, enabled scheduled tasks, file content of storages, log drains, Sentinel, public databases, registry logins, the proxy configuration |
-| `read:sensitive` | reading secrets that Coolify generated (database passwords and connection URLs) |
+| `read:sensitive` | reading secrets that Coolify generated (database passwords and connection URLs), `wait` of the `coolify_validate_server` action (the validation logs) |
 | `write:sensitive` | the instance email settings |
 
 A missing permission shows as `HTTP 403: Missing required permissions: <permission>`.

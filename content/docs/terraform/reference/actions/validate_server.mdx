@@ -9,13 +9,14 @@ Starts the validation of a server, like **Validate Server** in Coolify (`POST /s
 
 Run it with `terraform apply -invoke=action.coolify_validate_server.<name>` or an `action_trigger` in the `lifecycle` block of a resource. Actions need Terraform 1.14 or newer: OpenTofu has no `action` blocks yet.
 
-Needs an API token with the **write** permission; with `install = true` also **deploy**; with `wait` also **read**.
+Needs an API token with the **write** permission; with `install = true` also **deploy**; with `wait` also **read** and **read:sensitive** (Coolify shows the validation logs only to such a token).
 
 ## Example Usage
 
 ```hcl
 # Validate the server after each change of its connection settings and wait for the result: the
-# apply fails with Coolify's validation logs when it cannot log in or Docker is missing.
+# apply fails with Coolify's validation logs when it cannot log in or Docker is missing. The wait
+# needs an API token with read:sensitive: Coolify shows the validation logs only to such a token.
 resource "coolify_server" "worker" {
   name             = "worker"
   ip               = "203.0.113.10"
@@ -59,4 +60,4 @@ action "coolify_validate_server" "worker" {
 
 - `install` (Boolean) Also install what is missing (Docker) and start the proxy. Default `false`. This runs commands on the server, so it needs the **deploy** permission.
 - `timeout` (Number) How long `wait` waits, in seconds. Default `300` (5 minutes; an installation can take longer).
-- `wait` (Boolean) Wait until Coolify has validated the server: the action ends when the server is reachable over SSH and usable (Docker works), and fails with Coolify's validation logs when the validation fails. Default `false`: the action ends when the validation has started. A server that was reachable and usable before shows no change when the new validation works: for it the action waits up to a minute for a failure and then ends.
+- `wait` (Boolean) Wait until Coolify has validated the server: the action ends when the server is reachable over SSH and usable (Docker works), and fails with Coolify's validation logs when the validation fails. Default `false`: the action ends when the validation has started. A server that was reachable and usable before shows no change when the new validation works: for it the action waits up to a minute for a failure and then ends. Needs a token with **read:sensitive**: without it the action fails before the validation starts.

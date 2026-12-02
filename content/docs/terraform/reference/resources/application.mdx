@@ -69,12 +69,12 @@ resource "coolify_application" "docs" {
     build_pack = "nixpacks"
   }
 
-  base_directory    = "/docs"
+  base_directory    = "/javascript/build-tools/vite/vanilla-js"
   build_command     = "npm run build"
   publish_directory = "/dist"
   is_static         = true
   is_spa            = true
-  watch_paths       = ["docs/**"]
+  watch_paths       = ["javascript/build-tools/vite/vanilla-js/**"]
 
   is_http_basic_auth_enabled          = true
   http_basic_auth_username            = "team"
