@@ -1,0 +1,123 @@
+---
+title: "Getting started"
+description: "Create an API token, configure the provider, and deploy a first application with a domain."
+---
+
+{/* Generated from the docs/ folder of the Terraform provider by scripts/generate-terraform-reference.mjs. Do not edit. */}
+
+This guide configures the provider and deploys an nginx container on your Coolify server, with a
+domain and an environment variable.
+
+## Requirements
+
+* Coolify v4.5.1 or newer, with the API enabled (**Settings > Advanced > API Access**).
+* Terraform 1.14 or newer. OpenTofu 1.13 works too, but without the actions (deploy, start,
+  stop): OpenTofu has no `action` blocks yet.
+
+## 1. Create an API token
+
+In Coolify open **Keys & Tokens > API Tokens** and create a token with these permissions:
+
+* `read`, `write` and `delete` for the resources (on Coolify v4.5, which has no `delete`
+  permission: `read`, `write` and `deploy`),
+* `deploy` too, because this guide deploys the application.
+
+Give the token to Terraform with an environment variable, so it never is in your files:
+
+```shell
+export COOLIFY_TOKEN="<your token>"
+```
+
+## 2. Configure the provider
+
+```hcl
+terraform {
+  required_providers {
+    coolify = {
+      source = "coollabsio/coolify"
+    }
+  }
+}
+
+provider "coolify" {
+  endpoint = "https://coolify.example.com/api/v1"
+}
+```
+
+The endpoint is the URL of your Coolify with `/api/v1`. Run `terraform init`.
+
+## 3. Deploy an application
+
+```hcl
+# The server that Coolify runs on, and the default environment of a new project.
+data "coolify_server" "main" {
+  name = "localhost"
+}
+
+resource "coolify_project" "example" {
+  name = "example"
+}
+
+data "coolify_project_environment" "production" {
+  project_uuid = coolify_project.example.uuid
+  name         = "production"
+}
+
+resource "coolify_application" "web" {
+  project_uuid     = coolify_project.example.uuid
+  environment_uuid = data.coolify_project_environment.production.uuid
+  server_uuid      = data.coolify_server.main.uuid
+
+  name          = "web"
+  ports_exposes = "80"
+  domains       = ["https://web.example.com"]
+
+  docker_image = {
+    image = "nginx"
+    tag   = "1.27-alpine"
+  }
+}
+
+resource "coolify_application_env" "greeting" {
+  application_uuid = coolify_application.web.uuid
+  key              = "GREETING"
+  value            = "Hello from Terraform"
+}
+
+# Resources never deploy on their own: this action deploys the application after each change
+# of the application or its variable, and waits until the deployment is done.
+action "coolify_deploy" "web" {
+  config {
+    uuids   = [coolify_application.web.uuid]
+    wait    = true
+    timeout = 900
+  }
+}
+
+resource "terraform_data" "deploy" {
+  input = [coolify_application.web.uuid, coolify_application_env.greeting.value]
+
+  lifecycle {
+    action_trigger {
+      events  = [after_create, after_update]
+      actions = [action.coolify_deploy.web]
+    }
+  }
+}
+```
+
+Run `terraform apply`. Point the DNS record of `web.example.com` to your server; Coolify's proxy
+gets the certificate.
+
+Trigger the action from a `terraform_data`, as here, not from `coolify_application` itself: an
+action that is triggered by the resource it names fails with "action reference cycle" when that
+resource changes in a later apply.
+
+## Next steps
+
+* Secrets: use the write-only attributes (`value_wo` with `value_wo_version`, `*_wo`) so that
+  Terraform never stores them in the state or the plan.
+* Databases, services, servers and settings: see the resources in this documentation.
+* Existing objects: import them with an `import` block; each resource page shows its import ID.
+* Community provider: see [Migrate from the community providers](/terraform/guides/migrate-from-community-providers).
+* Problems: see [Troubleshooting](/terraform/guides/troubleshooting).

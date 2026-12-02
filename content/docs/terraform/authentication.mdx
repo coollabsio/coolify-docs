@@ -1,0 +1,73 @@
+---
+title: Authentication
+description: Give the Terraform provider the URL of your Coolify API and an API token with the right permissions.
+---
+
+import { Cloud, ServerCloud } from 'reicon-react';
+
+# Authenticate the provider
+
+The provider sends each request to the Coolify REST API with an API token.
+
+<Callout type="warning" title="Treat API tokens as passwords">
+Use a separate token for Terraform. Do not write the token into your Terraform files, commit it, or paste it into logs: give it to the provider with an environment variable.
+</Callout>
+
+## Create an API token
+
+Follow [API Tokens](/core/security/credentials/api-tokens) to create a token for the team that Terraform manages. Select these permissions:
+
+| Permission | Needed for |
+|---|---|
+| `read`, `write`, `delete` | most resources |
+| `deploy` | the actions that deploy, start, stop or restart, enabled scheduled tasks, file content of storages, log drains, Sentinel, public databases, registry logins, the proxy configuration |
+| `read:sensitive` | reading secrets that Coolify generated, such as database passwords and connection URLs |
+| `write:sensitive` | the instance email settings |
+
+Coolify v4.5 has no `delete` permission. There, `write` deletes, and deleting an application, database or service also needs `deploy`.
+
+On self-hosted Coolify, an administrator must also enable **API Access** and allow the source IP of the machine that runs Terraform when an allowlist is configured. Read [IP Allowlist](/api/ip-allowlist) for these settings.
+
+## Configure the provider
+
+<Tabs id="terraform-authentication-deployment" items={['Coolify Cloud', 'Self-hosted Coolify']}>
+<Tab value="Coolify Cloud" icon={Cloud}>
+
+```hcl
+provider "coolify" {
+  endpoint = "https://app.coolify.io/api/v1"
+}
+```
+
+</Tab>
+<Tab value="Self-hosted Coolify" icon={ServerCloud}>
+
+```hcl
+provider "coolify" {
+  endpoint = "https://coolify.example.com/api/v1"
+}
+```
+
+The endpoint is the URL of your Coolify with `/api/v1`. For a certificate from a private CA, add the CA to the trust store of the system that runs Terraform.
+
+</Tab>
+</Tabs>
+
+Give the token with an environment variable:
+
+```sh
+export COOLIFY_TOKEN="<your token>"
+terraform plan
+```
+
+| Setting | Environment variable | Description |
+|---|---|---|
+| `endpoint` | `COOLIFY_ENDPOINT` | The URL of the Coolify API, with `/api/v1`. |
+| `token` | `COOLIFY_TOKEN` | The API token. |
+| `allow_insecure` | `COOLIFY_ALLOW_INSECURE` | Allow an `http` endpoint on another machine. The token would go over the network unencrypted, so the provider refuses it without this setting. |
+
+A missing permission shows as `HTTP 403: Missing required permissions: <permission>`. See [Troubleshooting](/terraform/guides/troubleshooting) for more errors.
+
+## Next steps
+
+[Deploy your first application](/terraform/guides/getting-started) with Terraform.

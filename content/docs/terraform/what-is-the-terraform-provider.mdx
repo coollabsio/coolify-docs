@@ -1,0 +1,31 @@
+---
+title: What is the Terraform provider?
+description: Manage Coolify projects, applications, databases, services, servers and settings as code with Terraform.
+---
+
+# What is the Terraform provider?
+
+The Coolify Terraform provider lets you describe your Coolify setup in Terraform files and apply it with `terraform apply`. It calls the Coolify REST API and works with Coolify Cloud and self-hosted Coolify.
+
+Use it to keep projects, environments, applications, databases, services, servers, settings and their secrets in version control, review changes before you apply them, and create the same setup again on another instance.
+
+## What it manages
+
+- **Resources:** projects and environments, applications (Docker image, Dockerfile, Docker Compose, public and private Git repositories), the nine database types, services, environment variables, storages, scheduled tasks, backups, servers and their settings, private keys, tags, team and notification settings, cloud tokens and cloud servers, secret managers and DNS records.
+- **Data sources:** find existing objects by name, for example the server Coolify runs on or a project's environment.
+- **Actions:** deploy, start, stop or restart, validate a server, run a backup or a scheduled task now. Resources never deploy on their own: an action does it after a change.
+
+## Before you begin
+
+You need:
+
+- Coolify v4.5.1 or newer (Coolify Cloud always runs a supported version)
+- Terraform 1.14 or newer. OpenTofu 1.13 works too, but without the actions: OpenTofu has no `action` blocks yet.
+- an [API token](/core/security/credentials/api-tokens) with the permissions that your configuration needs
+- API access, which is enabled by default on Coolify Cloud and must be [enabled by an administrator on self-hosted Coolify](/api/ip-allowlist)
+
+## Get started
+
+1. [Install the provider](/terraform/installation).
+2. [Authenticate the provider](/terraform/authentication) with an API token.
+3. [Deploy your first application](/terraform/guides/getting-started) with Terraform.

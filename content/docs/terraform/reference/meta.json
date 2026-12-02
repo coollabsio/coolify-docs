@@ -1,6 +1,7 @@
 {
   "title": "Reference",
   "pages": [
+    "provider",
     "...resources",
     "...data-sources",
     "...actions"

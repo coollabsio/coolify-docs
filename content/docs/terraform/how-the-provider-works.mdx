@@ -1,0 +1,37 @@
+---
+title: How the provider works
+description: How the Terraform provider plans changes, reads Coolify, keeps secrets out of the state, and checks the Coolify version.
+---
+
+# How the provider works
+
+The provider translates each resource in your configuration into calls of the [Coolify API](/api/overview). Terraform compares your configuration with its state and with what Coolify has, shows the difference in `terraform plan`, and makes only those changes in `terraform apply`.
+
+## Plan and apply
+
+- **Refresh:** before each plan, the provider reads every object from Coolify. A change made in the Coolify dashboard shows as a difference, and the next apply sets your configuration again. Two exceptions: the values of environment variables and the schedules of storage backups are not read back, so their changes in the dashboard do not show.
+- **Checks at plan time:** the provider refuses values that Coolify would refuse or change (names, domains, ports, cron expressions and more), so most mistakes show in `terraform plan`, not in the middle of an apply.
+- **Changes from two sides:** when someone changes an object in Coolify while Terraform applies it, the apply stops with a clear error that lists the values Coolify has. Run `terraform apply` again.
+
+## Deployments are actions
+
+Creating or changing an application does not deploy it. The `coolify_deploy` action deploys it, either when you ask for it (`terraform apply -invoke=action.coolify_deploy.<name>`) or after a change with an `action_trigger`. The [first deployment guide](/terraform/guides/getting-started) shows the pattern.
+
+## Secrets
+
+- Attributes that hold secrets are sensitive: Terraform hides them in its output.
+- Most secrets also have a **write-only** form (`value_wo` with `value_wo_version`, `private_key_wo`, …). Terraform sends a write-only value to Coolify but never stores it in the state or the plan. Change its `*_wo_version` to send a new value.
+- Coolify returns some secrets only to tokens with the `read:sensitive` permission. Without it, the provider keeps the value from your configuration.
+
+## Coolify versions
+
+The provider supports Coolify v4.5.1 and newer. It reads the version of your instance when it starts. A resource or attribute that a newer Coolify version added fails at plan time with the version it needs, for example `coolify_integration_token needs Coolify v4.6.0 or newer`.
+
+## Existing objects
+
+- **Import:** take an object that you created in the dashboard into Terraform with an `import` block. Each reference page shows the import ID.
+- **Community providers:** move from the `coolify-terraform/coolify` or `sierrajc/coolify` provider with `moved` blocks, without a replace. See [Migrate from the community providers](/terraform/guides/migrate-from-community-providers).
+
+## Requests and logs
+
+The provider sends requests again when Coolify's rate limit answers `429`, never follows redirects, and checks the TLS certificate of the endpoint. With `TF_LOG=DEBUG`, Terraform shows each request: method, path, status and time, never the token or a request or answer body.

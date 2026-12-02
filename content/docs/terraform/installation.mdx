@@ -1,0 +1,56 @@
+---
+title: Installation
+description: Add the Coolify provider to a Terraform or OpenTofu configuration.
+---
+
+# Install the provider
+
+Terraform downloads the provider from the registry when you run `terraform init`. You do not install a binary yourself.
+
+<Callout type="info" title="Not published yet">
+The provider is in testing and not published in the Terraform Registry yet. This page shows the setup that works after the first release.
+</Callout>
+
+## Requirements
+
+- Terraform 1.14 or newer, or OpenTofu 1.13 or newer. OpenTofu has no `action` blocks yet, so the actions (deploy, start, stop, restart, validations, run now) work only with Terraform.
+- Coolify v4.5.1 or newer.
+
+## Add the provider
+
+Add the provider to the `required_providers` block of your configuration, and pin a version range:
+
+```hcl
+terraform {
+  required_version = ">= 1.14"
+
+  required_providers {
+    coolify = {
+      source  = "coollabsio/coolify"
+      version = "~> 0.1"
+    }
+  }
+}
+```
+
+Then download it:
+
+```sh
+terraform init
+```
+
+Terraform writes the exact version and the checksums to `.terraform.lock.hcl`. Commit that file, so that every run uses the same provider build.
+
+## Update the provider
+
+Change the `version` constraint if needed, then run:
+
+```sh
+terraform init -upgrade
+```
+
+Read the changelog of the provider before you update: it lists changes that need a change in your configuration.
+
+## Next steps
+
+[Authenticate the provider](/terraform/authentication) with an API token.
