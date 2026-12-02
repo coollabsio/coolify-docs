@@ -16,13 +16,17 @@ domain and an environment variable.
 
 ## 1. Create an API token
 
-In Coolify open **Keys & Tokens > API Tokens** and create a token with these permissions:
+In Coolify, open **Keys & Tokens > API Tokens** and create a token with these permissions:
 
-* `read`, `write` and `delete` for the resources (on Coolify v4.5, which has no `delete`
-  permission: `read`, `write` and `deploy`),
-* `deploy` too, because this guide deploys the application.
+| Your Coolify version | Permissions |
+|---|---|
+| v4.6 or newer | `read`, `write`, `delete`, `deploy` |
+| v4.5 | `read`, `write`, `deploy` |
 
-Give the token to Terraform with an environment variable, so it never is in your files:
+This guide deploys an application, so the token needs `deploy`. Coolify v4.5 has no `delete`
+permission: there, `write` and `deploy` also delete.
+
+Give the token to Terraform in an environment variable, so that the token is not in your files:
 
 ```shell
 export COOLIFY_TOKEN="<your token>"
