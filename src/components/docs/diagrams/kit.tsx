@@ -33,6 +33,13 @@ export const STATUS = {
   stopping: { label: 'Stopping', color: WARNING },
   removed: { label: 'Removed', color: MUTED },
   stopped: { label: 'Stopped', color: MUTED },
+  // Deployments and images.
+  queued: { label: 'Queued', color: MUTED },
+  'in-progress': { label: 'In progress', color: WARNING },
+  finished: { label: 'Finished', color: SUCCESS },
+  failed: { label: 'Failed', color: ERROR },
+  cloning: { label: 'Cloning', color: WARNING },
+  ready: { label: 'Ready', color: SUCCESS },
 } as const;
 export type StatusId = keyof typeof STATUS;
 
@@ -49,19 +56,27 @@ export const sizesOf = (kind: Kind): Sizes =>
 export type Ids = { glow: string; shadow: string };
 
 /** The `<svg>` of a diagram, with the shared filters. Children get the filter ids. */
-export function DiagramSvg({ width, height, kind, className, children }: {
+export function DiagramSvg({ width, height, view, shift, kind, className, children }: {
   width: number;
   height: number;
+  /** The part of the drawing to show, by default all of it: still step diagrams crop to the nodes that show. */
+  view?: Box;
+  /**
+   * Moves the drawing by this much: a scene keeps its size while nodes come and
+   * go, so it centers what shows instead of leaving an empty band.
+   */
+  shift?: { x: number; y: number };
   kind: Kind;
   className?: string;
   children: (ids: Ids) => React.ReactNode;
 }) {
+  const v = view ?? { x: 0, y: 0, w: width, h: height };
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const ids: Ids = { glow: `cd-glow-${id}`, shadow: `cd-shadow-${id}` };
   const z = sizesOf(kind);
   const mini = kind === 'mini';
   return (
-    <svg viewBox={`-6 -6 ${width + 12} ${height + 12}`} className={`cool-diagram ${className ?? ''}`} aria-hidden={true}>
+    <svg viewBox={`${v.x - 6} ${v.y - 6} ${v.w + 12} ${v.h + 12}`} className={`cool-diagram ${className ?? ''}`} aria-hidden={true}>
       <defs>
         <filter id={ids.glow} x="-20%" y="-60%" width="140%" height="220%">
           <feGaussianBlur stdDeviation={z.blur} />
@@ -70,19 +85,21 @@ export function DiagramSvg({ width, height, kind, className, children }: {
           <feDropShadow dx={0} dy={mini ? 1 : 2} stdDeviation={mini ? 1.5 : 3} floodColor="#000" floodOpacity={0.08} />
         </filter>
       </defs>
-      {children(ids)}
+      {shift ? <g transform={`translate(${shift.x} ${shift.y})`}>{children(ids)}</g> : children(ids)}
     </svg>
   );
 }
 
 /** A node: a rounded card with an icon tile, a title and one line under it. */
-export function Node({ b, z, ids, icon: Icon, title, sub, mono = false, stroke = BORDER, strokeWidth = 1, dashed = false }: {
+export function Node({ b, z, ids, icon: Icon, title, sub, slot, mono = false, stroke = BORDER, strokeWidth = 1, dashed = false }: {
   b: Box;
   z: Sizes;
   ids: Ids;
   icon: IconComponent;
   title: React.ReactNode;
   sub?: React.ReactNode;
+  /** Draws custom content, for example `Tiles`, on the second line instead of `sub`; gets its start and baseline. */
+  slot?: (x: number, y: number) => React.ReactNode;
   /** Show the line under the title in the mono font: for names, domains and addresses. */
   mono?: boolean;
   stroke?: string;
@@ -111,10 +128,12 @@ export function Node({ b, z, ids, icon: Icon, title, sub, mono = false, stroke =
       />
       <rect x={tx} y={ty} width={z.tile} height={z.tile} rx={z.tile * 0.28} fill={FILL} stroke={BORDER} />
       <Icon x={tx + (z.tile - z.icon) / 2} y={ty + (z.tile - z.icon) / 2} size={z.icon} weight="Filled" color={MUTED} />
-      <text x={textX} y={sub ? cy - z.sub * 0.25 : cy + z.title * 0.35} fontSize={z.title} fontWeight={600} fill={dashed ? MUTED : FG}>
+      <text x={textX} y={sub || slot ? cy - z.sub * 0.25 : cy + z.title * 0.35} fontSize={z.title} fontWeight={600} fill={dashed ? MUTED : FG}>
         {title}
       </text>
-      {sub ? (
+      {slot ? (
+        slot(textX, cy + z.sub * 1.15)
+      ) : sub ? (
         <text x={textX} y={cy + z.sub * 1.15} fontSize={z.sub} fill={MUTED} className={mono ? 'font-mono' : undefined}>
           {sub}
         </text>
@@ -231,6 +250,52 @@ export function Beam({ e, head, color, z, ids }: { e: Ends; head: number; color:
       <g filter={`url(#${ids.glow})`}>{glow.map((s, i) => seg(s, z.beam * 3, i ? 0.3 : 0.4, i))}</g>
       {layers.map((s, i) => seg(s, z.beam, 0.24, i))}
       {tip ? <circle cx={tip.x} cy={tip.y} r={z.beam * 0.9} fill={color} /> : null}
+    </g>
+  );
+}
+
+/**
+ * A node or wire that enters or leaves with the context: it fades in and slides
+ * up by `dy` while `p` goes from 0 to 1, and is not drawn at 0. Show a node only
+ * while it matters to the step.
+ */
+export function Appear({ p, dy = 6, children }: { p: number; dy?: number; children: React.ReactNode }) {
+  if (p <= 0) return null;
+  return (
+    <g opacity={p} transform={p < 1 ? `translate(0 ${(1 - p) * dy})` : undefined}>
+      {children}
+    </g>
+  );
+}
+
+/** One small item in a row of `Tiles`, for example one backup file. */
+export type Tile = { key: string | number; pos: number; p: number; color?: string };
+
+/**
+ * A row of small squares on a node's second line (`Node`'s `slot`): files,
+ * queued jobs. `pos` places a tile (it can be fractional, so tiles slide) and `p`
+ * fades it in or out. New tiles are Cloud colored, others muted.
+ */
+export function Tiles({ x, y, z, items }: { x: number; y: number; z: Sizes; items: Tile[] }) {
+  const size = z.sub * 0.8;
+  const gap = z.sub * 0.35;
+  return (
+    <g>
+      {items.map((t) =>
+        t.p > 0 ? (
+          <rect
+            key={t.key}
+            x={x + t.pos * (size + gap)}
+            y={y - size + 1}
+            width={size}
+            height={size}
+            rx={size * 0.25}
+            fill={t.color ?? MUTED}
+            fillOpacity={t.color ? 0.9 : 0.45}
+            opacity={t.p}
+          />
+        ) : null,
+      )}
     </g>
   );
 }
