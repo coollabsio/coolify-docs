@@ -9,6 +9,22 @@ A preview deployment runs the code from a pull request or merge request separate
 
 Coolify deletes an automatically created preview after its pull request or merge request is closed or merged.
 
+## How a preview deployment works
+
+<PreviewScene />
+
+1. Opening, reopening, or pushing to a pull request sends a webhook to Coolify. Coolify queues a preview deployment for that pull request.
+
+   <PreviewStep state="webhook" />
+
+2. Coolify deploys the pull request as a separate container, `<uuid>-pr-<id>`, on the domain from the [preview URL template](#configure-preview-domains). Production keeps running. With a GitHub App, Coolify comments on the pull request and updates the comment with the status and the preview link.
+
+   <PreviewStep state="ready" />
+
+3. When the pull request is closed or merged, Coolify removes the preview containers and the networks and volumes that Coolify created for it. The comment stays on the pull request.
+
+   <PreviewStep state="closed" />
+
 ## Before enabling previews
 
 Confirm that the application deploys successfully from its configured branch and that the deployment server has enough capacity to run production and preview containers at the same time.

@@ -64,27 +64,19 @@ Sentinel supplies the preferred status path from a connected server to Coolify.
 
 ## How Sentinel works
 
-<CoolFlow
-  id="sentinel-status-flow"
-  icon={Server}
-  title="From Sentinel to Coolify"
-  description="The container reads local Docker and host information, then sends the result to the Coolify control plane."
-  steps={[
-    'Start `coolify-sentinel`',
-    'Read host and Docker state',
-    'Send an authenticated update',
-    'Refresh the server heartbeat',
-    'Store metric samples when enabled',
-  ]}
-  list={[
-    'Coolify starts Sentinel on the selected connected server.',
-    'The container reads server and container information without publishing its API on a host port.',
-    <>Sentinel sends updates to <strong>Coolify URL</strong> using <strong>Sentinel token</strong> at the configured <strong>Push interval</strong>.</>,
-    <>Coolify shows <strong>Sentinel In Sync</strong> while the heartbeat remains current.</>,
-    'Coolify queries the API from inside the container when it needs metric history stored under `/data/coolify/sentinel`.',
-  ]}
-  endnote="When the heartbeat becomes stale, Coolify marks Sentinel Out of Sync and uses SSH-based checks until Sentinel resumes."
-/>
+<SentinelScene />
+
+1. Coolify starts Sentinel as the `coolify-sentinel` container on the selected connected server. It runs the command over SSH.
+2. Sentinel reads the state of the containers through the Docker socket, and the CPU and memory of the server. It does not publish a port on the server.
+3. Sentinel sends updates to **Coolify URL** using **Sentinel token** at the configured **Push interval**, 60 seconds by default. While the updates arrive, Coolify shows **In sync** and skips the SSH check of the server.
+
+   <SentinelStep state="push" />
+
+4. When no update arrives for three push intervals, and for at least 2 minutes, Coolify shows **Out of sync** and reads the containers over SSH itself. This SSH check also starts Sentinel again when its container is not running or is unhealthy.
+
+   <SentinelStep state="out-of-sync" />
+
+When metrics are enabled, Sentinel also stores metric samples under `/data/coolify/sentinel`. Coolify reads that history from inside the container over SSH, so no port is published for it.
 
 New server settings enable Sentinel by default, but an existing server can remain disabled. Metrics collection is separately disabled by default.
 

@@ -62,28 +62,27 @@ A domain is the normal path for a web application or HTTP service. Use private n
 
 Coolify configures the route, but the Coolify instance does not relay application traffic. The request goes to the Coolify Proxy container on the server where the resource runs.
 
-<CoolFlow
-  id="public-traffic-flow"
-  icon={Globe3}
-  title="From a domain to a container"
-  description="The domain, proxy route, Docker network, and container port must all describe the same path."
-  steps={[
-    'Point the domain DNS record to the server',
-    'Add the domain to the application or service',
-    'Receive the request on port `80` or `443`',
-    'Match the request by hostname and path',
-    'Forward the request to the container port',
-  ]}
-  list={[
-    'The Coolify Proxy runs as the `coolify-proxy` container on the resource server.',
-    'Coolify generates routing for the selected integrated proxy, Traefik or Caddy, from the configured domain and target port.',
-    'An `https://` domain enables TLS certificate automation through the selected integrated proxy.',
-    'The Coolify Proxy container and the destination container share a Docker network.',
-  ]}
-  endnote="Already-running resources remain reachable while the Coolify control plane is unavailable, provided that the server, Coolify Proxy container, resource containers, DNS, and upstream network remain available."
-/>
+<PublicTrafficScene />
 
-The application must listen on the port configured for the resource. For example, if an application listens on port `3000` inside its container, the Coolify Proxy container must target port `3000` even though visitors connect over the standard HTTPS port `443`.
+The domain, the proxy route, the Docker network, and the container port must all describe the same path:
+
+1. DNS resolves the domain to the IP address of the server that runs the resource. Point the domain's DNS record to that server.
+
+   <PublicTrafficStep state="dns" />
+
+2. The Coolify Proxy container, `coolify-proxy`, receives the request on port `80` or `443` and matches its hostname and path. Coolify generates this route for the selected integrated proxy, Traefik or Caddy, from the domain and port of the application or service. An `https://` domain enables TLS certificate automation through the proxy.
+
+   <PublicTrafficStep state="proxy" />
+
+3. The Coolify Proxy container forwards the request to the container port, over a Docker network that both containers share. The response goes back the same way.
+
+   <PublicTrafficStep state="forward" />
+
+Already-running resources remain reachable while the Coolify control plane is unavailable, provided that the server, Coolify Proxy container, resource containers, DNS, and upstream network remain available.
+
+The application must listen on the port configured for the resource. For example, if an application listens on port `3000` inside its container, the Coolify Proxy container must target port `3000` even though visitors connect over the standard HTTPS port `443`. If the ports do not match, the proxy cannot connect and returns a [Bad Gateway (502) error](/troubleshoot/applications/bad-gateway).
+
+<PublicTrafficStep state="wrong-port" />
 
 Applications and services can use domains. Databases use private networking by default and can be exposed separately with a public database port when an external client must connect.
 

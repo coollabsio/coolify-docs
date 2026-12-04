@@ -148,6 +148,8 @@ Applications built from Git have more build stages than databases, one-click ser
 
 When an HTTP resource has a domain and uses the reverse proxy, a request follows this sequence:
 
+<PublicTrafficScene />
+
 1. DNS or an upstream network layer directs the domain to the connected server.
 2. The reverse proxy on that server receives the request on port `80` or `443` and handles TLS when configured.
 3. The reverse proxy matches the hostname and path, then forwards the request to the resource container over an attached Docker network.

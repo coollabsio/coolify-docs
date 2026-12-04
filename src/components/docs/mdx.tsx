@@ -37,6 +37,13 @@ import {
   CoolValueGrid,
 } from './cool-layout';
 import { Callout } from './callout';
+import { BackupScene, BackupStep } from './diagrams/backup';
+import { DeploymentScene, DeploymentStep } from './diagrams/deployment';
+import { PreviewScene, PreviewStep } from './diagrams/preview';
+import { PublicTrafficScene, PublicTrafficStep } from './diagrams/public-traffic';
+import { RollingUpdateScene, RollingUpdateStep } from './diagrams/rolling-update';
+import { SentinelScene, SentinelStep } from './diagrams/sentinel';
+import { StorageScene, StorageStep } from './diagrams/storage';
 import { ScreenshotTab, ScreenshotTabs } from './screenshot-tabs';
 import { Tab, Tabs } from './tabs';
 import { ZoomImage } from './zoom-image';
@@ -84,6 +91,20 @@ export function getMDXComponents(components?: MDXComponents) {
     Folder,
     MediaCard,
     MediaCardGroup,
+    BackupScene,
+    BackupStep,
+    DeploymentScene,
+    DeploymentStep,
+    PreviewScene,
+    PreviewStep,
+    PublicTrafficScene,
+    PublicTrafficStep,
+    RollingUpdateScene,
+    RollingUpdateStep,
+    SentinelScene,
+    SentinelStep,
+    StorageScene,
+    StorageStep,
     ScreenshotTab,
     ScreenshotTabs,
     ServicesList,
