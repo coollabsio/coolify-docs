@@ -69,27 +69,23 @@ The application source determines whether a build is required before Coolify can
 
 Coolify follows the same broad lifecycle even when the source and replacement paths differ.
 
-<CoolFlow
-  id="application-deployment-flow"
-  icon={Layers}
-  title="From deployment trigger to running containers"
-  description="A deployment moves one requested application version through a queue, image preparation, runtime configuration, and container update."
-  steps={[
-    'Queue the deployment',
-    'Resolve the source and version',
-    'Build or pull the required images',
-    'Apply runtime configuration',
-    'Start and route containers',
-  ]}
-  list={[
-    'Coolify records the deployment. Its status changes from queued to in progress when a queue slot opens and Coolify dispatches the job.',
-    'For Git sources, Coolify checks out the requested commit. Other paths use the saved Dockerfile, Compose definition, or image reference.',
-    'Docker builds with the selected method, or pulls an existing image from its registry.',
-    'Coolify writes environment configuration and attaches the configured networks, persistent storage, and proxy labels.',
-    'Docker starts the containers. For HTTP applications, the proxy on the deployment server routes configured domains to them.',
-  ]}
-  endnote="Coolify stores the deployment status and logs. Docker runs the resulting containers, while the images, networks, and storage remain on the connected server."
-/>
+<DeploymentScene />
+
+1. Coolify records the deployment. Its status changes from queued to in progress when a queue slot opens and Coolify dispatches the job.
+2. For Git sources, Coolify checks out the requested commit. Other paths use the saved Dockerfile, Compose definition, or image reference.
+
+   <DeploymentStep state="source" />
+
+3. Docker builds with the selected method, or pulls an existing image from its registry.
+
+   <DeploymentStep state="build" />
+
+4. Coolify writes environment configuration and attaches the configured networks, persistent storage, and proxy labels.
+5. Docker starts the containers. For HTTP applications, the proxy on the deployment server routes configured domains to them.
+
+   <DeploymentStep state="start" />
+
+Coolify stores the deployment status and logs. Docker runs the resulting containers, while the images, networks, and storage remain on the connected server.
 
 When a deployment writes no log output for longer than the deployment timeout of the server plus 10 minutes, for example because the worker stopped during the build, Coolify marks it as failed and starts the next queued deployment. Ten minutes after a deployment fails, Coolify removes its helper container on the deployment server and on the build server.
 
@@ -137,6 +133,8 @@ Server roles determine whether a machine can build, deploy, or do both. A deploy
 ## How Coolify replaces running containers
 
 For source-based applications, Coolify completes the image build before changing the running containers. A failed source build leaves the current application version running.
+
+<DeploymentStep state="build-failed" />
 
 After the build finishes, or after Coolify prepares the existing image reference and runtime configuration, the replacement behavior depends on the application type and configuration.
 
