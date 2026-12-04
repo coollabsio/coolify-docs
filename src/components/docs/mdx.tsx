@@ -37,6 +37,7 @@ import {
   CoolValueGrid,
 } from './cool-layout';
 import { Callout } from './callout';
+import { BackupScene, BackupStep } from './diagrams/backup';
 import { DeploymentScene, DeploymentStep } from './diagrams/deployment';
 import { PublicTrafficScene, PublicTrafficStep } from './diagrams/public-traffic';
 import { RollingUpdateScene, RollingUpdateStep } from './diagrams/rolling-update';
@@ -87,6 +88,8 @@ export function getMDXComponents(components?: MDXComponents) {
     Folder,
     MediaCard,
     MediaCardGroup,
+    BackupScene,
+    BackupStep,
     DeploymentScene,
     DeploymentStep,
     PublicTrafficScene,
