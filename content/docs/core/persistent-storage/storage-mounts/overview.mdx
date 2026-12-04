@@ -24,6 +24,22 @@ A storage mount connects two locations:
 
 For example, an application may write uploads to `/app/uploads` inside its container. A mount at that destination stores the uploads outside the replaceable container and makes them available again after a redeployment.
 
+<StorageScene />
+
+1. The application writes uploads to `/app/uploads`, which is mounted from a volume. The files go to the volume on the deployment server. Files in paths without a mount, such as `/app/cache`, stay in the container's own filesystem.
+
+   <StorageStep state="write" />
+
+2. On a redeployment, Coolify mounts the same volume at the same destination path in the new container. Coolify names a new volume `<resource UUID>-<name>` and uses that name on every deployment.
+
+   <StorageStep state="redeploy" />
+
+3. Coolify removes the old container. The files in its own filesystem are deleted with it, but the volume and its files stay on the server. A bind mount works the same way, with a directory on the server in place of the volume.
+
+   <StorageStep state="replaced" />
+
+The volume stays until you delete it. When you delete the resource, the option **Permanently delete all volumes associated with this resource.** is selected by default, and it deletes the resource's volumes.
+
 Only data written under a mounted destination path is persistent. Adding a mount later does not recover data from a container that Docker has already removed.
 
 ## Choose a storage mount
