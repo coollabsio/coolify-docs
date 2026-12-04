@@ -39,6 +39,7 @@ import {
 import { Callout } from './callout';
 import { BackupScene, BackupStep } from './diagrams/backup';
 import { DeploymentScene, DeploymentStep } from './diagrams/deployment';
+import { PreviewScene, PreviewStep } from './diagrams/preview';
 import { PublicTrafficScene, PublicTrafficStep } from './diagrams/public-traffic';
 import { RollingUpdateScene, RollingUpdateStep } from './diagrams/rolling-update';
 import { SentinelScene, SentinelStep } from './diagrams/sentinel';
@@ -93,6 +94,8 @@ export function getMDXComponents(components?: MDXComponents) {
     BackupStep,
     DeploymentScene,
     DeploymentStep,
+    PreviewScene,
+    PreviewStep,
     PublicTrafficScene,
     PublicTrafficStep,
     RollingUpdateScene,
