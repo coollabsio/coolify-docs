@@ -37,6 +37,7 @@ import {
   CoolValueGrid,
 } from './cool-layout';
 import { Callout } from './callout';
+import { PublicTrafficScene, PublicTrafficStep } from './diagrams/public-traffic';
 import { RollingUpdateScene, RollingUpdateStep } from './diagrams/rolling-update';
 import { ScreenshotTab, ScreenshotTabs } from './screenshot-tabs';
 import { Tab, Tabs } from './tabs';
@@ -85,6 +86,8 @@ export function getMDXComponents(components?: MDXComponents) {
     Folder,
     MediaCard,
     MediaCardGroup,
+    PublicTrafficScene,
+    PublicTrafficStep,
     RollingUpdateScene,
     RollingUpdateStep,
     ScreenshotTab,
