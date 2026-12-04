@@ -40,6 +40,10 @@ export const STATUS = {
   failed: { label: 'Failed', color: ERROR },
   cloning: { label: 'Cloning', color: WARNING },
   ready: { label: 'Ready', color: SUCCESS },
+  // Sentinel, as the server page shows it.
+  waiting: { label: 'Waiting', color: MUTED },
+  'in-sync': { label: 'In sync', color: SUCCESS },
+  'out-of-sync': { label: 'Out of sync', color: WARNING },
 } as const;
 export type StatusId = keyof typeof STATUS;
 
