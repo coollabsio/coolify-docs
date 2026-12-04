@@ -11,6 +11,12 @@ export type Beat<Id extends string = string> = {
   body: string;
   /** Seconds the beat plays. */
   dur: number;
+  /**
+   * Seconds into the beat of its settled frame: a still late in the beat that is
+   * prerendered, shown with reduced motion, and shown when the beat is picked
+   * while the figure is paused.
+   */
+  still: number;
 };
 
 /** A pause after each beat, in seconds. */
@@ -34,14 +40,22 @@ export function beatAt<Id extends string>(beats: readonly Beat<Id>[], start: Rec
   return current;
 }
 
+/** The time of a beat's settled frame. */
+export function settledAt<Id extends string>(beats: readonly Beat<Id>[], start: Record<Id, number>, id: Id) {
+  return start[id] + beats.find((b) => b.id === id)!.still;
+}
+
+/** How much of the figure must be on screen before it plays. */
+const VISIBLE = 0.4;
+
 /**
  * Plays a diagram's timeline: loops while the figure is on screen and not paused,
  * and jumps to a beat when it is picked. With reduced motion it does not move.
- * `settled(id)` is a still time late in each beat, shown before JavaScript runs,
- * with reduced motion, and when a beat is picked while paused.
+ * Before JavaScript runs, the settled frame of `first` shows.
  */
-export function useTimeline<Id extends string>(beats: readonly Beat<Id>[], settled: (id: Id) => number, first: Id) {
+export function useTimeline<Id extends string>(beats: readonly Beat<Id>[], first: Id) {
   const { start, end } = timeline(beats);
+  const settled = (id: Id) => settledAt(beats, start, id);
   const ref = useRef<HTMLElement | null>(null);
   const [t, setT] = useState(() => settled(first));
   const [visible, setVisible] = useState(false);
@@ -56,7 +70,7 @@ export function useTimeline<Id extends string>(beats: readonly Beat<Id>[], settl
     const onChange = () => setReduced(query.matches);
     query.addEventListener('change', onChange);
     const el = ref.current;
-    const observer = el ? new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting)) : null;
+    const observer = el ? new IntersectionObserver(([entry]) => setVisible(entry.intersectionRatio >= VISIBLE), { threshold: [0, VISIBLE] }) : null;
     if (el && observer) observer.observe(el);
     return () => {
       query.removeEventListener('change', onChange);
@@ -92,7 +106,7 @@ export function useTimeline<Id extends string>(beats: readonly Beat<Id>[], settl
       time.current = running ? start[id] : settled(id);
       setT(time.current);
     },
-    // `start` and `settled` are fixed for a diagram.
+    // `beats` are fixed for a diagram.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [running],
   );

@@ -7,6 +7,7 @@
 // v4.7.9: start the new container, wait for its health check, wait the rolling
 // update drain time (5 seconds by default) for the proxy to route to it, then
 // stop the old container gracefully.
+import { type Box, ease, type Ends, type Kind, link, seeded } from '../geometry';
 import { timeline, type Beat } from '../use-timeline';
 
 export const BEATS = [
@@ -15,30 +16,36 @@ export const BEATS = [
     title: 'Building',
     body: 'Coolify builds the new version of the application. The current container keeps serving every request.',
     dur: 3,
+    still: 1.5,
   },
   {
     id: 'start',
     title: 'Start new container',
     body: 'Coolify starts a new container on the same server. Requests still go to the current container.',
     dur: 3,
+    still: 2.55,
   },
   {
     id: 'health',
     title: 'Health check',
     body: "Coolify waits for the new container's health check to pass. If it fails, the current container keeps serving.",
     dur: 4,
+    still: 2.2,
   },
   {
     id: 'drain',
     title: 'Drain time',
     body: 'The proxy starts sending requests to the new container. Coolify waits for the drain time, 5 seconds by default.',
     dur: 4,
+    still: 3.4,
   },
   {
     id: 'stop',
     title: 'Stop old container',
-    body: 'The current container gets a stop signal, finishes its requests within the stop grace period, and is removed.',
+    body: 'The current container gets a stop signal and has the stop grace period to finish its requests. Then Coolify removes it.',
     dur: 5,
+    // After the old container is removed (DONE + 0.6).
+    still: 4,
   },
 ] as const satisfies readonly Beat[];
 
@@ -54,54 +61,28 @@ const STOPPING = S.stop + 0.2;
 const REMOVED = S.stop + 2.6;
 const DONE = S.stop + 3.4;
 
-/** A still time late in each beat: prerendered, shown with reduced motion and when paused. */
-export const settled = (id: BeatId) =>
-  id === 'before'
-    ? S.before + 1.5
-    : id === 'health'
-      ? S.health + 2.2
-      : id === 'stop'
-        ? DONE + 0.6
-        : S[id] + BEATS.find((b) => b.id === id)!.dur * 0.85;
-
-const clamp = (x: number) => Math.min(1, Math.max(0, x));
-const ease = (x: number) => {
-  const k = clamp(x);
-  return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-};
-
-export type Box = { x: number; y: number; w: number; h: number };
-export type Kind = 'wide' | 'narrow' | 'mini';
 
 // Node positions for each drawing: Users and the proxy on one line, the two
 // containers above and below it on the right.
+// Each drawing's width is the width it renders at, so its text shows at its real
+// size: `wide` fills the docs column (about 620px), `narrow` a phone (about 320px,
+// also the step diagrams on phones), `mini` the step diagrams (420px).
 const SIZES = {
-  wide: { W: 760, H: 240, users: { x: 0, y: 88, w: 130, h: 64 }, proxy: { x: 250, y: 88, w: 150, h: 64 }, cur: { x: 550, y: 20, w: 210, h: 64 }, next: { x: 550, y: 156, w: 210, h: 64 } },
-  narrow: { W: 380, H: 230, users: { x: 0, y: 95, w: 40, h: 40 }, proxy: { x: 76, y: 89, w: 100, h: 52 }, cur: { x: 208, y: 20, w: 172, h: 56 }, next: { x: 208, y: 154, w: 172, h: 56 } },
+  wide: { W: 620, H: 240, users: { x: 0, y: 88, w: 120, h: 64 }, proxy: { x: 200, y: 88, w: 140, h: 64 }, cur: { x: 420, y: 20, w: 200, h: 64 }, next: { x: 420, y: 156, w: 200, h: 64 } },
+  narrow: { W: 316, H: 190, users: { x: 0, y: 79, w: 32, h: 32 }, proxy: { x: 52, y: 72, w: 86, h: 46 }, cur: { x: 158, y: 10, w: 158, h: 50 }, next: { x: 158, y: 130, w: 158, h: 50 } },
   mini: { W: 420, H: 150, users: { x: 0, y: 59, w: 32, h: 32 }, proxy: { x: 64, y: 52, w: 116, h: 46 }, cur: { x: 228, y: 8, w: 192, h: 56 }, next: { x: 228, y: 86, w: 192, h: 56 } },
 } as const;
 
 export function layout(kind: Kind) {
   const z = SIZES[kind];
-  return {
-    kind,
-    mini: kind === 'mini',
-    narrow: kind === 'narrow',
-    W: z.W,
-    H: z.H,
-    users: { ...z.users } as Box,
-    proxy: { ...z.proxy } as Box,
-    cur: { ...z.cur } as Box,
-    next: { ...z.next } as Box,
-  };
+  const users: Box = z.users;
+  const proxy: Box = z.proxy;
+  const cur: Box = z.cur;
+  const next: Box = z.next;
+  const wires: Record<WireId, Ends> = { users: link(users, proxy), cur: link(proxy, cur), new: link(proxy, next) };
+  return { kind, W: z.W, H: z.H, users, proxy, cur, next, wires };
 }
 export type Layout = ReturnType<typeof layout>;
-
-/** A wire between two ports, as a horizontal S-curve. */
-export function wire(x1: number, y1: number, x2: number, y2: number) {
-  const k = (x2 - x1) * 0.5;
-  return `M${x1} ${y1} C${x1 + k} ${y1} ${x2 - k} ${y2} ${x2} ${y2}`;
-}
 
 export type ContainerState = 'building' | 'running' | 'starting' | 'healthy' | 'unhealthy' | 'stopping' | 'removed' | 'stopped';
 export type WireId = 'users' | 'cur' | 'new';
@@ -134,8 +115,7 @@ const OUT = 0.7;
 const TAIL = 0.45;
 const AT_PROXY = HOP + THROUGH;
 const REQUESTS = (() => {
-  let seed = 11;
-  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const rnd = seeded(11);
   const list: { t: number; to: 'cur' | 'new' }[] = [];
   for (let t = -3; t < END; t += 0.62) {
     const share = shareAt(t + AT_PROXY);
