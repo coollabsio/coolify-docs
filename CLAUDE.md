@@ -40,7 +40,7 @@ bun run generate:services
 # Regenerate the CLI command reference from github.com/coollabsio/coolify-cli
 bun run generate:cli-reference
 
-# Refresh config/openapi.json from the Coolify repository
+# Refresh config/openapi.json from the latest Coolify release (COOLIFY_OPENAPI_URL overrides)
 bun run generate:openapi
 
 # Run development server
