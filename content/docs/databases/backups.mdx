@@ -17,6 +17,22 @@ A successful backup only proves that Coolify created a file. [Restore a copy](/d
 
 </Callout>
 
+## How a backup runs
+
+Each backup schedule runs on the server where the database is deployed. Coolify sends the commands, but the backup data does not pass through the Coolify instance.
+
+<BackupScene />
+
+1. When a backup is due and the database is running, Coolify runs the engine's dump tool in the database container, for example `pg_dump` for PostgreSQL. The dump goes to a file under `/data/coolify/backups` on the server.
+
+   <BackupStep state="local" />
+
+2. If S3 is enabled for the schedule, a helper container on the server uploads the file to each selected storage.
+
+   <BackupStep state="upload" />
+
+3. Coolify applies the retention settings to the local files and to each storage. See [Store backups locally](#store-backups-locally).
+
 ## Create a backup schedule
 
 1. Open a supported database.
@@ -140,6 +156,8 @@ A member whose access is limited to some projects or resources cannot add a new 
 Coolify uploads the local backup file to every selected S3 storage after the local dump succeeds. The execution shows each destination and its upload result. **S3 warning** means at least one upload failed; other destinations may still contain a usable copy.
 
 **Local copy > Delete after S3 upload** removes the local file only after every selected S3 destination has a successful copy. If any upload fails, Coolify keeps the local file. It does not remove the S3 copy. Set S3 retention separately; local and S3 retention rules are independent. The S3 limits work like the local limits and apply separately to each destination.
+
+<BackupStep state="upload-failed" />
 
 Read [Failed uploads](/core/s3-storage/overview#failed-uploads) for how Coolify retries an S3 upload and when it counts a failed upload as successful.
 
