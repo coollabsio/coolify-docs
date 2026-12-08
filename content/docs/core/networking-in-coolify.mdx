@@ -92,7 +92,7 @@ Applications and services can use domains. Databases use private networking by d
 
 A **destination** represents a Docker network on a connected server. On a standalone server, Coolify creates an attachable Docker network named `coolify` during setup. The `coolify` network is the default destination, and Coolify deploys non-Docker Compose applications to it unless you select another destination.
 
-The Coolify Proxy container joins the `coolify` network and the resource-specific networks used by Docker Compose applications and service stacks. This allows the Coolify Proxy container to reach containers that have public routes. Other containers on a shared network can communicate directly through their container or service name, a network alias, and the internal port where the dependency listens.
+The Coolify Proxy container joins the `coolify` network and the resource-specific networks used by Docker Compose applications and service stacks. This allows the Coolify Proxy container to reach containers that have public routes. When the Coolify Proxy starts on a standalone server, it also joins every other network of the containers that Coolify manages. To keep the Coolify Proxy out of a network, for example an internal network for databases, create the network with the label `coolify.proxy.connect=false` (`docker network create --label coolify.proxy.connect=false <name>`). This label requires Coolify v4.8.0. Other containers on a shared network can communicate directly through their container or service name, a network alias, and the internal port where the dependency listens.
 
 Common private paths include:
 
