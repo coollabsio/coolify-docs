@@ -64,6 +64,35 @@ coolify --context production --token <api-token> resource list
 
 Prefer a saved context for interactive work. In automation, inject the override from the CI or orchestration platform's secret store rather than writing it directly in the command or configuration file.
 
+## Authenticate in CI with OIDC
+
+In a CI job, the CLI can use a [trusted publisher](/core/security/credentials/trusted-publishers) instead of a stored token. When no token is set, the CLI exchanges the OIDC ID token of the job for a short-lived API token. The exchanged token stays in memory for the run. The CLI does not save or print it.
+
+| Variable | Use |
+| :--- | :--- |
+| `COOLIFY_URL` | The URL of the Coolify instance. Use it when the runner has no saved context. `--context` takes priority. |
+| `ACTIONS_ID_TOKEN_REQUEST_URL`, `ACTIONS_ID_TOKEN_REQUEST_TOKEN` | Set by GitHub Actions when the job has `permissions: id-token: write`. The CLI requests the ID token with them. |
+| `COOLIFY_ID_TOKEN` | A ready ID token, for GitLab CI (`id_tokens:`) and other CI systems. |
+| `COOLIFY_OIDC_AUDIENCE` | Overrides the audience. The default is the instance URL. |
+
+`--token` and the token of a saved context take priority over OIDC.
+
+```yaml title=".github/workflows/deploy.yml"
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      COOLIFY_URL: https://coolify.example.com
+    steps:
+      - run: coolify deploy uuid <resource-uuid>
+```
+
+The step assumes that the Coolify CLI is installed on the runner. Trusted publishers require Coolify v4.8.0 or later.
+
 ## Troubleshoot authentication
 
 - Run `coolify context verify` to test the selected URL and token together.
