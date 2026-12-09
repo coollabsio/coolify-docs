@@ -7,7 +7,7 @@ import { BrowserTerminal, Refresh23 } from 'reicon-react';
 
 # Back up Coolify
 
-An instance backup saves Coolify's own data, including your projects, resources, settings, and deployment history. It does not back up data stored inside your applications, databases, or volumes.
+An instance backup is a copy of Coolify's PostgreSQL database. It includes your projects, resource definitions, settings, and deployment history. Back up files on disk and workload data separately.
 
 <Callout type="warn" title="Self-hosted instances only">
 The Coolify team manages Coolify Cloud instance backups. You are still responsible for backing up the applications and databases deployed to your connected servers.
@@ -26,7 +26,8 @@ The first time you open **Backup**, select **Configure backup**. Coolify then cr
 ## Before you back up
 
 - Choose where you will keep a copy of the backup, such as another server or your computer. Do not keep the only copy on the Coolify server.
-- Save the instance `APP_KEY` as described below. Coolify uses this key to encrypt secrets stored in its database.
+- [Save the instance encryption key](#save-the-instance-encryption-key). Coolify uses this key to encrypt secrets stored in its database.
+- [Back up files on disk](#back-up-files-on-disk), including custom proxy configurations.
 
 ---
 
@@ -112,6 +113,20 @@ grep '^APP_KEY=' /data/coolify/source/.env
 
 Copy the complete `APP_KEY=...` line into a password manager or another secure place outside the Coolify server. S3 instance backups include only the database backup file, so you must save this key separately.
 
+## Back up files on disk
+
+Keep a separate copy of `/data/coolify` from the Coolify host. Preserve file ownership and permissions, and keep the copy encrypted and off the server. It can contain passwords, private keys, and certificate data.
+
+Check that your copy includes these files where applicable:
+
+- **Instance configuration.** `/data/coolify/source/.env` and any Compose overrides, such as `/data/coolify/source/docker-compose.custom.yml`.
+- **SSH keys.** `/data/coolify/ssh/keys/`. Also save the matching public key from the SSH user's `~/.ssh/authorized_keys`, which is outside `/data/coolify`.
+- **Proxy files.** `/data/coolify/proxy/` contains the files shown under **Dynamic Configurations**, such as `proxy/dynamic/` for Traefik and `proxy/caddy/dynamic/` for Caddy. It also contains Traefik's `acme.json` and Caddy's certificate storage when present. Include any custom certificates and keys stored at other paths.
+
+Back up the proxy files on each connected server that runs a proxy. Coolify reads these files from that server's disk. A copy from the Coolify host contains only the proxy files on that host.
+
+Use separate [database backups](/databases/backups) and [storage mount backups](/core/persistent-storage/storage-mounts/backups) for your workloads. Include host files used by bind mounts, especially those outside `/data/coolify` or on connected servers. Use the PostgreSQL dump above to restore the Coolify instance database.
+
 ---
 
 ## Configure recurring backups
@@ -181,4 +196,4 @@ The available actions depend on the execution:
 - **Clean failed backups** removes failed execution records.
 - **Clean deleted entries** removes execution records already marked as deleted from local storage. This includes S3-only backups after **Delete after S3 upload**. The remote files remain in storage, but the dashboard can no longer download them through the removed records. Keep the records for dashboard access, or retrieve the files directly from the storage destination.
 
-Periodically check that you can access the copies stored on another server or your computer. Also confirm that you still have the saved `APP_KEY`. To test or perform recovery, follow [Restore a Coolify instance](/core/backup-and-recovery/instance-restore).
+Periodically check that you can retrieve the database backup, the separate file backup, and the saved `APP_KEY`. To test or perform recovery, follow [Restore a Coolify instance](/core/backup-and-recovery/instance-restore).
