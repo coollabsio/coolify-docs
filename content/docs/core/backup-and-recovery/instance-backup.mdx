@@ -120,7 +120,7 @@ Keep a separate copy of `/data/coolify` from the Coolify host. Preserve file own
 Check that your copy includes these files where applicable:
 
 - **Instance configuration.** `/data/coolify/source/.env` and any Compose overrides, such as `/data/coolify/source/docker-compose.custom.yml`.
-- **SSH keys.** `/data/coolify/ssh/keys/`. Also save the matching public key from the SSH user's `~/.ssh/authorized_keys`, which is outside `/data/coolify`.
+- **SSH keys.** Back up `/data/coolify/ssh/keys/`. Also save the matching public key from the `authorized_keys` file of the SSH user Coolify uses to connect to this host. For `root`, the usual path is `/root/.ssh/authorized_keys`. For a user named `cooluser` with home directory `/home/cooluser`, use `/home/cooluser/.ssh/authorized_keys`. Use the full path for the configured SSH user because `~` refers to the home directory of your current shell user.
 - **Proxy files.** `/data/coolify/proxy/` contains the files shown under **Dynamic Configurations**, such as `proxy/dynamic/` for Traefik and `proxy/caddy/dynamic/` for Caddy. It also contains Traefik's `acme.json` and Caddy's certificate storage when present. Include any custom certificates and keys stored at other paths.
 
 Back up the proxy files on each connected server that runs a proxy. Coolify reads these files from that server's disk. A copy from the Coolify host contains only the proxy files on that host.
