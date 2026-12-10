@@ -37,10 +37,10 @@ bun install
 # Regenerate the service catalog (src/generated/services.json + content/docs/services/all.mdx)
 bun run generate:services
 
-# Regenerate the CLI command reference from github.com/coollabsio/coolify-cli
+# Regenerate the CLI command reference from the coolify-cli version in config/versions.json
 bun run generate:cli-reference
 
-# Refresh config/openapi.json from the latest Coolify release (COOLIFY_OPENAPI_URL overrides)
+# Refresh config/openapi.json from the Coolify version in config/versions.json (COOLIFY_OPENAPI_URL overrides)
 bun run generate:openapi
 
 # Run development server
@@ -58,7 +58,7 @@ bun run preview
 
 `bun run dev` and `bun run build` run `generate:cli-reference`, `generate:openapi`, and `generate:services` before starting Vite. `bun run types:check` runs `generate:services`, `fumadocs-mdx`, and `tsc --noEmit`.
 
-`generate:openapi` rewrites `config/openapi.json` on every dev or build run. Only commit that file when you intend to update the API reference.
+`config/versions.json` sets the versions that the generators use: `api` is the Coolify release tag for `generate:openapi`, and `cli` is the coolify-cli release tag for `generate:cli-reference`. To update the API or CLI reference, change the version there, run the generator, and commit the result.
 
 Do not run `bun run generate:content`. `scripts/generate-fumadocs-content.mjs` is the one-time migration script from the old VitePress `docs/` folder, which no longer exists.
 
@@ -77,6 +77,7 @@ src/routes/                 # App routes, including llms.txt, llms-full.txt and 
 src/generated/services.json # Generated service directory data
 config/site.shared.ts       # Shared site metadata and docs base path
 config/openapi.json         # Coolify OpenAPI spec for the API reference
+config/versions.json        # Coolify and Coolify CLI versions used by the generators
 scripts/                    # Generators, link checker, and postbuild script
 nginx/                      # Nginx config and redirects
 ```
