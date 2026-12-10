@@ -244,14 +244,33 @@ async function generate(source) {
 }
 
 async function main() {
+  // The Coolify CLI release tag to document is set as "cli" in config/versions.json.
+  const { cli: tag } = JSON.parse(await readFile(path.join(root, 'config/versions.json'), 'utf8'))
+  if (!tag) throw new Error('config/versions.json has no "cli" version')
+
   const temporaryDirectory = await mkdtemp(path.join(tmpdir(), 'coolify-cli-'))
   const cloneDirectory = path.join(temporaryDirectory, 'repository')
 
   try {
-    console.log('Downloading the latest Coolify CLI command catalog...')
-    execFileSync('git', ['clone', '--depth', '1', '--single-branch', '--quiet', repository, cloneDirectory], {
-      stdio: 'inherit',
-    })
+    console.log(`Downloading the Coolify CLI ${tag} command catalog...`)
+    execFileSync(
+      'git',
+      // advice.detachedHead=false: a clone of a tag prints a long "detached HEAD" note otherwise.
+      [
+        '-c',
+        'advice.detachedHead=false',
+        'clone',
+        '--depth',
+        '1',
+        '--branch',
+        tag,
+        '--single-branch',
+        '--quiet',
+        repository,
+        cloneDirectory,
+      ],
+      { stdio: 'inherit' },
+    )
     const source = await readFile(path.join(cloneDirectory, 'llms-full.txt'), 'utf8')
     await generate(source)
   } finally {

@@ -2,27 +2,22 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Downloads the Coolify OpenAPI spec of the latest stable Coolify release and
-// refreshes config/openapi.json, which is imported directly by
-// src/lib/config/openapi.ts to render the API reference. Coolify's main branch
-// can hold API changes that are not released yet, so the spec comes from the
-// release tag. Set COOLIFY_OPENAPI_URL to use another spec, for example for
-// docs of an upcoming release.
+// Downloads the Coolify OpenAPI spec of the Coolify release tag set as "api" in
+// config/versions.json and refreshes config/openapi.json, which is imported
+// directly by src/lib/config/openapi.ts to render the API reference. Coolify's
+// main branch can hold API changes that are not released yet, so the spec comes
+// from a release tag. Set COOLIFY_OPENAPI_URL to use another spec.
 // The custom API servers (Coolify Cloud / Self-hosted) are applied at runtime in
 // normalizeOpenAPI() and are NOT read from this file, so they are unaffected.
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUTPUT_FILE = path.resolve(__dirname, '../config/openapi.json');
-const LATEST_RELEASE_URL = 'https://api.github.com/repos/coollabsio/coolify/releases/latest';
+const VERSIONS_FILE = path.resolve(__dirname, '../config/versions.json');
 
-/** The raw URL of openapi.json at the latest stable release tag (GitHub excludes drafts and prereleases). */
-async function latestReleaseSpecUrl() {
-  const response = await fetch(LATEST_RELEASE_URL, { headers: { Accept: 'application/vnd.github+json' } });
-  if (!response.ok) {
-    throw new Error(`latest release lookup failed: HTTP ${response.status} ${response.statusText}`);
-  }
-  const { tag_name: tag } = await response.json();
+/** The raw URL of openapi.json at the Coolify release tag pinned in config/versions.json. */
+async function pinnedSpecUrl() {
+  const { api: tag } = JSON.parse(await readFile(VERSIONS_FILE, 'utf8'));
   if (!tag) {
-    throw new Error('latest release has no tag');
+    throw new Error('config/versions.json has no "api" version');
   }
   return `https://raw.githubusercontent.com/coollabsio/coolify/${tag}/openapi.json`;
 }
@@ -53,7 +48,7 @@ async function fetchOpenAPI(sourceUrl) {
 
 async function main() {
   try {
-    const sourceUrl = process.env.COOLIFY_OPENAPI_URL ?? (await latestReleaseSpecUrl());
+    const sourceUrl = process.env.COOLIFY_OPENAPI_URL ?? (await pinnedSpecUrl());
     const { spec, pathCount } = await fetchOpenAPI(sourceUrl);
     const serialized = `${JSON.stringify(spec, null, 2)}\n`;
 
