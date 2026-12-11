@@ -61,7 +61,7 @@ Or via SSH:
 docker logs coolify-proxy --tail 50
 ```
 
-Look for error messages like `client version 1.24 is too old` which indicates a [Docker API version mismatch](#solution-5-update-traefik-to-fix-docker-api-version-issue).
+Look for error messages like `client version 1.24 is too old` which indicates a [Docker API version mismatch](#update-traefik-docker-api-version).
 
 </Step>
 </Steps>
@@ -210,7 +210,7 @@ Make sure the protocol in your domain configuration matches how you want to acce
 Ensure that rolling updates are correctly configured. See [Rolling updates](/applications/deployments/rolling-updates).
 
 </Accordion>
-<Accordion title="Update Traefik to Fix Docker API Version Issue">
+<Accordion id="update-traefik-docker-api-version" title="Update Traefik to Fix Docker API Version Issue">
 
 **Symptoms:**
 
