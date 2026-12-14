@@ -35,6 +35,7 @@
     "security/authentication",
     "security/credentials",
     "security/image-scanning",
+    "security/post-quantum",
     "---Observability---",
     "...observability",
     "---Notifications---",
