@@ -1,0 +1,55 @@
+---
+title: "Owlee"
+description: "Self-hosted monitoring with uptime checks, status pages, incidents, error tracking, and web analytics in one app."
+category: "Monitoring"
+icon: "/docs/images/services/owlee-logo.svg"
+---
+
+# Owlee
+
+![Owlee](/docs/images/services/owlee-logo.svg)
+
+## What is Owlee?
+
+Owlee is a self-hosted monitoring app from coolLabs, the team behind Coolify. One small binary gives you uptime monitors, public status pages, incidents, error tracking, and cookieless web analytics.
+
+Owlee also accepts logs and traces through OpenTelemetry (OTLP over HTTP). It stores its data in SQLite by default, so the service needs only one container.
+
+## Features
+
+- **Uptime monitors:** HTTP and TCP monitors, maintenance windows, and agents that check targets in private networks.
+- **Status pages and incidents:** public pages on your own domain. Incidents open and resolve automatically.
+- **Error tracking:** works with the official Sentry SDKs, with source maps, Android mappings, and session replay.
+- **Web analytics:** cookieless page views, events, and Core Web Vitals.
+- **OpenTelemetry:** logs and traces over OTLP/HTTP.
+
+## Screenshots
+
+<ZoomImage src="/docs/images/services/owlee-dashboard.png" alt="Owlee dashboard" />
+
+## Setup
+
+1. Deploy the Owlee service. Coolify generates `OWLEE_APP_KEY` and sets `OWLEE_PUBLIC_ORIGIN` to the domain of the service.
+2. Open the logs of the Owlee container and copy the `Initial setup URL`.
+3. Open that URL in a browser and create the owner account.
+
+`OWLEE_APP_KEY` encrypts the secrets that Owlee saves, such as the SMTP password. Keep it with your backups. If the key changes, the owner must enter these secrets again.
+
+## Configuration
+
+| Variable | Required | Description |
+|---|---|---|
+| `OWLEE_SMTP_HOST` | No | SMTP server for email channels, sign-up, and password reset. You can also save a mail server in `Admin` |
+| `OWLEE_SMTP_PORT` | No | SMTP port. The default is `587` |
+| `OWLEE_SMTP_USERNAME` | No | SMTP user name |
+| `OWLEE_SMTP_PASSWORD` | No | SMTP password |
+| `OWLEE_SMTP_FROM` | No | Sender address. Required when `OWLEE_SMTP_HOST` is set |
+| `OWLEE_PROXY_HOPS` | No | Number of proxies in front of Owlee. The default is `1` (Traefik). Use `2` when Cloudflare is in front of Traefik |
+
+Status pages on custom hostnames need extra Traefik settings. Follow the reverse proxy steps in the [install guide](https://github.com/coollabsio/owlee/blob/main/docs/install.md?utm_source=coolify.io).
+
+## Links
+
+- [The official website](https://owlee.io?utm_source=coolify.io)
+- [GitHub](https://github.com/coollabsio/owlee?utm_source=coolify.io)
+- [Install guide](https://github.com/coollabsio/owlee/blob/main/docs/install.md?utm_source=coolify.io)
