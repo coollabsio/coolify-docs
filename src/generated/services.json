@@ -205,6 +205,13 @@
     "category": "Security"
   },
   {
+    "name": "Cassandra",
+    "slug": "cassandra",
+    "icon": "/docs/images/services/cassandra-logo.svg",
+    "description": "Distributed wide-column NoSQL database with scheduled backups and restore.",
+    "category": "Database"
+  },
+  {
     "name": "Castopod",
     "slug": "castopod",
     "icon": "/docs/images/services/castopod-logo.svg",
@@ -285,8 +292,8 @@
     "name": "Cockpit",
     "slug": "cockpit",
     "icon": "/docs/images/services/cockpit-logo.svg",
-    "description": "Web-based server administration interface.",
-    "category": "Administration"
+    "description": "Headless CMS with REST & GraphQL APIs.",
+    "category": "CMS"
   },
   {
     "name": "Code Server",

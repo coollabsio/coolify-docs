@@ -1,0 +1,89 @@
+---
+title: "Cassandra"
+description: "Distributed wide-column NoSQL database with scheduled backups and restore."
+og:
+  description: "Deploy Apache Cassandra on Coolify with password authentication, CQL access, scheduled nodetool backups to S3, and restore from a backup."
+category: "Database"
+icon: "/docs/images/services/cassandra-logo.svg"
+---
+
+<ZoomImage src="/docs/images/services/cassandra-logo.svg" alt="Cassandra" />
+
+## What is Cassandra?
+
+Apache Cassandra is an open-source, distributed NoSQL database. It stores large amounts of data in wide-column tables and gives high write and read throughput. You query it with CQL (Cassandra Query Language).
+
+The Coolify service runs one Cassandra node. It does not set up a multi-node cluster.
+
+## Requirements
+
+- The server must have at least 2 GB of RAM. Cassandra runs on the JVM, and `nodetool` starts a second JVM during backups and restores.
+- The first start takes 1 to 2 minutes. The status changes to `Running (healthy)` when Cassandra accepts logins.
+
+## Credentials
+
+Coolify turns on password authentication and creates an admin role from these environment variables:
+
+| Variable | Value |
+|---|---|
+| `CASSANDRA_USER` | The generated `SERVICE_USER_CASSANDRA` |
+| `CASSANDRA_PASSWORD` | The generated `SERVICE_PASSWORD_CASSANDRA` |
+
+Coolify removes the default `cassandra` role, so the `cassandra`/`cassandra` login does not work.
+
+To connect from the service terminal:
+
+```bash
+cqlsh -u "$CASSANDRA_USER" -p "$CASSANDRA_PASSWORD"
+```
+
+Other resources on the same network connect to the container name of the Cassandra database on port `9042`.
+
+## Settings
+
+| Variable | Default | Description |
+|---|---|---|
+| `CASSANDRA_CLUSTER_NAME` | `Coolify Cluster` | The name of the cluster |
+| `MAX_HEAP_SIZE` | `512M` | The maximum JVM heap |
+| `HEAP_NEWSIZE` | `128M` | The JVM young generation size |
+
+## Public access
+
+To connect from outside the server, open the Cassandra database of the service, set `Public Port`, and turn on `Make publicly available`. Coolify forwards the public port to port `9042` of the container.
+
+## Backups
+
+1. Open the service and go to `Backups`.
+2. Click `Add backup`, select the Cassandra database, and set the schedule.
+3. Optional: in `Keyspaces to back up`, enter a comma-separated list of keyspaces. Leave it empty to back up every keyspace except the system keyspaces.
+4. Optional: select an S3 storage to upload each backup.
+
+Each backup is a `tar.gz` file. It contains:
+
+- `schema.cql`: the schema of the keyspaces.
+- `data/<keyspace>/<table>/`: the SSTables of a `nodetool snapshot`.
+
+Coolify removes the snapshot from the Cassandra data directory after the backup.
+
+## Restore
+
+1. Open the service, go to `Backups`, and click `Import Backup`.
+2. Select a backup file, a path on the server, or a file in an S3 storage.
+3. Click `Restore from file` or `Restore from storage`, and confirm.
+
+The restore does these steps:
+
+1. It checks the backup file. If the file is not a Coolify Cassandra backup, the restore stops before it changes data.
+2. It drops each keyspace that the backup contains.
+3. It creates the schema of the backup again.
+4. It loads the data with `nodetool import`.
+
+<Callout type="warn" title="The restore replaces the keyspaces of the backup">
+Data in these keyspaces that is newer than the backup is lost. Other keyspaces stay unchanged. Cassandra keeps an automatic snapshot of each dropped keyspace in its data directory.
+</Callout>
+
+## Links
+
+- [The official website](https://cassandra.apache.org/?utm_source=coolify.io)
+- [Documentation](https://cassandra.apache.org/doc/latest/?utm_source=coolify.io)
+- [GitHub](https://github.com/apache/cassandra?utm_source=coolify.io)
