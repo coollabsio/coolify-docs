@@ -1659,6 +1659,13 @@
     "category": "Media"
   },
   {
+    "name": "Owlee",
+    "slug": "owlee",
+    "icon": "/docs/images/services/owlee-logo.svg",
+    "description": "Self-hosted monitoring with uptime checks, status pages, incidents, error tracking, and web analytics in one app.",
+    "category": "Monitoring"
+  },
+  {
     "name": "Owncloud",
     "slug": "owncloud",
     "icon": "/docs/images/services/owncloud-logo.svg",
