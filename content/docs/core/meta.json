@@ -35,10 +35,13 @@
     "security/authentication",
     "security/credentials",
     "security/image-scanning",
+    "security/post-quantum",
     "---Observability---",
     "...observability",
     "---Notifications---",
     "...notifications",
+    "---Config as Code---",
+    "...coolify-json",
     "---Automation---",
     "...automation"
   ]
