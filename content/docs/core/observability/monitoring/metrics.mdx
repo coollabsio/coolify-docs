@@ -62,7 +62,7 @@ Dedicated resource charts are not available for Docker Compose applications or o
 
 ## Before you enable metrics
 
-- Use a validated, non-Swarm server that is not configured as a build server.
+- Use a validated, non-Swarm server. On a build server, first [turn on Sentinel](/core/observability/monitoring/sentinel#turn-on-sentinel-on-a-build-server).
 - Enable and sync [Sentinel](/core/observability/monitoring/sentinel) on that server.
 - Allow enough disk space on the connected server for the sampling rate and retention period you configure.
 
