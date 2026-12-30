@@ -153,8 +153,8 @@ Coolify makes deployment information available through predefined values.
 | `COOLIFY_RESOURCE_UUID` | Coolify resource identifier. |
 | `COOLIFY_CONTAINER_NAME` | Generated container name. |
 | `SOURCE_COMMIT` | Deployed Git commit. |
-| `PORT` | First exposed port when `PORT` is not already set. |
-| `HOST` | `0.0.0.0` when `HOST` is not already set. |
+| `PORT` | First exposed port when `PORT` is not already set. Not set for Docker Compose applications. |
+| `HOST` | `0.0.0.0` when `HOST` is not already set. Not set for Docker Compose applications. Set `HOST: 0.0.0.0` in the `environment` of a service when it must listen on all interfaces. |
 
 Coolify excludes `SOURCE_COMMIT` from Docker builds by default to preserve cache reuse. Set **Advanced > Build > Source commit availability** to **Available during build** when the build needs it.
 
