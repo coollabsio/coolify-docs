@@ -925,7 +925,6 @@
                   },
                   "gpu_driver": {
                     "type": "string",
-                    "nullable": true,
                     "description": "GPU driver name."
                   },
                   "gpu_count": {
@@ -1597,7 +1596,6 @@
                   },
                   "gpu_driver": {
                     "type": "string",
-                    "nullable": true,
                     "description": "GPU driver name."
                   },
                   "gpu_count": {
@@ -2272,7 +2270,6 @@
                   },
                   "gpu_driver": {
                     "type": "string",
-                    "nullable": true,
                     "description": "GPU driver name."
                   },
                   "gpu_count": {
@@ -2944,7 +2941,6 @@
                   },
                   "gpu_driver": {
                     "type": "string",
-                    "nullable": true,
                     "description": "GPU driver name."
                   },
                   "gpu_count": {
@@ -3506,7 +3502,6 @@
                   },
                   "gpu_driver": {
                     "type": "string",
-                    "nullable": true,
                     "description": "GPU driver name."
                   },
                   "gpu_count": {
@@ -4048,7 +4043,6 @@
                   },
                   "gpu_driver": {
                     "type": "string",
-                    "nullable": true,
                     "description": "GPU driver name."
                   },
                   "gpu_count": {
@@ -4879,7 +4873,6 @@
                   },
                   "gpu_driver": {
                     "type": "string",
-                    "nullable": true,
                     "description": "GPU driver name."
                   },
                   "gpu_count": {
@@ -5056,6 +5049,24 @@
             }
           },
           {
+            "name": "since",
+            "in": "query",
+            "description": "Only return logs after this time: an RFC 3339 timestamp such as `2026-12-17T19:15:00Z`, a Unix timestamp, or a duration before now such as `2h`.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "description": "Only return logs before this time, in the same formats as `since`. `lines` then counts back from this time.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "lines",
             "in": "query",
             "description": "Number of lines to show from the end of the logs. Use `all` to return all logs. `-1` remains available as a compatibility alias.",
@@ -5157,6 +5168,24 @@
             "schema": {
               "type": "integer",
               "minimum": 1
+            }
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "description": "Only return logs after this time: an RFC 3339 timestamp such as `2026-12-17T19:15:00Z`, a Unix timestamp, or a duration before now such as `2h`.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "description": "Only return logs before this time, in the same formats as `since`. `lines` then counts back from this time.",
+            "required": false,
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -7666,12 +7695,28 @@
             }
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/DatabaseImportUpload"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": "Upload completed"
           },
           "422": {
             "$ref": "#/components/responses/422"
+          },
+          "429": {
+            "description": "Too many uploads at the same time."
+          },
+          "507": {
+            "description": "The backup uploads of the team or of all teams use their storage limit, or the Coolify host has not enough free disk space."
           }
         },
         "security": [
@@ -9930,6 +9975,24 @@
             }
           },
           {
+            "name": "since",
+            "in": "query",
+            "description": "Only return logs after this time: an RFC 3339 timestamp such as `2026-12-17T19:15:00Z`, a Unix timestamp, or a duration before now such as `2h`.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "description": "Only return logs before this time, in the same formats as `since`. `lines` then counts back from this time.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "lines",
             "in": "query",
             "description": "Number of lines to show from the end of the logs. Use `all` to return all logs. `-1` remains available as a compatibility alias.",
@@ -11597,14 +11660,14 @@
             "$ref": "#/components/responses/401"
           },
           "403": {
-            "description": "User doesn't have permission to cancel this deployment.",
+            "description": "The token has no deploy permission, or the user has no access to the application. A deployment of another team returns 404.",
             "content": {
               "application/json": {
                 "schema": {
                   "properties": {
                     "message": {
                       "type": "string",
-                      "example": "You do not have permission to cancel this deployment."
+                      "example": "Missing required permissions: deploy"
                     }
                   },
                   "type": "object"
@@ -11635,7 +11698,7 @@
           {
             "name": "tag",
             "in": "query",
-            "description": "Tag name(s). Comma separated list is also accepted.",
+            "description": "Tag name(s). Comma separated list of at most 100 tags is also accepted.",
             "schema": {
               "type": "string"
             }
@@ -11643,7 +11706,7 @@
           {
             "name": "uuid",
             "in": "query",
-            "description": "Resource UUID(s). Comma separated list is also accepted.",
+            "description": "Resource UUID(s). Comma separated list of at most 100 UUIDs is also accepted.",
             "schema": {
               "type": "string"
             }
@@ -12502,7 +12565,7 @@
             "$ref": "#/components/responses/401"
           },
           "403": {
-            "description": "No write access to the application."
+            "description": "No write access to the application, or other resources use the hostname and the token has no write access on the whole team."
           },
           "404": {
             "$ref": "#/components/responses/404"
@@ -12628,7 +12691,7 @@
             "$ref": "#/components/responses/401"
           },
           "403": {
-            "description": "No write access to the service."
+            "description": "No write access to the service, or other resources use the hostname and the token has no write access on the whole team."
           },
           "404": {
             "$ref": "#/components/responses/404"
@@ -12709,7 +12772,7 @@
             "$ref": "#/components/responses/401"
           },
           "403": {
-            "description": "No write access to the application."
+            "description": "No write access to the application. Without write access on the whole team, only a record that Coolify created and that no other resource uses can be replaced."
           },
           "404": {
             "$ref": "#/components/responses/404"
@@ -12780,7 +12843,7 @@
             "$ref": "#/components/responses/401"
           },
           "403": {
-            "description": "No write access to the service."
+            "description": "No write access to the service. Without write access on the whole team, only a record that Coolify created and that no other resource uses can be replaced."
           },
           "404": {
             "$ref": "#/components/responses/404"
@@ -20118,7 +20181,7 @@
           "Servers"
         ],
         "summary": "Update server proxy",
-        "description": "Update proxy redirect settings, exact labels generation, the Traefik certificate resolver, and optionally the proxy type for a team-owned server. Changing proxy_type needs a token with the `write` and `deploy` permissions.",
+        "description": "Update proxy redirect settings, exact labels generation, the Traefik certificate resolver, and optionally the proxy type for a team-owned server. Changing proxy_type, redirect_enabled, redirect_url, proxy_error_page, or traefik_certificate_resolver needs a token with the `write` and `deploy` permissions.",
         "operationId": "update-server-proxy",
         "parameters": [
           {
@@ -20242,7 +20305,7 @@
             "$ref": "#/components/responses/401"
           },
           "403": {
-            "description": "The token needs the deploy permission to change the proxy type."
+            "description": "The token needs the deploy permission to change the proxy type or a setting that Coolify applies on the server."
           },
           "404": {
             "$ref": "#/components/responses/404"
@@ -22022,6 +22085,24 @@
             }
           },
           {
+            "name": "since",
+            "in": "query",
+            "description": "Only return logs after this time: an RFC 3339 timestamp such as `2026-12-17T19:15:00Z`, a Unix timestamp, or a duration before now such as `2h`.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "description": "Only return logs before this time, in the same formats as `since`. `lines` then counts back from this time.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "lines",
             "in": "query",
             "description": "Number of lines to show from the end of the logs. Use `all` to return all logs. `-1` remains available as a compatibility alias.",
@@ -22100,6 +22181,24 @@
             "name": "app_uuid",
             "in": "path",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "description": "Only return logs after this time: an RFC 3339 timestamp such as `2026-12-17T19:15:00Z`, a Unix timestamp, or a duration before now such as `2h`.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "description": "Only return logs before this time, in the same formats as `since`. `lines` then counts back from this time.",
+            "required": false,
             "schema": {
               "type": "string"
             }
@@ -22395,12 +22494,28 @@
             }
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/DatabaseImportUpload"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": "Upload completed"
           },
           "422": {
             "$ref": "#/components/responses/422"
+          },
+          "429": {
+            "description": "Too many uploads at the same time."
+          },
+          "507": {
+            "description": "The backup uploads of the team or of all teams use their storage limit, or the Coolify host has not enough free disk space."
           }
         },
         "security": [
@@ -22760,6 +22875,24 @@
             "name": "database_uuid",
             "in": "path",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "description": "Only return logs after this time: an RFC 3339 timestamp such as `2026-12-17T19:15:00Z`, a Unix timestamp, or a duration before now such as `2h`.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "description": "Only return logs before this time, in the same formats as `since`. `lines` then counts back from this time.",
+            "required": false,
             "schema": {
               "type": "string"
             }
@@ -23465,7 +23598,7 @@
                   },
                   "docker_compose_raw": {
                     "type": "string",
-                    "description": "The base64 encoded Docker Compose content."
+                    "description": "The base64 encoded Docker Compose content. New or changed inline content of a file mount (`content`) needs a token with the deploy permission."
                   },
                   "urls": {
                     "type": "array",
@@ -23635,6 +23768,24 @@
             "schema": {
               "type": "string",
               "example": "appwrite-console"
+            }
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "description": "Only return logs after this time: an RFC 3339 timestamp such as `2026-12-17T19:15:00Z`, a Unix timestamp, or a duration before now such as `2h`.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "description": "Only return logs before this time, in the same formats as `since`. `lines` then counts back from this time.",
+            "required": false,
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -26218,6 +26369,43 @@
         ]
       }
     },
+    "/teams/current/members": {
+      "get": {
+        "tags": [
+          "Teams"
+        ],
+        "summary": "Authenticated Team Members",
+        "description": "Deprecated alias of GET /team/members. Get members of the team bound to the API token.",
+        "operationId": "get-current-team-members-deprecated",
+        "responses": {
+          "200": {
+            "description": "Members of the team bound to the API token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/User"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/400"
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          }
+        },
+        "deprecated": true,
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
     "/applications/{uuid}/storages/{storage_uuid}/backups": {
       "put": {
         "tags": [
@@ -26608,6 +26796,240 @@
         ]
       }
     },
+    "/applications/{uuid}/storages/{storage_uuid}/backups/executions": {
+      "get": {
+        "tags": [
+          "Applications"
+        ],
+        "summary": "List application storage backup executions",
+        "description": "List the runs of the backup schedule of a application storage, newest first. message is returned only for tokens with the read:sensitive or root permission.",
+        "operationId": "list-application-storage-backup-executions",
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "storage_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Storage backup executions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VolumeBackupExecutionList"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "422": {
+            "description": "Invalid page or per_page."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/databases/{uuid}/storages/{storage_uuid}/backups/executions": {
+      "get": {
+        "tags": [
+          "Databases"
+        ],
+        "summary": "List database storage backup executions",
+        "description": "List the runs of the backup schedule of a database storage, newest first. message is returned only for tokens with the read:sensitive or root permission.",
+        "operationId": "list-database-storage-backup-executions",
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "storage_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Storage backup executions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VolumeBackupExecutionList"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "422": {
+            "description": "Invalid page or per_page."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/services/{uuid}/storages/{storage_uuid}/backups/executions": {
+      "get": {
+        "tags": [
+          "Services"
+        ],
+        "summary": "List service storage backup executions",
+        "description": "List the runs of the backup schedule of a service storage, newest first. message is returned only for tokens with the read:sensitive or root permission.",
+        "operationId": "list-service-storage-backup-executions",
+        "parameters": [
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "storage_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Storage backup executions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VolumeBackupExecutionList"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/401"
+          },
+          "403": {
+            "description": "Forbidden."
+          },
+          "404": {
+            "$ref": "#/components/responses/404"
+          },
+          "422": {
+            "description": "Invalid page or per_page."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
     "/applications/{uuid}/storages/{storage_uuid}/backups/run": {
       "post": {
         "tags": [
@@ -26636,7 +27058,26 @@
         ],
         "responses": {
           "200": {
-            "description": "Storage backup queued."
+            "description": "Storage backup queued. execution_uuid is the UUID of the execution that the run records when it starts. A run is skipped, and no execution gets this UUID, while another run of the same schedule is in progress.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "uuid": {
+                      "description": "Backup schedule UUID.",
+                      "type": "string"
+                    },
+                    "execution_uuid": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/401"
@@ -26683,7 +27124,26 @@
         ],
         "responses": {
           "200": {
-            "description": "Storage backup queued."
+            "description": "Storage backup queued. execution_uuid is the UUID of the execution that the run records when it starts. A run is skipped, and no execution gets this UUID, while another run of the same schedule is in progress.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "uuid": {
+                      "description": "Backup schedule UUID.",
+                      "type": "string"
+                    },
+                    "execution_uuid": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/401"
@@ -26730,7 +27190,26 @@
         ],
         "responses": {
           "200": {
-            "description": "Storage backup queued."
+            "description": "Storage backup queued. execution_uuid is the UUID of the execution that the run records when it starts. A run is skipped, and no execution gets this UUID, while another run of the same schedule is in progress.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "uuid": {
+                      "description": "Backup schedule UUID.",
+                      "type": "string"
+                    },
+                    "execution_uuid": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            }
           },
           "401": {
             "$ref": "#/components/responses/401"
@@ -27376,6 +27855,50 @@
               "null"
             ],
             "format": "date-time"
+          }
+        },
+        "type": "object"
+      },
+      "DatabaseImportUpload": {
+        "description": "One chunk of a backup file. Send every chunk with the same upload_id. The response is 200 until the last chunk, then 201.",
+        "required": [
+          "upload_id",
+          "file"
+        ],
+        "properties": {
+          "upload_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "file": {
+            "description": "The chunk. The file name must have a supported backup extension.",
+            "type": "string",
+            "format": "binary"
+          },
+          "dzuuid": {
+            "description": "Ignored. The API uses upload_id as the chunk upload ID.",
+            "type": "string",
+            "format": "uuid"
+          },
+          "dzchunkindex": {
+            "description": "Zero-based index of the chunk.",
+            "type": "integer"
+          },
+          "dztotalchunkcount": {
+            "description": "Number of chunks.",
+            "type": "integer"
+          },
+          "dzchunksize": {
+            "description": "Chunk size in bytes.",
+            "type": "integer"
+          },
+          "dzchunkbyteoffset": {
+            "description": "Byte offset of the chunk in the file.",
+            "type": "integer"
+          },
+          "dztotalfilesize": {
+            "description": "Total file size in bytes. Required when dztotalchunkcount is more than 1. Uploads above 10 GiB are refused.",
+            "type": "integer"
           }
         },
         "type": "object"
@@ -28697,6 +29220,111 @@
         },
         "type": "object"
       },
+      "VolumeBackupExecutionList": {
+        "required": [
+          "uuid",
+          "storage_uuid",
+          "message_included",
+          "executions",
+          "page",
+          "per_page",
+          "total"
+        ],
+        "properties": {
+          "uuid": {
+            "description": "Backup schedule UUID.",
+            "type": "string"
+          },
+          "storage_uuid": {
+            "type": "string"
+          },
+          "message_included": {
+            "type": "boolean"
+          },
+          "executions": {
+            "type": "array",
+            "items": {
+              "required": [
+                "uuid",
+                "status",
+                "size",
+                "filename",
+                "s3_uploaded",
+                "local_storage_deleted",
+                "s3_storage_deleted",
+                "created_at",
+                "finished_at"
+              ],
+              "properties": {
+                "uuid": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "running",
+                    "success",
+                    "failed"
+                  ]
+                },
+                "size": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "filename": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "s3_uploaded": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "local_storage_deleted": {
+                  "type": "boolean"
+                },
+                "s3_storage_deleted": {
+                  "type": "boolean"
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "finished_at": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                },
+                "message": {
+                  "description": "Only with read:sensitive or root.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "type": "object"
+            }
+          },
+          "page": {
+            "type": "integer"
+          },
+          "per_page": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
       "Application": {
         "description": "Application model",
         "properties": {
@@ -29274,8 +29902,7 @@
             "type": "boolean"
           },
           "gpu_driver": {
-            "type": "string",
-            "nullable": true
+            "type": "string"
           },
           "gpu_count": {
             "type": "string",
@@ -29500,6 +30127,26 @@
           "fingerprint": {
             "type": "string",
             "description": "The fingerprint of the private key."
+          },
+          "key_type": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "ed25519",
+              "ecdsa",
+              "rsa",
+              "dsa"
+            ],
+            "description": "The type of the key. Null when the key cannot be loaded."
+          },
+          "key_bits": {
+            "type": "integer",
+            "nullable": true,
+            "description": "The size of the key in bits. Null when the key cannot be loaded."
+          },
+          "is_weak": {
+            "type": "boolean",
+            "description": "True for RSA keys with fewer than 3072 bits and for DSA keys. Rotate these keys."
           },
           "is_git_related": {
             "type": "boolean"
@@ -30196,6 +30843,7 @@
           },
           "email_verified_at": {
             "type": "string",
+            "nullable": true,
             "description": "The date when the user email was verified."
           },
           "created_at": {
@@ -30208,11 +30856,12 @@
           },
           "two_factor_confirmed_at": {
             "type": "string",
-            "description": "The date when the user two factor was confirmed."
+            "nullable": true,
+            "description": "The date when the user two factor was confirmed. Only returned to team admins and owners."
           },
           "force_password_reset": {
             "type": "boolean",
-            "description": "The flag to force the user to reset the password."
+            "description": "The flag to force the user to reset the password. Only returned to team admins and owners."
           },
           "marketing_emails": {
             "type": "boolean",
