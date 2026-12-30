@@ -122,6 +122,7 @@ These operations need more than the usual permission of their HTTP method. `root
 | Start a database import from any source (upload, S3, or server path) | `POST /databases/{uuid}/imports`, `POST /services/{uuid}/databases/{database_uuid}/imports` | `write` and `deploy` |
 | Create or update a resource with `instant_deploy` | Application, database, and service create endpoints, and `PATCH /{type}/{uuid}` | `write` and `deploy` |
 | Make a database public or private | `PATCH /databases/{uuid}` or `PATCH /services/{uuid}/databases/{database_uuid}` with a changed `is_public` | `write` and `deploy` |
+| Change the public port or its timeout of a public database | `PATCH /databases/{uuid}` or `PATCH /services/{uuid}/databases/{database_uuid}` with a changed `public_port` or `public_port_timeout` | `write` and `deploy` |
 | Add a mount outside the resource directory or a file mount with `content` | `POST /{type}/{uuid}/storages` | `write` and `deploy` |
 | Change the content of a file mount | `PATCH /{type}/{uuid}/storages` with a changed `content` | `write` and `deploy` |
 | Clone a resource with its volume data | `POST /{type}/{uuid}/clone` with `clone_volumes` | `write` and `deploy` |
@@ -135,8 +136,10 @@ These operations need more than the usual permission of their HTTP method. `root
 | Run a Docker cleanup now | `POST /servers/{uuid}/docker-cleanup/run` | `write` and `deploy` |
 | Turn on the deletion of unused volumes | `PATCH /servers/{uuid}/docker-cleanup` with `delete_unused_volumes` | `write` and `deploy` |
 | Change log drain or Sentinel settings | `PATCH /servers/{uuid}/log-drains`, `PATCH /servers/{uuid}/sentinel` | `write` and `deploy` |
+| Disable the Cloudflare Tunnel of a server | `POST /servers/{uuid}/cloudflare-tunnel/disable`, `PATCH /servers/{uuid}/cloudflare-tunnel` with `is_cloudflare_tunnel` set to `false` | `write` and `deploy` |
 | Save and apply the proxy configuration | `PUT /servers/{uuid}/proxy/configuration` | `write` and `deploy` |
 | Change the proxy type | `PATCH /servers/{uuid}` or `PATCH /servers/{uuid}/proxy` with a new `proxy_type` | `write` and `deploy` |
+| Change the default redirect, the error page, or the Traefik certificate resolver of the proxy | `PATCH /servers/{uuid}/proxy` with `redirect_enabled`, `redirect_url`, `proxy_error_page`, or a changed `traefik_certificate_resolver` | `write` and `deploy` |
 | Validate a server and install it | `POST /servers/{uuid}/validate` with `install` | `write` and `deploy` |
 | Create a cloud server with a cloud-init or post-install script, extra SSH keys, or `instant_validate` | `POST /servers/hetzner`, `POST /servers/vultr`, `POST /servers/digitalocean`, `POST /servers/hostinger` | `write` and `deploy` |
 | Check or start a server import | `GET /servers/import/check`, `POST /servers/import` | `write` and `deploy` |
