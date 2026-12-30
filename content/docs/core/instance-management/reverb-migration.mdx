@@ -154,6 +154,8 @@ Do not set `PUSHER_PORT=6001` for a Cloudflare-proxied hostname. Port `6001` is 
 
 If you do not have an explicit `PUSHER_PORT`, leave it unset. Coolify selects the public port from the dashboard request and keeps direct IP access compatible.
 
+The exception is a dashboard over HTTPS on a port other than `443`. Set `PUSHER_PORT` and `TERMINAL_PORT` as described in [Dashboard over HTTPS on a custom port](/core/instance-management/environment-variables#dashboard-over-https-on-a-custom-port).
+
 ## Cloudflare configurations
 
 ### Dashboard through the Coolify proxy

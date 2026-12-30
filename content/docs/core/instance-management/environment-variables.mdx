@@ -98,6 +98,28 @@ API_FAILED_REQUEST_RATE_LIMIT=60
 
 For the general API request limit, read [Rate limits](/api/rate-limits).
 
+## Dashboard over HTTPS on a custom port
+
+The browser opens two WebSocket connections: one for realtime updates and one for the web terminal. When the dashboard URL has no port, both use the same address as the dashboard. When the URL has a port, for example `http://<server-ip>:8000`, the browser connects to ports `6001` and `6002` instead.
+
+Ports `6001` and `6002` do not serve TLS. If a reverse proxy or a tunnel serves the dashboard over HTTPS on a port other than `443`, for example `https://coolify.example.com:8443`, realtime updates and the web terminal cannot connect. Set both variables to the port in the dashboard URL:
+
+```dotenv
+PUSHER_PORT=8443
+TERMINAL_PORT=8443
+```
+
+| Variable | Purpose |
+| :--- | :--- |
+| `PUSHER_PORT` | Port that the browser uses for realtime updates. |
+| `TERMINAL_PORT` | Port that the browser uses for the web terminal. |
+
+Your proxy must support WebSockets and forward `/app/` and `/terminal/ws`. Since Coolify `4.5.1`, the dashboard port of the container (host port `8000`) serves both paths, so a proxy that forwards everything to that port, such as Tailscale Serve, needs no extra routes.
+
+The values apply to every address of the dashboard. While they are set, realtime updates and the terminal do not work at `http://<server-ip>:8000`. Leave both variables unset when you use only a domain on port `443` or direct IP access.
+
+After you [apply the changes](#apply-the-changes), reload the open dashboard tabs.
+
 ## Change a setting
 
 Connect to the server where the Coolify instance runs. Back up the existing environment file, then edit it:
