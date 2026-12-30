@@ -73,8 +73,47 @@ docker network inspect coolify \
 Add every IPv4 and IPv6 subnet returned by the command to **Allowed IPs**, separated by commas.
 
 <Callout type="warning" title="Allow the network only when required">
-Allowing an entire Docker subnet permits every container on that subnet to pass the IP check. API tokens and their permissions still apply, but you should connect only trusted containers to the `coolify` network.
+Allowing an entire Docker subnet permits every container on that subnet to pass the IP check. API tokens and their permissions still apply, but you should connect only trusted containers to the `coolify` network. Containers on this network can also set their client IP with `X-Forwarded-For` unless you set [Trusted proxies](#trust-reverse-proxies-for-the-client-ip).
 </Callout>
+
+---
+
+## Trust reverse proxies for the client IP
+
+When a request comes through a reverse proxy, Coolify receives it from the proxy's address. Coolify then reads the client IP from the `X-Forwarded-For` header, but only when the proxy is trusted. Coolify uses this client IP for **Allowed IPs**, the login and password reset rate limits, and the audit log.
+
+By default, **Trusted proxies** is empty, and Coolify trusts:
+
+- Loopback addresses
+- Every address on the Docker networks of the Coolify container, such as `coolify-proxy`, a reverse proxy container on the `coolify` network, and the Docker gateway that a proxy on the host (for example `cloudflared`, NGINX, or Tailscale Serve) connects through
+
+Coolify ignores `X-Forwarded-For` from every other source, also from clients on a private LAN, VPN, or VPC that connect directly to port `8000`.
+
+To trust only your own proxies:
+
+1. Open **Settings > Advanced**.
+2. Under **API and MCP**, enter your proxies in **Trusted proxies**, separated by commas.
+3. Select **Save changes**.
+
+For example:
+
+```txt
+coolify-proxy,172.18.0.1
+```
+
+| Entry | Accepted value |
+| :--- | :--- |
+| Exact address | A valid IPv4 or IPv6 address |
+| Network | CIDR prefix from `/1` through `/32` (IPv4) or `/128` (IPv6) |
+| Container name | A container on a Docker network of Coolify, such as `coolify-proxy`. Coolify looks up its addresses again every 10 seconds, because container addresses change when the container restarts. |
+
+When the field has entries, Coolify trusts only loopback and the listed proxies. Other containers on the `coolify` network can then no longer set their client IP with `X-Forwarded-For`.
+
+<Callout type="warning" title="List every proxy you use">
+A proxy that is not in the list is treated as the client. All users behind it then share one IP address for **Allowed IPs** and the rate limits. A proxy on the host, such as a Cloudflare Tunnel to `localhost:8000`, connects from the gateway of the `coolify` Docker network. Find that address with `docker network inspect coolify --format '{{range .IPAM.Config}}{{println .Gateway}}{{end}}'` and add it.
+</Callout>
+
+The gateway address is also the source of requests that Docker relays from the host, from containers on other Docker networks, and from IPv6 clients when the `coolify` network has no IPv6. If you trust the gateway, these sources can set their client IP too.
 
 ---
 
