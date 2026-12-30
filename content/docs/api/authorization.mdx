@@ -46,6 +46,12 @@ A successful request returns the team bound to the token. A token limited to sel
 
 ---
 
+## Get a token in CI with OIDC
+
+A CI job can get a short-lived token without a stored secret. It sends its OIDC ID token to `POST /api/v1/auth/oidc/token`, and Coolify returns a token from a matching [trusted publisher](/core/security/credentials/trusted-publishers). The returned token works like any other Bearer token until it expires.
+
+---
+
 ## Authorization checks
 
 A protected request passes through these checks:
