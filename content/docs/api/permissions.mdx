@@ -143,6 +143,7 @@ These operations need more than the usual permission of their HTTP method. `root
 | Validate a server and install it | `POST /servers/{uuid}/validate` with `install` | `write` and `deploy` |
 | Create a cloud server with a cloud-init or post-install script, extra SSH keys, or `instant_validate` | `POST /servers/hetzner`, `POST /servers/vultr`, `POST /servers/digitalocean`, `POST /servers/hostinger` | `write` and `deploy` |
 | Check or start a server import | `GET /servers/import/check`, `POST /servers/import` | `write` and `deploy` |
+| Remove an additional server from an application | `DELETE /applications/{uuid}/destinations/{destination_uuid}` | `delete` and `deploy` |
 | Delete a server with its resources or from the cloud provider | `DELETE /servers/{uuid}` with `force` or `delete_from_provider` | `delete` and `deploy` |
 | Disable the API, or enable or disable the MCP server | `POST /api/v1/disable`, `POST /api/v1/mcp/enable`, `POST /api/v1/mcp/disable` | `write`, in a root-team token of an instance administrator |
 | Read the instance email settings | `GET /settings/email` | `read`, in a root-team token of an instance administrator |
