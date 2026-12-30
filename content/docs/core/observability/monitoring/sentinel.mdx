@@ -24,9 +24,26 @@ Coolify runs Sentinel as the `coolify-sentinel` container on each eligible serve
 
 <CoolCallout type="warning" icon={Warning22} title="Sentinel is not available on every server">
 
-Sentinel is not available on build servers or Docker Swarm servers. Validate a standard Docker server before configuring Sentinel.
+Sentinel is not available on Docker Swarm servers. On a build server, Sentinel is off by default. Validate a standard Docker server before configuring Sentinel.
 
 </CoolCallout>
+
+---
+
+## Turn on Sentinel on a build server
+
+A build server does not run Sentinel until you turn it on. Turn it on to see the CPU, memory, network, and disk usage of the server during builds.
+
+1. Open **Servers** and select the build server.
+2. Open **Sentinel > Configuration**.
+3. Select **Turn on Sentinel**. Coolify starts the `coolify-sentinel` container.
+4. To collect metrics, open **Metrics** and select **Enable metrics**.
+
+To stop Sentinel again, select **Turn off Sentinel**. Coolify removes the container and turns metrics off.
+
+When you change the role of a server to **Builds only**, Coolify keeps Sentinel only when it is turned on for the server.
+
+With the API, send `is_build_server_sentinel_enabled` in `PATCH /api/v1/servers/{uuid}/sentinel`. The token needs the `write` and `deploy` abilities.
 
 ---
 
