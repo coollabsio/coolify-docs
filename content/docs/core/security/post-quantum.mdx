@@ -1,0 +1,43 @@
+---
+title: Post Quantum Readiness
+description: Check and fix the post quantum readiness of the HTTPS and SSH connections of your applications and servers.
+---
+
+# Post quantum readiness
+
+Traffic recorded today can be decrypted once quantum computers can break classical cryptography. A post quantum **key exchange** prevents this, so it matters now. The **certificate** or **key** matters only once such a computer exists.
+
+The **Security** page of each application and server shows a **Post quantum readiness** section.
+
+## Applications
+
+The section checks your browser, the proxy of the server, and each HTTPS domain of the application. When a CDN such as Cloudflare runs in front of the proxy, a domain gets one row for each connection.
+
+| Status | Meaning |
+| :--- | :--- |
+| **Post quantum** | The key exchange is post quantum, for example `X25519MLKEM768`. |
+| **Classical** | The key exchange or certificate is classical. |
+| **Interim** | The certificate uses P-384, P-521, or RSA 3072+, the best choice until post quantum certificates arrive. |
+| **Outdated** | The domain accepts TLS 1.0 or 1.1, or a key exchange without forward secrecy. |
+
+### Fix the checks
+
+- **Browser**: update to Chrome or Edge 131, Firefox 132, or Safari 26 or newer.
+- **Proxy**: update to Traefik 2.11.26 or 3.4.2+, or Caddy `lucaslorentz/caddy-docker-proxy:2.10` or newer. The **Proxy** page names the update. Read [Update Traefik](/core/networking/proxy/traefik/update).
+- **Certificate**: on the **Proxy** page, reset the configuration or add the option that the **Request P-384 certificates** callout shows, then restart the proxy. Caddy replaces each certificate at its next renewal. For Traefik, select **Renew as P-384** for each certificate in **Proxy** > **TLS Certificates**.
+- **TLS**: set the minimum TLS version to 1.2 in the CDN or the TLS options of the proxy.
+
+<Callout type="warning">
+**Renew as P-384** restarts the proxy, and the domain has no valid certificate until Let's Encrypt issues the new one. If no new certificate arrives within 5 minutes, Coolify restores the old one.
+</Callout>
+
+## Servers
+
+The section shows the OpenSSH version, the key exchange, the host key, and the key that Coolify logs in with. Select **Check** to read them again.
+
+- **Key exchange**: OpenSSH 9.0 or newer uses a post quantum key exchange by default, for example on Ubuntu 24.04 or Debian 12.
+- **Coolify key**: servers with OpenSSH 10.6 or newer accept ML-DSA keys. Select **Rotate key** and choose **ML-DSA-44 + Ed25519**, or select **Generate ML-DSA** in **Keys & Tokens** > **Private Keys**. Servers with an older OpenSSH keep the old key.
+
+<Callout type="info">
+Many SSH clients and Git providers, such as macOS `ssh`, PuTTY, and GitHub, cannot use ML-DSA keys yet. Use them only for the connection from Coolify to your servers.
+</Callout>
