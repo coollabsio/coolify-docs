@@ -18,7 +18,7 @@ Prepare an endpoint that:
 - Returns a successful HTTP response promptly after accepting a request.
 - Can safely receive the same event more than once if a delivery is retried.
 
-For an initial test, use a development endpoint or request inspector where you can view the method, headers, and JSON body. Move to the production endpoint only after the test succeeds.
+For an initial test, use a development endpoint or request inspector (such as [Hookdeck Inspect](https://inspect.hookdeck.com) or [Webhook.site](https://webhook.site)) where you can view the method, headers, and JSON body—or forward deliveries to a local server with a tunnel such as [ngrok](https://ngrok.com/) or the [Hookdeck CLI](https://hookdeck.com/docs/cli). Move to the production endpoint only after the test succeeds.
 
 ---
 
