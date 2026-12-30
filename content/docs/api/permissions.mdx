@@ -139,7 +139,7 @@ These operations need more than the usual permission of their HTTP method. `root
 | Disable the Cloudflare Tunnel of a server | `POST /servers/{uuid}/cloudflare-tunnel/disable`, `PATCH /servers/{uuid}/cloudflare-tunnel` with `is_cloudflare_tunnel` set to `false` | `write` and `deploy` |
 | Save and apply the proxy configuration | `PUT /servers/{uuid}/proxy/configuration` | `write` and `deploy` |
 | Change the proxy type | `PATCH /servers/{uuid}` or `PATCH /servers/{uuid}/proxy` with a new `proxy_type` | `write` and `deploy` |
-| Change the default redirect, the error page, or the Traefik certificate resolver of the proxy | `PATCH /servers/{uuid}/proxy` with `redirect_enabled`, `redirect_url`, `proxy_error_page`, or a changed `traefik_certificate_resolver` | `write` and `deploy` |
+| Change the default redirect, the status for unknown hosts, the error page, or the Traefik certificate resolver of the proxy | `PATCH /servers/{uuid}/proxy` with `redirect_enabled`, `redirect_url`, `proxy_error_page`, or a changed `unknown_host_status` or `traefik_certificate_resolver` | `write` and `deploy` |
 | Validate a server and install it | `POST /servers/{uuid}/validate` with `install` | `write` and `deploy` |
 | Create a cloud server with a cloud-init or post-install script, extra SSH keys, or `instant_validate` | `POST /servers/hetzner`, `POST /servers/vultr`, `POST /servers/digitalocean`, `POST /servers/hostinger` | `write` and `deploy` |
 | Check or start a server import | `GET /servers/import/check`, `POST /servers/import` | `write` and `deploy` |
