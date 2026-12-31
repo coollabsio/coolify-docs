@@ -25,6 +25,10 @@ Open an application's or service's **Domains** page and add the hostname, or cha
 
 A clone of an application or service, and an application or service created through the API, also get a record for each domain in a zone with automatic DNS. A clone gets records only for the domains that the source does not use.
 
+When Coolify deploys a preview, it creates a record for each preview domain in a zone with **Automatically configure DNS** on, when exactly one connected zone matches. The record points to the public IP of the application's server, and the deployment log shows `Adding DNS record for <hostname>.` A redeploy creates missing records and updates the record when the server address changed. Coolify removes the record when the preview is deleted, or when its domain is removed or replaced, if Coolify created the record and nothing else uses the hostname.
+
+No preview record is created when the server has no public IP (including a server behind a Cloudflare Tunnel with no public IP set), or when another application, service, or preview uses the hostname. A record that already points elsewhere and that Coolify did not create is not changed; the preview domain then shows the reason. With a wildcard record, the preview still gets its own record, which overrides the wildcard for that hostname.
+
 If a record already points elsewhere, automatic DNS replaces it only when Coolify created it and no other resource uses it. Otherwise the domain shows the conflict and the **Configure DNS** dialog opens. Review the existing value before using the replace action. Records created through this workflow show **Managed by Coolify**. Removing a managed domain offers deletion of its DNS record after confirmation; review other uses of the hostname before approving deletion.
 
 Re-check DNS after changing a record. Coolify replaces the previous check result, including checks for preview domains. IPv6 addresses are compared by value rather than their written form.
